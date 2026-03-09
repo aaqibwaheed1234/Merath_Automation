@@ -1,0 +1,16 @@
+Case 1 :
+
+Please act as a QA Automation Agent using the Playwright MCP tools. I need you to execute a manual test for me based on the following logic:
+* Launch browser and go to: `https://qa-squadb-merath.web.azm-dev.com/`
+* Click the button 'بدء تقديم طلب'.
+* Click the text 'الدخول عن طريق نفاذ'.
+* Fill Username: Look for the input field labeled 'اسم المستخدم \ الهوية الوطنية' and type: `Abdulrahman`
+* Fill Password: Look for the input field labeled 'كلمة المرور' and type: `Abdulrahman`
+* Submit: instead of clicking the button, please Press 'Enter' on your keyboard while focused on the password field to submit the form.
+* Wait for the page to load until you see the link text 'الخدمات الإلكترونية' (Services).
+* Once this element is visible, Take a Screenshot of the dashboard to prove success.
+* Stop the test immediately after the screenshot.
+Please confirm each step as you do it and take a screenshot of the final logged-in state.
+
+
+Case 2: 
