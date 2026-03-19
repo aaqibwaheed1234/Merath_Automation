@@ -1,8 +1,8 @@
 export const testData = {
-    url: 'https://qa-squadb-merath.web.azm-dev.com/',
+    url: 'https://ops-merath.web.azm-dev.com/',
     login: {
-        username: 'lawyer124',
-        password: 'Aa123456'
+        username: 'Abdulrahman',
+        password: 'Abdulrahman'
     },
     applicant: {
         mobile: '0511122334',
@@ -28,5 +28,8 @@ export const testData = {
         mobile: '0512233115',
         idNumber: '1133557722',
         dob: '1972/07/27'
+    },
+    dynamic: {
+        requestId: '',// Future dynamic data can be stored here
     }
 };

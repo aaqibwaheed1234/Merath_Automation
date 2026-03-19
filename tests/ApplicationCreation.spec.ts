@@ -33,9 +33,11 @@ test('Mirath Portal - E2E Flow', async ({ page }) => {
     // 6. Handle Heirs (Currently Skipping, but code is preserved inside the function)
     await heirPage.handleHeirsSection();
 
-    // 7. Witnesses & Final Submit
-    await heirPage.fillWitnesses(testData.witness1, testData.witness2);
-    
+    // 7. Witnesses & Final Submit    
+    const requestId = await heirPage.fillWitnesses(testData.witness1, testData.witness2);
+    testData.dynamic.requestId = requestId;
+    console.log('Stored requestId:', requestId);
+
     console.log("🏁 Test Execution Completed Successfully!");
-    await page.waitForTimeout(10000); // Just to observe the final state
+    //await page.waitForTimeout(10000); // Just to observe the final state
 });
