@@ -1,5 +1,5 @@
 export const testData = {
-    url: 'https://qa-squadb-merath.web.azm-dev.com/',
+    url: 'https://ops-merath.web.azm-dev.com/',
     login: {
         username: 'Abdulrahman',
         password: 'Abdulrahman'

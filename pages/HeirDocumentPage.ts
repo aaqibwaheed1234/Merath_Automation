@@ -38,14 +38,12 @@ export class HeirDocumentPage {
 
         const fileInputs = this.page.locator('input[type="file"]');
         await fileInputs.first().setInputFiles(file1);
-        await this.page.waitForTimeout(2000);
+        await this.page.waitForTimeout(5000);
         await fileInputs.nth(1).setInputFiles(file2);
-        await this.page.waitForTimeout(2000);
+        await this.page.waitForTimeout(5000);
 
         await this.page.getByRole('button', { name: 'تحقق' }).click();
-        await this.page.waitForTimeout(2000);
-
-        await this.page.getByRole('button', { name: 'حفظ ومتابعة' }).click();
+        await this.page.waitForTimeout(5000);
         await this.page.getByRole('button', { name: 'حفظ ومتابعة' }).click();
     }
 
@@ -54,7 +52,7 @@ export class HeirDocumentPage {
 
         // --- STEP 1: Bulk Fill (Sab ko No/0 kar dein) ---
         const radioInputs = this.page.locator('input[type="radio"][value="0"]');
-        await radioInputs.first().waitFor({ state: 'attached', timeout: 10000 });
+        await radioInputs.first().waitFor({ state: 'attached', timeout: 50000 });
         const radioCount = await radioInputs.count();
         for (let i = 0; i < radioCount; i++) {
             await radioInputs.nth(i).check({ force: true });
