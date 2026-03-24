@@ -6,7 +6,7 @@ export const testData = {
     },
     applicant: {
         mobile: '0511122334',
-        expectedName: 'محمد فهد عبدالله الشهراني'
+        expectedName: 'عبدالرحمن احمد عبدالرحمن العباد'
     },
     deceased: {
         idNumber: '1000589588',
@@ -28,8 +28,5 @@ export const testData = {
         mobile: '0512233115',
         idNumber: '1133557722',
         dob: '1972/07/27'
-    },
-    dynamic: {
-        requestId: '',// Future dynamic data can be stored here
     }
 };
