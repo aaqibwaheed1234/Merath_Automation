@@ -1,5 +1,4 @@
 import { Page } from '@playwright/test';
-import { smartClick, smartFill } from '../utils/smartActions.js';
 
 export class LoginPage {
     readonly page: Page;
@@ -9,24 +8,24 @@ export class LoginPage {
     }
 
     async navigateToSite(url: string) {
-        await this.page.goto(url);
+        await this.page.goto(url, { waitUntil: 'networkidle' });
     }
 
     async loginWithNafath(username: string, password: string) {
-        await smartClick(this.page, this.page.getByRole('button', { name: 'بدء تقديم طلب' }));
-        await smartClick(this.page, this.page.getByText('الدخول عن طريق نفاذ'));
+        await this.page.getByRole('button', { name: 'بدء تقديم طلب' }).click();
+        await this.page.getByText('الدخول عن طريق نفاذ').click();
         
-        await smartFill(this.page, this.page.getByRole('textbox', { name: 'اسم المستخدم \\ الهوية الوطنية' }), username);
-        await smartFill(this.page, this.page.getByRole('textbox', { name: 'كلمة المرور' }), password);
-        await smartClick(this.page, this.page.getByRole('button', { name: 'تسجيل الدخول' }));
+        await this.page.getByRole('textbox', { name: 'اسم المستخدم \\ الهوية الوطنية' }).fill(username);
+        await this.page.getByRole('textbox', { name: 'كلمة المرور' }).fill(password);
+        await this.page.getByRole('button', { name: 'تسجيل الدخول' }).click();
     }
 
     async navigateToHeirService() {
-        await smartClick(this.page, this.page.getByRole('link', { name: 'الخدمات الإلكترونية', exact: true }));
-        await smartClick(this.page, this.page.locator('div').filter({ hasText: /^تصفح تفاصيل الخدمة$/ }).nth(1));
-        await smartClick(this.page, this.page.getByRole('button', { name: 'بدء الخدمة' }));
-        await smartClick(this.page, this.page.locator('.service_card').filter({ hasText: 'إصدار وثيقة حصر ورثة جديدة' }).getByRole('button'));
-        await smartClick(this.page, this.page.getByRole('button', { name: 'موافق', exact: true }));
+        await this.page.getByRole('link', { name: 'الخدمات الإلكترونية', exact: true }).click();
+        await this.page.locator('div').filter({ hasText: /^تصفح تفاصيل الخدمة$/ }).nth(1).click();
+        await this.page.getByRole('button', { name: 'بدء الخدمة' }).click();
+        await this.page.locator('.service_card').filter({ hasText: 'إصدار وثيقة حصر ورثة جديدة' }).getByRole('button').click();
+        await this.page.getByRole('button', { name: 'موافق', exact: true }).click();
         await this.page.waitForTimeout(2000);
     }
 }

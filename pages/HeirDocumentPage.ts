@@ -38,15 +38,21 @@ export class HeirDocumentPage {
 
         const fileInputs = this.page.locator('input[type="file"]');
         await fileInputs.first().setInputFiles(file1);
-        await this.page.waitForTimeout(2000);
+        await this.page.waitForTimeout(3000);
         await fileInputs.nth(1).setInputFiles(file2);
-        await this.page.waitForTimeout(2000);
+        await this.page.waitForTimeout(4000);
 
+        await this.page.getByRole('button', { name: 'تحقق' }).waitFor({ state: 'visible' });
         await this.page.getByRole('button', { name: 'تحقق' }).click();
+
         await this.page.waitForTimeout(2000);
 
+        await this.page.getByRole('button', { name: 'حفظ ومتابعة' }).waitFor({ state: 'visible' });
         await this.page.getByRole('button', { name: 'حفظ ومتابعة' }).click();
+
+        await this.page.getByRole('button', { name: 'حفظ ومتابعة' }).waitFor({ state: 'visible' });
         await this.page.getByRole('button', { name: 'حفظ ومتابعة' }).click();
+
     }
 
     async fillArabicQuestionnaire(overrides: any) {
@@ -160,5 +166,31 @@ export class HeirDocumentPage {
         await this.page.getByRole('button', { name: 'حفظ ومتابعة' }).click();
         await this.page.waitForTimeout(1000);
         await this.page.getByRole('button', { name: 'حفظ ومتابعة' }).click();
+
+
+         // wait for success message and extract the dynamic request number
+        const successLocator = this.page.getByText(/تم إرسال الطلب بنجاح تم تقديم طلب حصر الورثة رقم:/);
+        let requestId: string | undefined;
+
+        for (let attempt = 0; attempt < 6; attempt++) {
+            try {
+                await successLocator.waitFor({ state: 'visible', timeout: 10000 });
+                const successText = await successLocator.textContent();
+                requestId = successText?.match(/\d+/)?.[0];
+                if (requestId) break;
+            } catch {
+                // still waiting, retry
+            }
+            await this.page.waitForTimeout(2000);
+        }
+
+        if (!requestId) {
+            throw new Error('Unable to find request ID after final submit.');
+        }
+
+        return requestId;
+
+        
     }
+
 }
