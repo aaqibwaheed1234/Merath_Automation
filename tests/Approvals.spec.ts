@@ -8,8 +8,8 @@ test('Approval - Flow', async ({ request }) => {
     const apiHelper = new ApiHelper(request); 
     console.log("🚀 Starting Test...");
     
-    const reqNumber = "108615000"; // Ideal tareeqa: const reqNumber = await heirPage.getRequestNumberFromUI();
-    const idNumber = 1000589588; 
+    const reqNumber = testData.dynamic.requestId;
+    const idNumber = testData.deceased.idNumber; 
     const actionId = 3; 
     await apiHelper.approveRequestViaAPI(reqNumber, idNumber, actionId);
 
@@ -44,13 +44,13 @@ test('Approval - Witness 2', async ({ page }) => {
     console.log("✅ Witness 2 Approval Test Passed!");
 });
 
-test('Approval - Flow 2', async ({ request }) => {    
+test('Approval - Second flow', async ({ request }) => {    
     // 1. Initialize Page Objects
     const apiHelper = new ApiHelper(request); 
     console.log("🚀 Starting Test...");
     
-    const reqNumber = "108615000"; // Ideal tareeqa: const reqNumber = await heirPage.getRequestNumberFromUI();
-    const idNumber = 1000589588; 
+    const reqNumber = testData.dynamic.requestId;
+    const idNumber = testData.deceased.idNumber; 
     const actionId = 5;
 
     await apiHelper.approveRequestViaAPI(reqNumber, idNumber, actionId);

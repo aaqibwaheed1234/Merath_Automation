@@ -8,12 +8,27 @@ export class HeirDocumentPage {
     }
 
     async fillApplicantDetails(mobile: string, expectedName: string) {
+        await this.page.getByText('بيانات مقدم الطلب').nth(2).waitFor({ state: 'visible', timeout: 10000 });
         console.log("Enter Form Details");
         const dropdown = this.page.locator('#relationToInheritor');
-        await expect(dropdown).toBeVisible({ timeout: 10000 }); 
-        await dropdown.click({ force: true }); 
+        await expect(dropdown).toBeVisible({ timeout: 10000 });
 
         const option = this.page.getByRole('option', { name: 'أصالة عن نفسه' });
+        let dropdownOpened = false;
+        for (let attempt = 1; attempt <= 5; attempt++) {
+            await dropdown.click({ force: true });
+            await this.page.waitForTimeout(500);
+            const isOptionVisible = await option.isVisible();
+            if (isOptionVisible) {
+                console.log(`Dropdown opened successfully on attempt ${attempt}`);
+                dropdownOpened = true;
+                break;
+            }
+            console.log(`Dropdown not opened, retrying... (attempt ${attempt}/5)`);
+        }
+        if (!dropdownOpened) {
+            throw new Error('Failed to open #relationToInheritor dropdown after 5 attempts');
+        }
         await option.click();
 
         const mobileField = this.page.getByRole('textbox', { name: 'رقم الجوال' });
@@ -35,6 +50,7 @@ export class HeirDocumentPage {
         await this.page.getByRole('spinbutton', { name: 'رقم الهوية' }).fill(idNumber);
         await this.page.getByRole('radio').nth(1).click();
         await this.page.getByRole('combobox', { name: 'تاريخ الميلاد' }).fill(dob);
+        await this.page.keyboard.press('Escape');
 
         const fileInputs = this.page.locator('input[type="file"]');
         await fileInputs.first().setInputFiles(file1);
@@ -45,6 +61,9 @@ export class HeirDocumentPage {
         await this.page.getByRole('button', { name: 'تحقق' }).click();
         await this.page.waitForTimeout(5000);
         await this.page.getByRole('button', { name: 'حفظ ومتابعة' }).click();
+        await this.page.waitForTimeout(2000);
+        await this.page.getByRole('button', { name: 'حفظ ومتابعة' }).click();
+
     }
 
     async fillArabicQuestionnaire(overrides: any) {
@@ -139,6 +158,7 @@ export class HeirDocumentPage {
         await this.page.getByRole('spinbutton', { name: 'رقم الهوية' }).fill(w1.idNumber);
         await this.page.getByRole('radio').nth(1).click();
         await this.page.getByRole('combobox', { name: 'تاريخ الميلاد' }).fill(w1.dob);
+        await this.page.keyboard.press('Escape');
         await this.page.getByRole('button', { name: 'تحقق' }).click();
         await this.page.waitForTimeout(1000);
 
@@ -151,6 +171,7 @@ export class HeirDocumentPage {
         await this.page.getByRole('spinbutton', { name: 'رقم الهوية' }).fill(w2.idNumber);
         await this.page.getByRole('radio').nth(1).click();
         await this.page.getByRole('combobox', { name: 'تاريخ الميلاد' }).fill(w2.dob);
+        await this.page.keyboard.press('Escape');
         await this.page.getByRole('button', { name: 'تحقق' }).click();
         await this.page.waitForTimeout(1000);
 
@@ -158,5 +179,17 @@ export class HeirDocumentPage {
         await this.page.getByRole('button', { name: 'حفظ ومتابعة' }).click();
         await this.page.waitForTimeout(1000);
         await this.page.getByRole('button', { name: 'حفظ ومتابعة' }).click();
+
+        // Wait for success popup and extract Application No.
+        const successPopup = this.page.locator('div').filter({ hasText: 'تم إرسال الطلب بنجاح' }).nth(2);
+        await expect(successPopup).toBeVisible({ timeout: 45000 });
+
+        const popupText = await successPopup.textContent();
+        const applicationNoMatch = popupText?.match(/رقم:\s*(\d+)/);
+        const applicationNo = applicationNoMatch ? applicationNoMatch[1] : '';
+
+        console.log('✅ Success popup appeared with Application No.:', applicationNo);
+
+        return applicationNo;
     }
 }

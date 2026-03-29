@@ -3,7 +3,13 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test:application": "npx playwright test tests/ApplicationCreation.spec.ts --headed",
+    "test:callbacks": "npx playwright test tests/Callbacks.spec.ts --headed",
+    "test:estatelist": "npx playwright test tests/EstateList.spec.ts --headed",
+    "test:approvals": "npx playwright test tests/Approvals.spec.ts --headed",
+    "test:report": "npx playwright show-report"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",

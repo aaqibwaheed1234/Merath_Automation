@@ -25,6 +25,7 @@ export class LoginPage {
         await this.page.locator('div').filter({ hasText: /^تصفح تفاصيل الخدمة$/ }).nth(1).click();
         await this.page.getByRole('button', { name: 'بدء الخدمة' }).click();
         await this.page.locator('.service_card').filter({ hasText: 'إصدار وثيقة حصر ورثة جديدة' }).getByRole('button').click();
+        await this.page.waitForTimeout(2000);
         await this.page.getByRole('button', { name: 'موافق', exact: true }).click();
         await this.page.waitForTimeout(2000);
     }
