@@ -1,80 +1,3 @@
-// import { Page } from '@playwright/test';
-// import { smartClick, smartFill } from '../utils/smartActions.js';
-
-// export class EstateListPage {
-//     readonly page: Page;
-
-//     constructor(page: Page) {
-//         this.page = page;
-//     }
-
-//     async navigateToEstateListService() {
-//         await smartClick(this.page, this.page.getByRole('link', { name: 'الخدمات الإلكترونية', exact: true }));
-//         await smartClick(this.page, this.page.locator('div').filter({ hasText: /^تصفح تفاصيل الخدمة$/ }).nth(1));
-//         await smartClick(this.page, this.page.getByRole('button', { name: 'بدء الخدمة' }));
-//         await smartClick(this.page, this.page.locator('.service_card').filter({ hasText: 'قائمة التركات' }).getByRole('button'));
-//         await smartClick(this.page, this.page.getByRole('button', { name: 'موافق', exact: true }));
-//         await this.page.waitForTimeout(2000);
-//         console.log("Navigated to Estate List!");
-//     }
-
-//     async navigateToRequestDetails(requestNumber: string) {
-//         // 1. Click الطلبات tab
-//     await smartClick(this.page, this.page.getByRole('link', { name: 'الطلبات', exact: true }));
-//     await this.page.waitForTimeout(2000);
-//     console.log(" Navigated to الطلبات tab!");
-
-//     // 2. Type in search bar
-//     await this.page.locator('input.p-inputtext').fill(requestNumber);
-//     await this.page.waitForTimeout(2000);
-//     console.log(`Searched for request: ${requestNumber}`);
-
-//     // 3. Click مشاهدة التفاصيل - 
-//     await this.page.locator('button.bg-new-primary-80').first().click();  // ← CHANGE HERE
-//     await this.page.waitForTimeout(2000);
-//     console.log("✅ Request tab opened successfully!");
-//     }
-
-//     // 4. Verify تفاصيل الطلب page
-
-//     async verifyRequestDetailsPage(requestNumber: string) {
-//     // Verify URL changed to order details page
-//     await this.page.waitForURL(`**requestNumber=${requestNumber}**`);
-//     console.log(" تفاصيل الطلب page opened successfully!");
-
-//     // Verify تفاصيل الطلب heading is visible
-//     await this.page.getByText('تفاصيل الطلب', { exact: true }).waitFor();
-//     console.log(" Page heading verified!");
-// }
-//   // 5. Click حصر الورثة tab
-//     async navigateToHeirTab() {
-    
-//     await this.page.locator('div.tab-title', { hasText: 'حصر الورثة' }).click();
-//     await this.page.waitForTimeout(2000);
-//     console.log("✅ Navigated to حصر الورثة tab!");
-// }
-//    // 6. Navigate to حصر التركة tab
-//     async navigateToEstateInventoryTab() {
-//     // Click حصر التركة tab
-//     await this.page.locator('div.tab-title', { hasText: 'حصر التركة' }).click();
-//     await this.page.waitForTimeout(2000);
-//     console.log("✅ Navigated to حصر التركة tab!");
-// }
-//    // 6. Click بدء حصر التركة button INITIATE ESTATE INVENTORY
-//    async clickStartEstateInventory() {
-//     // Click بدء حصر التركة button
-//     await this.page.locator('button.p-button', { hasText: 'بدء حصر التركة' }).click();
-//     await this.page.waitForTimeout(2000);
-//     console.log("✅ Clicked بدء حصر التركة!");
-
-//     // Handle popup - click تأكيد
-//     await this.page.locator('button', { hasText: 'تأكيد' }).click();
-//     await this.page.waitForTimeout(2000);
-//     console.log("✅ Clicked تأكيد on popup!");
-// }
-
-// }
-
 import { Page, request, expect } from '@playwright/test';
 import { smartClick, smartFill } from '../utils/smartActions.js';
 
@@ -85,17 +8,6 @@ let nafithNumBank: string = '';
 let msgUIDBank: string = '';
 let nafithNumInvestment: string = '';
 let msgUIDInvestment: string = '';
-
-// Helper: Generate random account number
-// function generateAccNum(): string {
-//     const randomPart = Array.from({ length: 15 }, () => Math.floor(Math.random() * 10)).join('');
-//     return `000${randomPart}`;
-// }
-
-// // Helper: Generate random IBAN
-// function generateIBAN(accNum: string): string {
-//     return `SA0380${accNum}`;
-// }
 
 // Helper: Generate random Nafith number
 function generateNafith(): string {
@@ -125,17 +37,14 @@ export class EstateListPage {
     }
 
     async navigateToRequestDetails(requestNumber: string) {
-        // 1. Click الطلبات tab
         await smartClick(this.page, this.page.getByRole('link', { name: 'الطلبات', exact: true }));
         await this.page.waitForTimeout(2000);
         console.log('✅ Navigated to الطلبات tab!');
 
-        // 2. Type in search bar
         await this.page.locator('input.p-inputtext').fill(requestNumber);
         await this.page.waitForTimeout(2000);
         console.log(`✅ Searched for request: ${requestNumber}`);
 
-        // 3. Click مشاهدة التفاصيل
         await this.page.locator('button.bg-new-primary-80').first().click();
         await this.page.waitForTimeout(2000);
         console.log('✅ Request tab opened successfully!');
@@ -173,7 +82,6 @@ export class EstateListPage {
     // NEW METHODS - DJANGO + BANK + INVESTMENT
     // ─────────────────────────────────────────
 
-    // Step 1: Extract Inheritance ID from URL
     async extractInheritance() {
         const url = this.page.url();
         const match = url.match(/\/order\/([a-f0-9\-]+)/);
@@ -185,25 +93,22 @@ export class EstateListPage {
         }
     }
 
-    // Step 2: Open Django Admin in new tab
-async openDjango() {
-    const newTab = await this.page.context().newPage();
-    await newTab.goto('https://ops-merath.api.azm-dev.com/admin/login/?next=/admin/', { timeout: 120000 });
-    this.page = newTab;
-    console.log('✅ Navigated to Django Admin in new tab.');
-}
+    async openDjango() {
+        const newTab = await this.page.context().newPage();
+        await newTab.goto('https://ops-merath.api.azm-dev.com/admin/login/?next=/admin/', { timeout: 120000 });
+        this.page = newTab;
+        console.log('✅ Navigated to Django Admin in new tab.');
+    }
 
-// Step 3: Django Login
-async djangoLogin() {
-    await this.page.fill('#id_username', 'root');
-    await this.page.fill('#id_password', 'root@001');
-    await this.page.click('input[type="submit"][value="Log in"]');
-    await this.page.waitForTimeout(1500);
-    await this.page.waitForLoadState('networkidle');
-    console.log('✅ Django login successful.');
-}
+    async djangoLogin() {
+        await this.page.fill('#id_username', 'root');
+        await this.page.fill('#id_password', 'root@001');
+        await this.page.click('input[type="submit"][value="Log in"]');
+        await this.page.waitForTimeout(1500);
+        await this.page.waitForLoadState('networkidle');
+        console.log('✅ Django login successful.');
+    }
 
-    // Step 4: Search & Extract Estate List ID
     async searchAndExtractEstateListID() {
         const url = `https://ops-merath.api.azm-dev.com/admin/estates_list/estateslist/?inheritance__id__exact=${inheritanceId}`;
         await this.page.goto(url);
@@ -216,7 +121,6 @@ async djangoLogin() {
         console.log(`✅ Estate List ID: ${estateListId}`);
     }
 
-    // Step 5: Open Inquiry Page
     async openInquiry() {
         const url = `https://ops-merath.api.azm-dev.com/admin/estates_list/inquiry/?estates_list_id=${estateListId}`;
         await this.page.goto(url);
@@ -229,189 +133,183 @@ async djangoLogin() {
     // BANK FLOW
     // ─────────────────────────────────────────
 
-   async openBankInquiry() {
-    const bankRow = this.page.locator('tr', { hasText: 'Bank' }).filter({ hasText: 'requested' });
-    await bankRow.locator('a').first().click();
-    await this.page.waitForTimeout(2000);
-    console.log('✅ Clicked on Bank inquiry row.');
+    async openBankInquiry() {
+        const bankRow = this.page.locator('tr', { hasText: 'Bank' }).filter({ hasText: 'requested' });
+        await bankRow.locator('a').first().click();
+        await this.page.waitForTimeout(2000);
+        console.log('✅ Clicked on Bank inquiry row.');
 
-    // Generate NEW Nafith number and fill it in Django
-    const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-    nafithNumBank = Array.from({ length: 15 }, () =>
-        characters.charAt(Math.floor(Math.random() * characters.length))
-    ).join('');
-    
-    // Fill new Nafith number into Django field
-    await this.page.locator('#id_nafith_number').fill(nafithNumBank);
-    console.log(`✅ New Bank Nafith number filled: ${nafithNumBank}`);
+        const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        nafithNumBank = Array.from({ length: 15 }, () =>
+            characters.charAt(Math.floor(Math.random() * characters.length))
+        ).join('');
 
-    // Get Message UID
-    msgUIDBank = await this.page.locator('#id_msg_uid').inputValue();
-    console.log(`✅ Bank Message UID: ${msgUIDBank}`);
+        await this.page.locator('#id_nafith_number').fill(nafithNumBank);
+        console.log(`✅ New Bank Nafith number filled: ${nafithNumBank}`);
 
-    // Change State to Completed
-    await this.page.locator('#id_state').selectOption('completed');
-    console.log('✅ Bank state set to completed.');
+        msgUIDBank = await this.page.locator('#id_msg_uid').inputValue();
+        console.log(`✅ Bank Message UID: ${msgUIDBank}`);
 
-    // Save
-    await this.page.locator('input[type="submit"][value="Save"]').click();
-    await this.page.waitForTimeout(3000);
-    console.log('✅ Bank inquiry saved.');
+        // Save WITHOUT changing state - state remains requested
+        await this.page.locator('input[type="submit"][value="Save"]').click();
+        await this.page.waitForTimeout(3000);
+        console.log('✅ Bank inquiry saved with state remaining requested.');
 
-    // Go back to inquiry list
-    await this.page.goto(`https://ops-merath.api.azm-dev.com/admin/estates_list/inquiry/?estates_list_id=${estateListId}`);
-    await this.page.waitForLoadState('networkidle');
-    await this.page.waitForTimeout(2000);
-    console.log('✅ Back to inquiry list.');
-}
-    // Step 7: Bank Account Callback API
-async bankAccountCallBack() {
-    const apiContext = await request.newContext();
-    // DEBUG ← ADD THESE TWO LINES
-    console.log(`🔍 SRN being sent to API: ${nafithNumBank}`);
-    console.log(`🔍 CRN being sent to API: ${msgUIDBank}`);
+        await this.page.goto(`https://ops-merath.api.azm-dev.com/admin/estates_list/inquiry/?estates_list_id=${estateListId}`);
+        await this.page.waitForLoadState('networkidle');
+        await this.page.waitForTimeout(2000);
+        console.log('✅ Back to inquiry list.');
+    }
 
+    async bankAccountCallBack() {
+        const apiContext = await request.newContext();
+        console.log(`🔍 SRN being sent to API: ${nafithNumBank}`);
+        console.log(`🔍 CRN being sent to API: ${msgUIDBank}`);
 
-    const response = await apiContext.post('https://ops-merath.api.azm-dev.com/api/v1/callback/bank-account', {
-        headers: {
-            'Content-Type': 'application/json',
-            'Cookie': 'MOJi=1124246026.6007.0000',
-        },
-        data: {
-            Envelope: {
-                Header: {
-                    MsgHdrRq: {
-                        MsgUID: '24000226544656-S20240729091810',
-                        Cnfd: '0',
-                        PID: '10100',
-                        CRN: msgUIDBank,
-                        Status: 'S0000000',
-                        SRN: nafithNumBank,
-                        MsgDtTm: '2024-07-29T09:18:10',
-                        ChID: 'B2B',
+        const response = await apiContext.post('https://ops-merath.api.azm-dev.com/api/v1/callback/bank-account', {
+            headers: {
+                'Content-Type': 'application/json',
+                'Cookie': 'MOJi=1124246026.6007.0000',
+            },
+            data: {
+                Envelope: {
+                    Header: {
+                        MsgHdrRq: {
+                            MsgUID: '24000226544656-S20240729091810',
+                            Cnfd: '0',
+                            PID: '10100',
+                            CRN: msgUIDBank,
+                            Status: 'S0000000',
+                            SRN: nafithNumBank,
+                            MsgDtTm: '2024-07-29T09:18:10',
+                            ChID: 'B2B',
+                        },
                     },
-                },
-                Body: {
-                    RPGetBalsInfoCallBackRq: {
-                        FIRsGetBalsInfo: [
-                            {
-                                AcctsList: {
-                                    AccInfo: [{
-                                        AccStatus: '01',
-                                        PrdUsrsList: {
-                                            UsrInfo: [{
-                                                Name: 'احمد بن حسن بن حسن الشاقر',
-                                                Id: '1986789880',
-                                                UsrType: '01',
-                                                IdType: '1',
-                                            }],
-                                        },
-                                        AvailBal: '1000',
-                                        AccNum: '720000002011032020011',
-                                        TotBal: '0.57',
-                                        JntAcc: 'n',
-                                        IBAN: 'SA5720000002011032020011',
-                                        AccType: 'حساب جاري',
-                                        AccCur: '1',
-                                        BalDt: '2024-07-29',
-                                    }],
+                    Body: {
+                        RPGetBalsInfoCallBackRq: {
+                            FIRsGetBalsInfo: [
+                                {
+                                    AcctsList: {
+                                        AccInfo: [{
+                                            AccStatus: '01',
+                                            PrdUsrsList: {
+                                                UsrInfo: [{
+                                                    Name: 'احمد بن حسن بن حسن الشاقر',
+                                                    Id: '1986789880',
+                                                    UsrType: '01',
+                                                    IdType: '1',
+                                                }],
+                                            },
+                                            AvailBal: '1000',
+                                            AccNum: '720000002011032020011',
+                                            TotBal: '0.57',
+                                            JntAcc: 'n',
+                                            IBAN: 'SA5720000002011032020011',
+                                            AccType: 'حساب جاري',
+                                            AccCur: '1',
+                                            BalDt: '2024-07-29',
+                                        }],
+                                    },
+                                    FIRsStatus: 'S0000000',
+                                    FICode: '6',
                                 },
-                                FIRsStatus: 'S0000000',
-                                FICode: '6',
-                            },
-                            {
-                                AcctsList: {
-                                    AccInfo: [{
-                                        AccStatus: '01',
-                                        PrdUsrsList: {
-                                            UsrInfo: [{
-                                                Name: 'احمد بن حسن بن حسن الشاقر',
-                                                Id: '1986789880',
-                                                UsrType: '01',
-                                                IdType: '1',
-                                            }],
-                                        },
-                                        AvailBal: '30000',
-                                        AccNum: '20000002011032020012',
-                                        TotBal: '80000',
-                                        JntAcc: 'n',
-                                        IBAN: 'SA5720000002011032020012',
-                                        AccType: 'حساب جاري',
-                                        AccCur: '1',
-                                        BalDt: '2024-07-29',
-                                    }],
+                                {
+                                    AcctsList: {
+                                        AccInfo: [{
+                                            AccStatus: '01',
+                                            PrdUsrsList: {
+                                                UsrInfo: [{
+                                                    Name: 'احمد بن حسن بن حسن الشاقر',
+                                                    Id: '1986789880',
+                                                    UsrType: '01',
+                                                    IdType: '1',
+                                                }],
+                                            },
+                                            AvailBal: '30000',
+                                            AccNum: '20000002011032020012',
+                                            TotBal: '80000',
+                                            JntAcc: 'n',
+                                            IBAN: 'SA5720000002011032020012',
+                                            AccType: 'حساب جاري',
+                                            AccCur: '1',
+                                            BalDt: '2024-07-29',
+                                        }],
+                                    },
+                                    FIRsStatus: 'S0000000',
+                                    FICode: '1',
                                 },
-                                FIRsStatus: 'S0000000',
-                                FICode: '1',
-                            },
-                            {
-                                AcctsList: {
-                                    AccInfo: [{
-                                        AccStatus: '01',
-                                        PrdUsrsList: {
-                                            UsrInfo: [{
-                                                Name: 'احمد بن حسن بن حسن الشاقر',
-                                                Id: '1986789880',
-                                                UsrType: '01',
-                                                IdType: '1',
-                                            }],
-                                        },
-                                        AvailBal: '0.57',
-                                        AccNum: '000002011032020013',
-                                        TotBal: '0.57',
-                                        JntAcc: 'n',
-                                        IBAN: 'SA5720000002011032020013',
-                                        AccType: 'حساب جاري',
-                                        AccCur: '1',
-                                        BalDt: '2024-07-29',
-                                    }],
+                                {
+                                    AcctsList: {
+                                        AccInfo: [{
+                                            AccStatus: '01',
+                                            PrdUsrsList: {
+                                                UsrInfo: [{
+                                                    Name: 'احمد بن حسن بن حسن الشاقر',
+                                                    Id: '1986789880',
+                                                    UsrType: '01',
+                                                    IdType: '1',
+                                                }],
+                                            },
+                                            AvailBal: '0.57',
+                                            AccNum: '000002011032020013',
+                                            TotBal: '0.57',
+                                            JntAcc: 'n',
+                                            IBAN: 'SA5720000002011032020013',
+                                            AccType: 'حساب جاري',
+                                            AccCur: '1',
+                                            BalDt: '2024-07-29',
+                                        }],
+                                    },
+                                    FIRsStatus: 'S0000000',
+                                    FICode: '1',
                                 },
-                                FIRsStatus: 'S0000000',
-                                FICode: '1',
-                            },
-                        ],
+                            ],
+                        },
                     },
                 },
             },
-        },
-    });
+        });
 
-    expect(response.status()).toBe(200);
-    console.log('✅ Bank Callback API response:', await response.json());
-}
+        expect(response.status()).toBe(200);
+        console.log('✅ Bank Callback API response:', await response.json());
+    }
 
     // ─────────────────────────────────────────
     // INVESTMENT FLOW
     // ─────────────────────────────────────────
 
-
-async openInvestmentInquiry() {
+    async openInvestmentInquiry() {
     const investmentRow = this.page.locator('tr', { hasText: 'Investments' }).filter({ hasText: 'requested' });
     await investmentRow.locator('a').first().click();
     await this.page.waitForTimeout(2000);
     console.log('✅ Clicked on Investment inquiry row.');
 
-    // Generate NEW Nafith number and fill into Django
     const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
     nafithNumInvestment = Array.from({ length: 15 }, () =>
         characters.charAt(Math.floor(Math.random() * characters.length))
     ).join('');
 
-    // Fill new Nafith into Django field
     await this.page.locator('#id_nafith_number').fill(nafithNumInvestment);
     console.log(`✅ New Investment Nafith number filled: ${nafithNumInvestment}`);
 
-    // Go back WITHOUT saving - save happens after API success
+    msgUIDInvestment = await this.page.locator('#id_msg_uid').inputValue();
+    console.log(`✅ Investment Message UID: ${msgUIDInvestment}`);
+
+    // Save WITHOUT changing state - state remains requested
+    await this.page.locator('input[type="submit"][value="Save"]').click();
+    await this.page.waitForTimeout(3000);
+    console.log('✅ Investment inquiry saved with state remaining requested.');
+
     await this.page.goto(`https://ops-merath.api.azm-dev.com/admin/estates_list/inquiry/?estates_list_id=${estateListId}`);
     await this.page.waitForLoadState('networkidle');
     await this.page.waitForTimeout(2000);
-    console.log('✅ Back to inquiry list without saving.');
+    console.log('✅ Back to inquiry list.');
 }
-// Step 9: Investment Account Callback API
+
 async investmentAccountCallBack() {
     const apiContext = await request.newContext();
-
     console.log(`🔍 NafithNumber being sent to Investment API: ${nafithNumInvestment}`);
+    console.log(`🔍 CRN being sent to Investment API: ${msgUIDInvestment}`);
 
     const response = await apiContext.post('https://ops-merath.api.azm-dev.com/api/v1/callback/cma-inquiry', {
         headers: {
@@ -436,7 +334,7 @@ async investmentAccountCallBack() {
                 },
                 Body: {
                     Result: {
-                        NafithNumber: nafithNumInvestment, // ✅ from Django
+                        NafithNumber: nafithNumInvestment,
                         ReplyStatus: '2',
                         ReplyDate: '2025-12-05',
                         InquiryReplies: [
@@ -458,92 +356,227 @@ async investmentAccountCallBack() {
         },
     });
 
-    const responseBody = await response.json();
-    console.log(`🔍 Status: ${response.status()}`);
-    console.log(`🔍 Response: ${JSON.stringify(responseBody, null, 2)}`);
-
-    if (response.status() === 200) {
-        console.log('✅ Investment API success - saving inquiry in Django.');
-
-        // Navigate to Investment inquiry and save
-        const investmentRow = this.page.locator('tr', { hasText: 'Investments' }).filter({ hasText: 'requested' });
-        await investmentRow.locator('a').first().click();
-        await this.page.waitForTimeout(2000);
-
-        await this.page.locator('#id_state').selectOption('completed');
-        await this.page.locator('#id_completed_at_0').fill('2026-03-19');
-        await this.page.locator('#id_completed_at_1').fill('12:00:00');
-
-        await this.page.locator('input[type="submit"][value="Save"]').click();
-        await this.page.waitForTimeout(3000);
-        console.log('✅ Investment inquiry saved in Django.');
-
-        // Go back to inquiry list
-        await this.page.goto(`https://ops-merath.api.azm-dev.com/admin/estates_list/inquiry/?estates_list_id=${estateListId}`);
-        await this.page.waitForLoadState('networkidle');
-        await this.page.waitForTimeout(2000);
-
-    } else {
-        console.log(`⚠️ Investment API returned ${response.status()} - NOT saving in Django!`);
-    }
+    expect(response.status()).toBe(200);
+    console.log('✅ Investment Callback API response:', await response.json());
 }
 
-// Unified: Complete all remaining requested inquiries (excluding Bank and Investments)
-async completeRemainingInquiries() {
-    await this.page.goto(`https://ops-merath.api.azm-dev.com/admin/estates_list/inquiry/?estates_list_id=${estateListId}`);
-    await this.page.waitForLoadState('networkidle');
-    await this.page.waitForTimeout(3000);
-    console.log('✅ Navigated to Inquiry list page.');
+    // ─────────────────────────────────────────
+    // REMAINING INQUIRIES
+    // ─────────────────────────────────────────
 
-    while (true) {
-        // Skip Bank and Investments - they are handled by API callbacks
-        const requestedRows = this.page.locator('tr', { hasText: 'requested' })
-            .filter({ hasNotText: 'Bank' })
-            .filter({ hasNotText: 'Investments' });
+    async completeRemainingInquiries() {
+        await this.page.goto(`https://ops-merath.api.azm-dev.com/admin/estates_list/inquiry/?estates_list_id=${estateListId}`);
+        await this.page.waitForLoadState('networkidle');
+        await this.page.waitForTimeout(3000);
+        console.log('✅ Navigated to Inquiry list page.');
 
-        const rowCount = await requestedRows.count();
+        while (true) {
+            const requestedRows = this.page.locator('tr', { hasText: 'requested' })
+                .filter({ hasNotText: 'Bank' })
+                .filter({ hasNotText: 'Investments' });
 
-        if (rowCount === 0) {
-            console.log('✅ No more requested inquiries!');
-            break;
+            const rowCount = await requestedRows.count();
+
+            if (rowCount === 0) {
+                console.log('✅ No more requested inquiries!');
+                break;
+            }
+
+            console.log(`✅ Found ${rowCount} requested inquiries remaining.`);
+            await requestedRows.first().locator('a').first().click();
+            await this.page.waitForTimeout(2000);
+
+            await this.page.locator('#id_state').selectOption('completed');
+            await this.page.locator('#id_completed_at_0').fill('2026-03-18');
+            await this.page.locator('#id_completed_at_1').fill('12:00:00');
+
+            await this.page.locator('input[type="submit"][value="Save"]').click();
+            await this.page.waitForTimeout(3000);
+            console.log('✅ Inquiry saved.');
+
+            await this.page.goto(`https://ops-merath.api.azm-dev.com/admin/estates_list/inquiry/?estates_list_id=${estateListId}`);
+            await this.page.waitForLoadState('networkidle');
+            await this.page.waitForTimeout(2000);
+        }
+        console.log('✅ All remaining inquiries completed!');
+    }
+
+    // ─────────────────────────────────────────
+    // HEIR INQUIRIES FLOW
+    // ─────────────────────────────────────────
+
+    private generateUniqueIBAN(): string {
+        const digits = Array.from({ length: 22 }, () => Math.floor(Math.random() * 10)).join('');
+        return `SA${digits}`;
+    }
+
+    private generateUniqueAccNum(): string {
+        return Array.from({ length: 14 }, () => Math.floor(Math.random() * 10)).join('');
+    }
+
+    async completeHeirInquiries() {
+        const heirInquiryUrl = `https://ops-merath.api.azm-dev.com/admin/heirs_list/heirinquiry/?all=&inheritance__id__exact=${inheritanceId}`;
+        await this.page.goto(heirInquiryUrl);
+        await this.page.waitForLoadState('networkidle');
+        await this.page.waitForTimeout(3000);
+        console.log('✅ Navigated to Heir Inquiries page.');
+
+        let heirIndex = 0;
+
+        while (true) {
+            const requestedRows = this.page.locator('tr', { hasText: 'requested' });
+            const rowCount = await requestedRows.count();
+
+            if (rowCount === 0) {
+                console.log('✅ No more requested heir inquiries!');
+                break;
+            }
+
+            console.log(`✅ Found ${rowCount} requested heir inquiries remaining.`);
+            await requestedRows.first().locator('a').first().click();
+            await this.page.waitForTimeout(2000);
+
+            const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            const nafithNum = Array.from({ length: 15 }, () =>
+                characters.charAt(Math.floor(Math.random() * characters.length))
+            ).join('');
+
+            await this.page.locator('#id_nafith_number').fill(nafithNum);
+            console.log(`✅ Heir ${heirIndex + 1} nafith number filled: ${nafithNum}`);
+
+            const msgUID = await this.page.locator('#id_msg_uid').inputValue();
+            console.log(`✅ Heir ${heirIndex + 1} Message UID: ${msgUID}`);
+
+            await this.page.locator('#id_state').selectOption('completed');
+
+            await this.page.locator('input[type="submit"][value="Save"]').click();
+            await this.page.waitForTimeout(3000);
+            console.log(`✅ Heir inquiry ${heirIndex + 1} saved in Django.`);
+
+            await this.heirBankAccountCallBack(nafithNum, msgUID, heirIndex);
+            heirIndex++;
+
+            await this.page.goto(heirInquiryUrl);
+            await this.page.waitForLoadState('networkidle');
+            await this.page.waitForTimeout(2000);
         }
 
-        console.log(`✅ Found ${rowCount} requested inquiries remaining.`);
-        await requestedRows.first().locator('a').first().click();
-        await this.page.waitForTimeout(2000);
-
-        await this.page.locator('#id_state').selectOption('completed');
-        await this.page.locator('#id_completed_at_0').fill('2026-03-18');
-        await this.page.locator('#id_completed_at_1').fill('12:00:00');
-
-        await this.page.locator('input[type="submit"][value="Save"]').click();
-        await this.page.waitForTimeout(3000);
-        console.log('✅ Inquiry saved.');
-
-        await this.page.goto(`https://ops-merath.api.azm-dev.com/admin/estates_list/inquiry/?estates_list_id=${estateListId}`);
-        await this.page.waitForLoadState('networkidle');
-        await this.page.waitForTimeout(2000);
+        console.log('✅ All heir inquiries completed!');
     }
-    console.log('✅ All remaining inquiries completed!');
-}
 
-// Return back to Estate Inventory page on portal
-async returnToEstateInventory() {
-    // Switch back to first tab (portal)
-    const pages = this.page.context().pages();
-    this.page = pages[0];
-    await this.page.bringToFront();
-    console.log('✅ Switched back to portal tab.');
+    async heirBankAccountCallBack(nafithNum: string, msgUID: string, heirIndex: number) {
+        const apiContext = await request.newContext();
 
-    // Reload the page to get fresh data
-    await this.page.reload();
-    await this.page.waitForTimeout(3000);
-    console.log('✅ Portal page reloaded.');
+        console.log(`🔍 Heir ${heirIndex + 1} - SRN (nafith): ${nafithNum}`);
+        console.log(`🔍 Heir ${heirIndex + 1} - CRN (msgUID): ${msgUID}`);
 
-    // Navigate to حصر التركة tab
-    await this.page.locator('div.tab-title', { hasText: 'حصر التركة' }).click();
-    await this.page.waitForTimeout(3000);
-    console.log('✅ Navigated to حصر التركة tab!');
-}
+        const response = await apiContext.post('https://ops-merath.api.azm-dev.com/api/v1/callback/heir-bank-account', {
+            headers: {
+                'Content-Type': 'application/json',
+                'Cookie': 'MOJi=1124246026.6007.0000',
+            },
+            data: {
+                Envelope: {
+                    Header: {
+                        MsgHdrRq: {
+                            ChID: 'B2B',
+                            SRN: nafithNum,
+                            Status: 'S0000000',
+                            MsgUID: '25000146954782-S20250206001131',
+                            MsgDtTm: '2025-02-06T00:11:31',
+                            PID: '10100',
+                            CRN: msgUID,
+                        },
+                    },
+                    Body: {
+                        RPGetAcctsInfoCallBackRq: {
+                            FIRsGetAcctsInfo: [
+                                {
+                                    FIRsStatus: 'S0000000',
+                                    FICode: '6',
+                                    AcctsList: {
+                                        AccInfo: [
+                                            {
+                                                IBAN: this.generateUniqueIBAN(),
+                                                AccType: 'حساب جاري',
+                                                PrdUsrsList: {
+                                                    UsrInfo: [{
+                                                        Name: 'وريث',
+                                                        UsrType: '01',
+                                                        Id: '1082986272',
+                                                        IdType: '1',
+                                                    }],
+                                                },
+                                                AccStatus: '01',
+                                                OpnDt: '2006-01-24',
+                                                AccNum: this.generateUniqueAccNum(),
+                                                AccCur: '1',
+                                                JntAcc: 'n',
+                                            },
+                                            {
+                                                IBAN: this.generateUniqueIBAN(),
+                                                AccType: 'حساب جاري',
+                                                PrdUsrsList: {
+                                                    UsrInfo: [{
+                                                        Name: 'وريث',
+                                                        UsrType: '01',
+                                                        Id: '1082986272',
+                                                        IdType: '1',
+                                                    }],
+                                                },
+                                                AccStatus: '02',
+                                                OpnDt: '2006-01-24',
+                                                AccNum: this.generateUniqueAccNum(),
+                                                AccCur: '1',
+                                                JntAcc: 'n',
+                                            },
+                                            {
+                                                IBAN: this.generateUniqueIBAN(),
+                                                AccType: 'حساب جاري',
+                                                PrdUsrsList: {
+                                                    UsrInfo: [{
+                                                        Name: 'وريث',
+                                                        UsrType: '01',
+                                                        Id: '1082986272',
+                                                        IdType: '1',
+                                                    }],
+                                                },
+                                                AccStatus: '02',
+                                                OpnDt: '1998-03-11',
+                                                AccNum: this.generateUniqueAccNum(),
+                                                AccCur: '1',
+                                                JntAcc: 'n',
+                                            },
+                                        ],
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                },
+            },
+        });
 
+        expect(response.status()).toBe(200);
+        console.log(`✅ Heir ${heirIndex + 1} Bank Callback response:`, await response.json());
+    }
+
+    // ─────────────────────────────────────────
+    // RETURN TO PORTAL
+    // ─────────────────────────────────────────
+
+    async returnToEstateInventory() {
+        const pages = this.page.context().pages();
+        this.page = pages[0];
+        await this.page.bringToFront();
+        console.log('✅ Switched back to portal tab.');
+
+        await this.page.reload();
+        await this.page.waitForTimeout(3000);
+        console.log('✅ Portal page reloaded.');
+
+        await this.page.locator('div.tab-title', { hasText: 'حصر التركة' }).click();
+        await this.page.waitForTimeout(3000);
+        console.log('✅ Navigated to حصر التركة tab!');
+    }
 }
