@@ -9,8 +9,8 @@ export const testData = {
         expectedName: 'عبدالرحمن احمد عبدالرحمن العباد'
     },
     deceased: {
-        idNumber: '1046605356',
-        dob: '1947/01/01',
+        idNumber: '1051865564',
+        dob: '1940/01/01',
         file1Path: 'test-data/DumyFile1.pdf',
         file2Path: 'test-data/DumyFile2.pdf'
     },
@@ -30,6 +30,6 @@ export const testData = {
         dob: '1972/07/27'
     },
     dynamic: {
-        requestId: '101962'
+        requestId: '145518'
     }
 }; 
