@@ -6,11 +6,11 @@ export const testData = {
     },
     applicant: {
         mobile: '0511122334',
-        expectedName: 'عبدالرحمن احمد عبدالرحمن العباد'
+        expectedName: 'محمد فهد عبدالله الشهراني'
     },
     deceased: {
-        idNumber: '1046605356',
-        dob: '1947/01/01',
+        idNumber: '1018880573',
+        dob: '1940/01/01',
         file1Path: 'test-data/DumyFile1.pdf',
         file2Path: 'test-data/DumyFile2.pdf'
     },
@@ -30,6 +30,6 @@ export const testData = {
         dob: '1972/07/27'
     },
     dynamic: {
-        requestId: '101962'
+        requestId: '468845'
     }
 }; 

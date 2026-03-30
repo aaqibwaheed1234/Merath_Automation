@@ -415,25 +415,36 @@ async investmentAccountCallBack() {
     }
 
     async completeHeirInquiries() {
-        const heirInquiryUrl = `https://ops-merath.api.azm-dev.com/admin/heirs_list/heirinquiry/?all=&inheritance__id__exact=${inheritanceId}`;
+        const heirInquiryUrl = `https://ops-merath.api.azm-dev.com/admin/heirs_list/heirinquiry/?all=`;
         await this.page.goto(heirInquiryUrl);
         await this.page.waitForLoadState('networkidle');
         await this.page.waitForTimeout(3000);
         console.log('✅ Navigated to Heir Inquiries page.');
+        console.log(`🔍 URL: ${this.page.url()}`);
 
         let heirIndex = 0;
 
         while (true) {
-            const requestedRows = this.page.locator('tr', { hasText: 'requested' });
+            // Filter rows by inheritanceId, requested state, and category ID 2 only
+            const requestedRows = this.page.locator('#result_list tbody tr')
+                .filter({ hasText: inheritanceId })
+                .filter({ hasText: 'requested' })
+                .filter({ has: this.page.locator('td.field-category_id', { hasText: '2' }) });
             const rowCount = await requestedRows.count();
+            console.log(`🔍 Rows matching inheritanceId: ${rowCount}`);
 
             if (rowCount === 0) {
-                console.log('✅ No more requested heir inquiries!');
+                console.log('✅ No more heir inquiries!');
                 break;
             }
 
-            console.log(`✅ Found ${rowCount} requested heir inquiries remaining.`);
-            await requestedRows.first().locator('a').first().click();
+            console.log(`✅ Found ${rowCount} heir inquiries remaining.`);
+
+            const firstRow = requestedRows.first();
+            const categoryId = (await firstRow.locator('td.field-category_id').textContent() ?? '').trim();
+            console.log(`✅ Heir ${heirIndex + 1} Category ID: ${categoryId}`);
+
+            await firstRow.locator('a').first().click();
             await this.page.waitForTimeout(2000);
 
             const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
@@ -441,19 +452,27 @@ async investmentAccountCallBack() {
                 characters.charAt(Math.floor(Math.random() * characters.length))
             ).join('');
 
-            await this.page.locator('#id_nafith_number').fill(nafithNum);
+            await this.page.getByRole('textbox', { name: 'Srn:' }).fill(nafithNum);
             console.log(`✅ Heir ${heirIndex + 1} nafith number filled: ${nafithNum}`);
 
-            const msgUID = await this.page.locator('#id_msg_uid').inputValue();
+            const msgUID = await this.page.getByRole('textbox', { name: 'Msg uid:' }).inputValue();
             console.log(`✅ Heir ${heirIndex + 1} Message UID: ${msgUID}`);
 
-            await this.page.locator('#id_state').selectOption('completed');
+            if (categoryId === '2') {
+                await this.page.getByTitle('---------').click();
+                await this.page.getByRole('treeitem', { name: 'S1000000' }).click();
+                // state stays as 'requested' - API will set it to completed on 200
+                await this.page.getByRole('button', { name: 'Save', exact: true }).click();
+                await this.page.waitForTimeout(4000);
+                console.log(`✅ Heir ${heirIndex + 1} status set to S1000000, state kept as requested.`);
+                await this.heirBankAccountCallBack(nafithNum, msgUID, heirIndex);
+            } else {
+                await this.page.locator('#id_state').selectOption('completed');
+                await this.page.locator('input[type="submit"][value="Save"]').click();
+                await this.page.waitForTimeout(3000);
+                console.log(`✅ Heir ${heirIndex + 1} saved as completed.`);
+            }
 
-            await this.page.locator('input[type="submit"][value="Save"]').click();
-            await this.page.waitForTimeout(3000);
-            console.log(`✅ Heir inquiry ${heirIndex + 1} saved in Django.`);
-
-            await this.heirBankAccountCallBack(nafithNum, msgUID, heirIndex);
             heirIndex++;
 
             await this.page.goto(heirInquiryUrl);
@@ -557,8 +576,10 @@ async investmentAccountCallBack() {
             },
         });
 
+        const responseBody = await response.json();
+        console.log(`🔍 Heir ${heirIndex + 1} Bank Callback status: ${response.status()}`);
+        console.log(`🔍 Heir ${heirIndex + 1} Bank Callback response:`, JSON.stringify(responseBody, null, 2));
         expect(response.status()).toBe(200);
-        console.log(`✅ Heir ${heirIndex + 1} Bank Callback response:`, await response.json());
     }
 
     // ─────────────────────────────────────────

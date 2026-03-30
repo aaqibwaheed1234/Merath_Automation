@@ -13,11 +13,11 @@ test('Mirath Portal - Estate Inventory Cash Flow', async ({ page }) => {
     console.log('🚀 Login Passed!');
 
     // 2. Navigate to الطلبات & search & open request
-    await estatePage.navigateToRequestDetails('4631826');
+    await estatePage.navigateToRequestDetails(testData.dynamic.requestId);
     console.log('🚀 Request Opened!');
 
     // 3. Verify page
-    await estatePage.verifyRequestDetailsPage('4631826');
+    await estatePage.verifyRequestDetailsPage(testData.dynamic.requestId);
     console.log('🚀 Page Verified!');
 
     // 4. Navigate to حصر التركة tab
