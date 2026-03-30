@@ -6,7 +6,7 @@ export const testData = {
     },
     applicant: {
         mobile: '0511122334',
-        expectedName: 'عبدالرحمن احمد عبدالرحمن العباد'
+        expectedName: 'محمد فهد عبدالله الشهراني'
     },
     deceased: {
         idNumber: '1051865564',
