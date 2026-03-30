@@ -9,7 +9,7 @@ export const testData = {
         expectedName: 'محمد فهد عبدالله الشهراني'
     },
     deceased: {
-        idNumber: '1018880573',
+        idNumber: '1051865564',
         dob: '1940/01/01',
         file1Path: 'test-data/DumyFile1.pdf',
         file2Path: 'test-data/DumyFile2.pdf'
@@ -30,6 +30,6 @@ export const testData = {
         dob: '1972/07/27'
     },
     dynamic: {
-        requestId: '468845'
+        requestId: '145518'
     }
 }; 

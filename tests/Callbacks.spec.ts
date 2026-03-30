@@ -70,6 +70,6 @@ test('Mirath Portal - Estate Inventory Cash Flow', async ({ page }) => {
     console.log('🚀 All Heir Inquiries Completed!');
 
     // 16. Return to Estate Inventory page
-   await estatePage.returnToEstateInventory();
-   console.log('🚀 Returned to Estate Inventory Page!');
+    await estatePage.returnToEstateInventory();
+    console.log('🚀 Returned to Estate Inventory Page!');
 });
