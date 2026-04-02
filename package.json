@@ -4,10 +4,12 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "build": "tsc",
     "test:application": "npx playwright test tests/ApplicationCreation.spec.ts --headed",
     "test:callbacks": "npx playwright test tests/Callbacks.spec.ts --headed",
     "test:divisions": "npx playwright test tests/Division.spec.ts --headed",
     "test:approvals": "npx playwright test tests/Approvals.spec.ts --headed",
+    "test:division": "npx playwright test tests/Division.spec.ts --headed",
     "test:report": "npx playwright show-report"
   },
   "keywords": [],

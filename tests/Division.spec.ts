@@ -2,7 +2,11 @@ import { test } from '@playwright/test';
 import { testData } from '../test-data/testData.js';
 import { LoginPage } from '../pages/LoginPage.js';
 import { EstateListPage } from '../pages/EstateListPage.js';
+<<<<<<< HEAD
 import { DivisionPage } from '../pages/Divison.js';
+=======
+import { DivisionPage } from '../pages/Division.js';
+>>>>>>> 8970655246801d825b3677ce9b883df8356c6601
 
 test('Mirath Portal - Division Flow', async ({ page }) => {
     const loginPage = new LoginPage(page);
@@ -58,6 +62,7 @@ test('Mirath Portal - Division Flow', async ({ page }) => {
     await divisionPage.clickStartSelection();
     console.log('🚀 بدء عملية الاختيار Clicked!');
 
+<<<<<<< HEAD
     // 12. Select active account and save (extracts tarikaRequestNumber + ibanList)
     await divisionPage.selectActiveAccount();
     console.log('🚀 Active Account Selected and Saved!');
@@ -74,4 +79,10 @@ test('Mirath Portal - Division Flow', async ({ page }) => {
     await divisionPage.sendTransferFundsResult();
     console.log('🚀 Transfer Funds Result Sent!');
 
+=======
+    // 12. Select active account and save
+    await divisionPage.selectActiveAccount();
+    console.log('🚀 Active Account Selected and Saved!');
+
+>>>>>>> 8970655246801d825b3677ce9b883df8356c6601
 });
