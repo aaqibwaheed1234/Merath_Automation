@@ -58,8 +58,20 @@ test('Mirath Portal - Division Flow', async ({ page }) => {
     await divisionPage.clickStartSelection();
     console.log('🚀 بدء عملية الاختيار Clicked!');
 
-    // 12. Select active account and save
+    // 12. Select active account and save (extracts tarikaRequestNumber + ibanList)
     await divisionPage.selectActiveAccount();
     console.log('🚀 Active Account Selected and Saved!');
+
+    // 13. Send Tarika Fund Transfer Status for Bank
+    await divisionPage.sendTarikaFundTransferStatusBank();
+    console.log('🚀 Tarika Fund Transfer Status Sent!');
+
+    // 14. Send Tarika Distribute Req
+    await divisionPage.sendTarikaDistributeReq();
+    console.log('🚀 Tarika Distribute Req Sent!');
+
+    // 15. Send Transfer Funds Result
+    await divisionPage.sendTransferFundsResult();
+    console.log('🚀 Transfer Funds Result Sent!');
 
 });
