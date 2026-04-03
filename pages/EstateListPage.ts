@@ -278,27 +278,107 @@ export class EstateListPage {
     // INVESTMENT FLOW
     // ─────────────────────────────────────────
 
-    async openInvestmentInquiry() {
+//     async openInvestmentInquiry() {
+//     const investmentRow = this.page.locator('tr', { hasText: 'Investments' }).filter({ hasText: 'requested' });
+//     await investmentRow.locator('a').first().click();
+//     await this.page.waitForTimeout(2000);
+//     console.log('✅ Clicked on Investment inquiry row.');
+
+//     const hexChars = '0123456789abcdef';
+//     const part1 = Array.from({ length: 12 }, () => hexChars.charAt(Math.floor(Math.random() * hexChars.length))).join('');
+//     const part2 = Array.from({ length: 5 }, () => hexChars.charAt(Math.floor(Math.random() * hexChars.length))).join('');
+//     nafithNumInvestment = `${part1}-${part2}`;
+
+//     await this.page.locator('#id_nafith_number').fill(nafithNumInvestment);
+//     console.log(`✅ New Investment Nafith number filled: ${nafithNumInvestment}`);
+
+//     msgUIDInvestment = await this.page.locator('#id_msg_uid').inputValue();
+//     console.log(`✅ Investment Message UID: ${msgUIDInvestment}`);
+
+//     // Save WITHOUT changing state - state remains requested
+//     await this.page.locator('input[type="submit"][value="Save"]').click();
+//     await this.page.waitForTimeout(3000);
+//     console.log('✅ Investment inquiry saved with state remaining requested.');
+
+//     await this.page.goto(`https://ops-merath.api.azm-dev.com/admin/estates_list/inquiry/?estates_list_id=${estateListId}`);
+//     await this.page.waitForLoadState('networkidle');
+//     await this.page.waitForTimeout(2000);
+//     console.log('✅ Back to inquiry list.');
+// }
+
+// async investmentAccountCallBack() {
+//     const apiContext = await request.newContext();
+//     console.log(`🔍 NafithNumber being sent to Investment API: ${nafithNumInvestment}`);
+//     console.log(`🔍 CRN being sent to Investment API: ${msgUIDInvestment}`);
+
+//     const response = await apiContext.post('https://ops-merath.api.azm-dev.com/api/v1/callback/cma-inquiry', {
+//         headers: {
+//             'Content-Type': 'application/json',
+//             'Cookie': 'MOJi=1124246026.6007.0000',
+//         },
+//         data: {
+//             Envelope: {
+//                 Header: {
+//                     SOAPHeader: {
+//                         AuthenticationKey: 'test',
+//                         ServiceKey: 'NULL',
+//                         Parameters: [
+//                             {
+//                                 Name: 'MsgId',
+//                                 Value: '106-1-11e80ffb-9bfc-4c73-b558-20b39bfbbd65',
+//                             },
+//                         ],
+//                         SourceID: '9000',
+//                         SourceName: 'CMA',
+//                     },
+//                 },
+//                 Body: {
+//                     Result: {
+//                         NafithNumber: nafithNumInvestment,
+//                         ReplyStatus: '2',
+//                         ReplyDate: '2025-12-05',
+//                         InquiryReplies: [
+//                             {
+//                                 APNumber: '145',
+//                                 ReplyDate: '2025-12-03',
+//                                 HasRestrictions: 'false',
+//                                 InvestmentAccounts: [
+//                                     {
+//                                         AccountNumber: '198269',
+//                                         AccountBalance: '0.00',
+//                                     },
+//                                 ],
+//                             },
+//                         ],
+//                     },
+//                 },
+//             },
+//         },
+//     });
+
+//     expect(response.status()).toBe(200);
+//     console.log('✅ Investment Callback API response:', await response.json());
+// }
+async openInvestmentInquiry() {
     const investmentRow = this.page.locator('tr', { hasText: 'Investments' }).filter({ hasText: 'requested' });
     await investmentRow.locator('a').first().click();
     await this.page.waitForTimeout(2000);
     console.log('✅ Clicked on Investment inquiry row.');
 
-    const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-    nafithNumInvestment = Array.from({ length: 15 }, () =>
-        characters.charAt(Math.floor(Math.random() * characters.length))
-    ).join('');
+    // Generate random Nafith number
+    const hexChars = '0123456789abcdef';
+    const part1 = Array.from({ length: 12 }, () => hexChars.charAt(Math.floor(Math.random() * hexChars.length))).join('');
+    const part2 = Array.from({ length: 5 }, () => hexChars.charAt(Math.floor(Math.random() * hexChars.length))).join('');
+    nafithNumInvestment = `${part1}-${part2}`;
 
+    // Fill only Nafith number — do NOT touch msg_uid
     await this.page.locator('#id_nafith_number').fill(nafithNumInvestment);
     console.log(`✅ New Investment Nafith number filled: ${nafithNumInvestment}`);
 
-    msgUIDInvestment = await this.page.locator('#id_msg_uid').inputValue();
-    console.log(`✅ Investment Message UID: ${msgUIDInvestment}`);
-
-    // Save WITHOUT changing state - state remains requested
+    // Save WITHOUT changing state
     await this.page.locator('input[type="submit"][value="Save"]').click();
     await this.page.waitForTimeout(3000);
-    console.log('✅ Investment inquiry saved with state remaining requested.');
+    console.log('✅ Investment inquiry saved.');
 
     await this.page.goto(`https://ops-merath.api.azm-dev.com/admin/estates_list/inquiry/?estates_list_id=${estateListId}`);
     await this.page.waitForLoadState('networkidle');
@@ -309,7 +389,6 @@ export class EstateListPage {
 async investmentAccountCallBack() {
     const apiContext = await request.newContext();
     console.log(`🔍 NafithNumber being sent to Investment API: ${nafithNumInvestment}`);
-    console.log(`🔍 CRN being sent to Investment API: ${msgUIDInvestment}`);
 
     const response = await apiContext.post('https://ops-merath.api.azm-dev.com/api/v1/callback/cma-inquiry', {
         headers: {
@@ -334,7 +413,7 @@ async investmentAccountCallBack() {
                 },
                 Body: {
                     Result: {
-                        NafithNumber: nafithNumInvestment,
+                        NafithNumber: nafithNumInvestment, // ✅ Only this is dynamic
                         ReplyStatus: '2',
                         ReplyDate: '2025-12-05',
                         InquiryReplies: [
