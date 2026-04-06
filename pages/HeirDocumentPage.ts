@@ -66,57 +66,7 @@ export class HeirDocumentPage {
 
     }
 
-    // async fillArabicQuestionnaire(overrides: any) {
-    //     console.log("👉 Arabic Form filling started...");
-
-    //     // --- STEP 1: Bulk Fill (Sab ko No/0 kar dein) ---
-    //     const radioInputs = this.page.locator('input[type="radio"][value="0"]');
-    //     await radioInputs.first().waitFor({ state: 'attached', timeout: 50000 });
-    //     const radioCount = await radioInputs.count();
-    //     for (let i = 0; i < radioCount; i++) {
-    //         await radioInputs.nth(i).check({ force: true });
-    //     }
-
-    //     const numberInputs = this.page.locator('input[role="spinbutton"]');
-    //     const numberCount = await numberInputs.count();
-    //     for (let i = 0; i < numberCount; i++) {
-    //         await numberInputs.nth(i).click({ force: true });
-    //         await numberInputs.nth(i).fill('0');
-    //     }
-    //     console.log("✅ Default values (0/No) filled.");
-
-    //     // --- STEP 2: Custom Overrides ---
-    //     console.log("📝 Filling specific Arabic fields...");
-
-    //     // Married Before
-    //     const marriedBefore = this.page.locator('input[name="42"][value="1"]');
-    //     await marriedBefore.check({ force: true });
-    //     console.log("✅ Married Before: نعم");
-
-    //     // // Number of wives
-    //     // const wivesInput = this.page.locator('span[id="10"] input');
-    //     // await wivesInput.click({ force: true }); 
-    //     // await wivesInput.fill(overrides.wives);
-    //     // console.log(`✅ Number of Wives: ${overrides.wives}`);
-
-    //     // Male Children
-    //     const maleChildrenInput = this.page.locator('span[id="11"] input');
-    //     await maleChildrenInput.click({ force: true });
-    //     await maleChildrenInput.fill(overrides.maleChildren);
-    //     console.log(`✅ Living Male Children: ${overrides.maleChildren}`);
-
-    //     // // Female Children
-    //     // const femaleChildrenInput = this.page.locator('span[id="12"] input');
-    //     // await femaleChildrenInput.click({ force: true });
-    //     // await femaleChildrenInput.fill(overrides.femaleChildren);
-    //     // console.log(`✅ Living Female Children: ${overrides.femaleChildren}`);
-
-    //     console.log("🎉 Form completely filled according to requirements!");
-    //     await this.page.waitForTimeout(2000);
-
-    //     await this.page.getByRole('button', { name: 'احسب عدد الورثة' }).click();
-    //     await this.page.getByRole('button', { name: 'حفظ ومتابعة' }).click();
-    // }
+    
 
     async fillArabicQuestionnaire(overrides: any) {
     console.log("👉 Arabic Form filling started...");
