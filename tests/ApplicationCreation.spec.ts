@@ -39,5 +39,5 @@ test('Mirath Portal - E2E Flow', async ({ page }) => {
     console.log('Stored Application No.:', applicationNo);
 
     console.log("🏁 Test Execution Completed Successfully!");
-    await page.waitForTimeout(10000); // Just to observe the final state
+    await page.waitForTimeout(10000);
 });
