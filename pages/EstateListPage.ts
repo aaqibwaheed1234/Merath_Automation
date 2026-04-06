@@ -478,11 +478,43 @@ async investmentAccountCallBack() {
             await this.page.waitForTimeout(2000);
         }
         console.log('✅ All remaining inquiries completed!');
+
+        
     }
+
+
+
+    // ─────────────────────────────────────────
+    // INHERITANCE ADMIN - AUDITOR APPROVAL
+    // ─────────────────────────────────────────
+
+    async navigateToInheritanceAdmin() {
+        await this.page.goto(
+            `https://ops-merath.api.azm-dev.com/admin/inheritance/inheritance/${inheritanceId}/change/`
+        );
+        await this.page.waitForLoadState('networkidle');
+        await this.page.waitForTimeout(2000);
+        console.log(`✅ Navigated to Django admin inheritance change page: ${inheritanceId}`);
+    }
+
+    async approveInheritanceAuditorStatus() {
+        await this.page.locator('#id_auditor_status').selectOption('approved');
+        await this.page.waitForTimeout(1000);
+        console.log('✅ Auditor status set to Approved.');
+
+        await this.page.locator('input[type="submit"][value="Save"]').click();
+        await this.page.waitForLoadState('networkidle');
+        await this.page.waitForTimeout(2000);
+        console.log('✅ Inheritance saved with Approved auditor status.');
+    }
+
 
     // ─────────────────────────────────────────
     // HEIR INQUIRIES FLOW
     // ─────────────────────────────────────────
+
+
+
 
     private generateUniqueIBAN(): string {
         const digits = Array.from({ length: 22 }, () => Math.floor(Math.random() * 10)).join('');
