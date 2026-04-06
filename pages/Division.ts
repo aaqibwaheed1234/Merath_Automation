@@ -1,7 +1,7 @@
     import { Page, request, expect } from '@playwright/test';
     import { smartClick } from '../utils/smartActions.js';
    import { testData } from '../test-data/testData.js';
-    import test from 'node:test';
+    
 
     let inheritanceId: string = '';
     let tarikaRequestNumber: string = '';
