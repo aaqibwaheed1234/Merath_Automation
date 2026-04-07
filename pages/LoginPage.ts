@@ -1,4 +1,5 @@
 import { Page } from '@playwright/test';
+import locators from '../locators/loginLocators.json' with { type: 'json' };
 
 export class LoginPage {
     readonly page: Page;
@@ -12,21 +13,21 @@ export class LoginPage {
     }
 
     async loginWithNafath(username: string, password: string) {
-        await this.page.getByRole('button', { name: 'بدء تقديم طلب' }).click();
-        await this.page.getByText('الدخول عن طريق نفاذ').click();
+        await this.page.getByRole('button', { name: locators.loginPage.startRequestButton }).click();
+        await this.page.getByText(locators.loginPage.nafathLoginLink).click();
         
-        await this.page.getByRole('textbox', { name: 'اسم المستخدم \\ الهوية الوطنية' }).fill(username);
-        await this.page.getByRole('textbox', { name: 'كلمة المرور' }).fill(password);
-        await this.page.getByRole('button', { name: 'تسجيل الدخول' }).click();
+        await this.page.getByRole('textbox', { name: locators.loginPage.usernameInput }).fill(username);
+        await this.page.getByRole('textbox', { name: locators.loginPage.passwordInput }).fill(password);
+        await this.page.getByRole('button', { name: locators.loginPage.loginButton }).click();
     }
 
     async navigateToHeirService() {
-        await this.page.getByRole('link', { name: 'الخدمات الإلكترونية', exact: true }).click();
-        await this.page.locator('div').filter({ hasText: /^تصفح تفاصيل الخدمة$/ }).nth(1).click();
-        await this.page.getByRole('button', { name: 'بدء الخدمة' }).click();
-        await this.page.locator('.service_card').filter({ hasText: 'إصدار وثيقة حصر ورثة جديدة' }).getByRole('button').click();
+        await this.page.getByRole('link', { name: locators.heirServiceNav.eServicesLink, exact: true }).click();
+        await this.page.locator('div').filter({ hasText: new RegExp(locators.heirServiceNav.serviceDetailText) }).nth(1).click();
+        await this.page.getByRole('button', { name: locators.heirServiceNav.startServiceButton }).click();
+        await this.page.locator('.service_card').filter({ hasText: locators.heirServiceNav.newHeirDocCard }).getByRole('button').click();
         await this.page.waitForTimeout(2000);
-        await this.page.getByRole('button', { name: 'موافق', exact: true }).click();
+        await this.page.getByRole('button', { name: locators.heirServiceNav.confirmButton, exact: true }).click();
         await this.page.waitForTimeout(2000);
     }
 }

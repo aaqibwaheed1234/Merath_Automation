@@ -1,0 +1,39 @@
+{
+  "loginPage": {
+    "startRequestButton": "بدء تقديم طلب",
+    "nafathLoginLink": "الدخول عن طريق نفاذ",
+    "usernameInput": "اسم المستخدم \\ الهوية الوطنية",
+    "passwordInput": "كلمة المرور",
+    "loginButton": "تسجيل الدخول"
+  },
+  "heirServiceNav": {
+    "eServicesLink": "الخدمات الإلكترونية",
+    "serviceDetailText": "^تصفح تفاصيل الخدمة$",
+    "startServiceButton": "بدء الخدمة",
+    "newHeirDocCard": "إصدار وثيقة حصر ورثة جديدة",
+    "confirmButton": "موافق"
+  },
+  "heirDocumentPage": {
+    "applicantSectionHeader": "بيانات مقدم الطلب",
+    "relationDropdown": "#relationToInheritor",
+    "relationOption": "أصالة عن نفسه",
+    "mobileInput": "رقم الجوال",
+    "saveAndContinueButton": "حفظ ومتابعة",
+    "applicantNameText": "اسم مقدم الطلب",
+    "idTypeDropdown": "#idType",
+    "nationalIdOption": "هوية وطنية",
+    "idNumberInput": "رقم الهوية",
+    "dobInput": "تاريخ الميلاد",
+    "verifyButton": "تحقق",
+    "radioValueNo": "input[type='radio'][value='0']",
+    "numberSpinbutton": "input[role='spinbutton']",
+    "marriedBeforeRadio": "input[name='42'][value='1']",
+    "maleChildrenInput": "span[id='11'] input",
+    "calculateHeirsButton": "احسب عدد الورثة",
+    "skipButton": "تخطي",
+    "heirIdTypeDropdown": "#heirIdType",
+    "witnessRelationOption": "ابن العمة الشقيقة",
+    "successPopupText": "تم إرسال الطلب بنجاح",
+    "applicationNoPattern": "رقم:\\s*(\\d+)"
+  }
+}

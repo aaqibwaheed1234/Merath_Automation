@@ -1,4 +1,7 @@
 import { Page, expect } from '@playwright/test';
+import locators from '../locators/loginLocators.json' with { type: 'json' };
+
+const L = locators.heirDocumentPage;
 
 export class HeirDocumentPage {
     readonly page: Page;
@@ -8,12 +11,12 @@ export class HeirDocumentPage {
     }
 
     async fillApplicantDetails(mobile: string, expectedName: string) {
-        await this.page.getByText('بيانات مقدم الطلب').nth(2).waitFor({ state: 'visible', timeout: 10000 });
+        await this.page.getByText(L.applicantSectionHeader).nth(2).waitFor({ state: 'visible', timeout: 10000 });
         console.log("Enter Form Details");
-        const dropdown = this.page.locator('#relationToInheritor');
+        const dropdown = this.page.locator(L.relationDropdown);
         await expect(dropdown).toBeVisible({ timeout: 10000 });
 
-        const option = this.page.getByRole('option', { name: 'أصالة عن نفسه' });
+        const option = this.page.getByRole('option', { name: L.relationOption });
         let dropdownOpened = false;
         for (let attempt = 1; attempt <= 5; attempt++) {
             await dropdown.click({ force: true });
@@ -31,25 +34,25 @@ export class HeirDocumentPage {
         }
         await option.click();
 
-        const mobileField = this.page.getByRole('textbox', { name: 'رقم الجوال' });
+        const mobileField = this.page.getByRole('textbox', { name: L.mobileInput });
         await mobileField.waitFor({ state: 'visible' });
         await mobileField.fill(mobile);
 
         await this.page.getByRole('radio').nth(1).click();
-        await this.page.getByRole('button', { name: 'حفظ ومتابعة' }).click();
+        await this.page.getByRole('button', { name: L.saveAndContinueButton }).click();
 
-        await expect(this.page.locator('body')).toContainText('اسم مقدم الطلب'); 
+        await expect(this.page.locator('body')).toContainText(L.applicantNameText);
         //await expect(this.page.locator('body')).toContainText(expectedName);
-        await this.page.getByRole('button', { name: 'حفظ ومتابعة' }).click();
+        await this.page.getByRole('button', { name: L.saveAndContinueButton }).click();
     }
 
     async fillDeceasedDetails(idNumber: string, dob: string, file1: string, file2: string) {
-        await this.page.locator('#idType').click();
-        await this.page.getByRole('option', { name: 'هوية وطنية' }).click();
+        await this.page.locator(L.idTypeDropdown).click();
+        await this.page.getByRole('option', { name: L.nationalIdOption }).click();
 
-        await this.page.getByRole('spinbutton', { name: 'رقم الهوية' }).fill(idNumber);
+        await this.page.getByRole('spinbutton', { name: L.idNumberInput }).fill(idNumber);
         await this.page.getByRole('radio').nth(1).click();
-        await this.page.getByRole('combobox', { name: 'تاريخ الميلاد' }).fill(dob);
+        await this.page.getByRole('combobox', { name: L.dobInput }).fill(dob);
         await this.page.keyboard.press('Escape');
 
         const fileInputs = this.page.locator('input[type="file"]');
@@ -58,12 +61,11 @@ export class HeirDocumentPage {
         await fileInputs.nth(1).setInputFiles(file2);
         await this.page.waitForTimeout(5000);
 
-        await this.page.getByRole('button', { name: 'تحقق' }).click();
+        await this.page.getByRole('button', { name: L.verifyButton }).click();
         await this.page.waitForTimeout(5000);
-        await this.page.getByRole('button', { name: 'حفظ ومتابعة' }).click();
+        await this.page.getByRole('button', { name: L.saveAndContinueButton }).click();
         await this.page.waitForTimeout(2000);
-        await this.page.getByRole('button', { name: 'حفظ ومتابعة' }).click();
-
+        await this.page.getByRole('button', { name: L.saveAndContinueButton }).click();
     }
 
     
@@ -71,112 +73,101 @@ export class HeirDocumentPage {
     async fillArabicQuestionnaire(overrides: any) {
     console.log("👉 Arabic Form filling started...");
 
-    await this.page.locator('input[type="radio"][value="0"]')
-        .first()
-        .waitFor({ state: 'attached', timeout: 50000 });
-
-    // ── STEP 1: Fill all radios dynamically from testData ──
-    console.log("📝 Filling radio buttons...");
-    for (const [name, value] of Object.entries(overrides.radios)) {
-        const radio = this.page.locator(`input[type="radio"][name="${name}"][value="${value}"]`);
-        const isVisible = await radio.isVisible().catch(() => false);
-        if (isVisible) {
-            await radio.check({ force: true });
-            console.log(`✅ Radio [name="${name}"] = ${value}`);
-        } else {
-            console.log(`⚠️ Radio [name="${name}"] not visible, skipping.`);
+        // --- STEP 1: Bulk Fill ---
+        const radioInputs = this.page.locator(L.radioValueNo);
+        await radioInputs.first().waitFor({ state: 'attached', timeout: 50000 });
+        const radioCount = await radioInputs.count();
+        for (let i = 0; i < radioCount; i++) {
+            await radioInputs.nth(i).check({ force: true });
         }
-    }
 
-    // ── STEP 2: Fill all number inputs dynamically from testData ──
-    console.log("📝 Filling number inputs...");
-    for (const [id, value] of Object.entries(overrides.numbers)) {
-        const input = this.page.locator(`span[id="${id}"] input`);
-        const isVisible = await input.isVisible().catch(() => false);
-        if (isVisible) {
-            await input.click({ force: true });
-            await input.fill(value as string);
-            console.log(`✅ Number input [id="${id}"] = ${value}`);
-        } else {
-            console.log(`⚠️ Number input [id="${id}"] not visible, skipping.`);
+        const numberInputs = this.page.locator(L.numberSpinbutton);
+        const numberCount = await numberInputs.count();
+        for (let i = 0; i < numberCount; i++) {
+            await numberInputs.nth(i).click({ force: true });
+            await numberInputs.nth(i).fill('0');
         }
+        console.log("✅ Default values (0/No) filled.");
+
+        // --- STEP 2: Custom Overrides ---
+        console.log("📝 Filling specific Arabic fields...");
+
+        const marriedBefore = this.page.locator(L.marriedBeforeRadio);
+        await marriedBefore.check({ force: true });
+        console.log("✅ Married Before: نعم");
+
+        const maleChildrenInput = this.page.locator(L.maleChildrenInput);
+        await maleChildrenInput.click({ force: true });
+        await maleChildrenInput.fill(overrides.maleChildren);
+        console.log(`✅ Living Male Children: ${overrides.maleChildren}`);
+
+        console.log("🎉 Form completely filled according to requirements!");
+        await this.page.waitForTimeout(2000);
+
+        await this.page.getByRole('button', { name: L.calculateHeirsButton }).click();
+        await this.page.getByRole('button', { name: L.saveAndContinueButton }).click();
     }
-
-    console.log("🎉 Form completely filled dynamically!");
-    await this.page.waitForTimeout(2000);
-
-    await this.page.getByRole('button', { name: 'احسب عدد الورثة' }).click();
-    await this.page.getByRole('button', { name: 'حفظ ومتابعة' }).click();
-}
 
     async handleHeirsSection() {
-        await this.page.getByRole('button', { name: 'تخطي' }).click(); // Skip button
+        await this.page.getByRole('button', { name: L.skipButton }).click();
 
         // --- COMMENTED HEIRS CODE PRESERVED FOR FUTURE USE ---
         /*
-        //Add Heir #1
         await this.page.getByRole('button', { name: 'إضافة وارث آخر' }).click();
         await this.page.waitForTimeout(1000);
         await this.page.getByRole('button', { name: 'إضافة وارث اخر' }).click();
-        await this.page.locator('#heirIdType').click();
-        await this.page.getByRole('option', { name: 'هوية وطنية' }).click();
-        await this.page.getByRole('spinbutton', { name: 'رقم الهوية' }).fill('1083295194');
+        await this.page.locator(L.heirIdTypeDropdown).click();
+        await this.page.getByRole('option', { name: L.nationalIdOption }).click();
+        await this.page.getByRole('spinbutton', { name: L.idNumberInput }).fill('1083295194');
         await this.page.getByRole('radio').nth(1).click();
-        await this.page.getByRole('combobox', { name: 'تاريخ الميلاد' }).fill('1993/06/11');
-        await this.page.getByRole('button', { name: 'تحقق' }).click();
+        await this.page.getByRole('combobox', { name: L.dobInput }).fill('1993/06/11');
+        await this.page.getByRole('button', { name: L.verifyButton }).click();
         await this.page.getByRole('button', { name: 'إضافة', exact: true }).click();
-
-        //Add Heir #2
-        await this.page.waitForTimeout(1000);
-        await this.page.getByRole('button', { name: 'إضافة وارث اخر' }).click();
-        await this.page.locator('#heirIdType').click();
-        await this.page.getByRole('option', { name: 'هوية وطنية' }).click();
-        await this.page.getByRole('spinbutton', { name: 'رقم الهوية' }).fill('1082986272');
         ... (and so on for Heirs 3, 4, 5) ...
         */
 
         await this.page.getByRole('checkbox').click();
-        await this.page.getByRole('button', { name: 'حفظ ومتابعة' }).click();
+        await this.page.getByRole('button', { name: L.saveAndContinueButton }).click();
     }
 
     async fillWitnesses(w1: any, w2: any) {
         // Witness 1
-        await this.page.locator('#relationToInheritor').click();
-        await this.page.getByRole('option', { name: 'ابن العمة الشقيقة', exact: true }).click();
-        await this.page.getByRole('textbox', { name: 'رقم الجوال' }).fill(w1.mobile);
-        await this.page.locator('#idType').click();
-        await this.page.getByRole('option', { name: 'هوية وطنية' }).click();
-        await this.page.getByRole('spinbutton', { name: 'رقم الهوية' }).fill(w1.idNumber);
+        await this.page.locator(L.relationDropdown).click();
+        await this.page.getByRole('option', { name: L.witnessRelationOption, exact: true }).click();
+        await this.page.getByRole('textbox', { name: L.mobileInput }).fill(w1.mobile);
+        await this.page.locator(L.idTypeDropdown).click();
+        await this.page.getByRole('option', { name: L.nationalIdOption }).click();
+        await this.page.getByRole('spinbutton', { name: L.idNumberInput }).fill(w1.idNumber);
         await this.page.getByRole('radio').nth(1).click();
-        await this.page.getByRole('combobox', { name: 'تاريخ الميلاد' }).fill(w1.dob);
+        await this.page.getByRole('combobox', { name: L.dobInput }).fill(w1.dob);
         await this.page.keyboard.press('Escape');
-        await this.page.getByRole('button', { name: 'تحقق' }).click();
+        await this.page.getByRole('button', { name: L.verifyButton }).click();
         await this.page.waitForTimeout(1000);
 
         // Witness 2
-        await this.page.locator('#relationToInheritor').click();
-        await this.page.getByRole('option', { name: 'ابن العمة الشقيقة', exact: true }).click();
-        await this.page.getByRole('textbox', { name: 'رقم الجوال' }).fill(w2.mobile);
-        await this.page.locator('#idType').click();
-        await this.page.getByRole('option', { name: 'هوية وطنية' }).click();
-        await this.page.getByRole('spinbutton', { name: 'رقم الهوية' }).fill(w2.idNumber);
+        await this.page.locator(L.relationDropdown).click();
+        await this.page.getByRole('option', { name: L.witnessRelationOption, exact: true }).click();
+        await this.page.getByRole('textbox', { name: L.mobileInput }).fill(w2.mobile);
+        await this.page.locator(L.idTypeDropdown).click();
+        await this.page.getByRole('option', { name: L.nationalIdOption }).click();
+        await this.page.getByRole('spinbutton', { name: L.idNumberInput }).fill(w2.idNumber);
         await this.page.getByRole('radio').nth(1).click();
-        await this.page.getByRole('combobox', { name: 'تاريخ الميلاد' }).fill(w2.dob);
+        await this.page.getByRole('combobox', { name: L.dobInput }).fill(w2.dob);
         await this.page.keyboard.press('Escape');
-        await this.page.getByRole('button', { name: 'تحقق' }).click();
+        await this.page.getByRole('button', { name: L.verifyButton }).click();
         await this.page.waitForTimeout(1000);
 
         // Final Submit
-        await this.page.getByRole('button', { name: 'حفظ ومتابعة' }).click();
+        await this.page.getByRole('button', { name: L.saveAndContinueButton }).click();
         await this.page.waitForTimeout(1000);
-        await this.page.getByRole('button', { name: 'حفظ ومتابعة' }).click();
+        await this.page.getByRole('button', { name: L.saveAndContinueButton }).click();
 
         // Wait for success popup and extract Application No.
-        const successPopup = this.page.locator('div').filter({ hasText: 'تم إرسال الطلب بنجاح' }).nth(2);
+        const successPopup = this.page.locator('div').filter({ hasText: L.successPopupText }).nth(2);
         await expect(successPopup).toBeVisible({ timeout: 45000 });
 
         const popupText = await successPopup.textContent();
-        const applicationNoMatch = popupText?.match(/رقم:\s*(\d+)/);
+        const applicationNoMatch = popupText?.match(L.applicationNoPattern);
         const applicationNo = applicationNoMatch ? applicationNoMatch[1] : '';
 
         console.log('✅ Success popup appeared with Application No.:', applicationNo);

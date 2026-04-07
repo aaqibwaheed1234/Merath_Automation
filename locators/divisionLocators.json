@@ -1,0 +1,19 @@
+{
+  "divisionPage": {
+    "divisionTab": "قسمة التركة",
+    "tabTitleSelector": "div.tab-title",
+    "startDivisionButton": "بدء القسمة",
+    "startDivisionButtonSelector": "button.p-button-primary",
+    "startDivisionConfirmLabel": "span.p-button-label",
+    "termsCheckbox": "input[type='checkbox']",
+    "confirmButton": "^موافق$",
+    "confirmButtonSelector": "span.p-button-label",
+    "viewBankInfoButton": "عرض معلومات الحساب البنكي",
+    "viewBankInfoSelector": "span.p-button-label",
+    "startSelectionButton": "بدء عملية الاختيار",
+    "selectAccountButton": "اختيار الحساب",
+    "activeAccountIndicator": "div.border-green-500.rounded-full",
+    "saveButton": "حفظ",
+    "saveButtonSelector": "span.p-button-label"
+  }
+}
