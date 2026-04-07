@@ -393,38 +393,47 @@ async investmentAccountCallBack() {
     const response = await apiContext.post('https://ops-merath.api.azm-dev.com/api/v1/callback/cma-inquiry', {
         headers: {
             'Content-Type': 'application/json',
-            'Cookie': 'MOJi=1124246026.6007.0000',
+            'Cookie': 'MOJi=!+1mqt0XjcDwmWFEFVxo43DYYBjt7y58UTKMp1wix7wuRjBByWlc8QxGIfqSq+JrEOuo7bHmvh84wC8MCUMFHizU79ti7y61XQnLogPPycjzPkTrTVOBmKSxB4RQj8jCcGtvZW/KozkhUAPPk1lBWjjRpzciiI4c=',
         },
         data: {
             Envelope: {
                 Header: {
                     SOAPHeader: {
-                        AuthenticationKey: 'test',
                         ServiceKey: 'NULL',
+                        SourceName: 'CMA',
+                        SourceID: '9000',
                         Parameters: [
                             {
+                                Value: '106-1-efc03f79-d93f-4f3e-a864-e21592338fbb',
                                 Name: 'MsgId',
-                                Value: '106-1-11e80ffb-9bfc-4c73-b558-20b39bfbbd65',
                             },
                         ],
-                        SourceID: '9000',
-                        SourceName: 'CMA',
+                        AuthenticationKey: 'test',
                     },
                 },
                 Body: {
                     Result: {
+                        ReplyDate: '2024-08-07',
                         NafithNumber: nafithNumInvestment, // ✅ Only this is dynamic
                         ReplyStatus: '2',
-                        ReplyDate: '2025-12-05',
                         InquiryReplies: [
                             {
-                                APNumber: '145',
-                                ReplyDate: '2025-12-03',
+                                ReplyDate: '2024-08-07',
                                 HasRestrictions: 'false',
-                                InvestmentAccounts: [
+                                APNumber: '1',
+                            },
+                            {
+                                ReplyDate: '2024-08-07',
+                                HasRestrictions: 'false',
+                                APNumber: '145',
+                                InvestmentPortfolios: [
                                     {
-                                        AccountNumber: '198269',
-                                        AccountBalance: '0.00',
+                                        IsLocal: 'true',
+                                        PortfolioNumber: '789005222222',
+                                        SharesQuantity: '103',
+                                        CompanyName: 'hagaogo',
+                                        CompanyCode: '3005',
+                                        MarketPrice: '15.78',
                                     },
                                 ],
                             },
