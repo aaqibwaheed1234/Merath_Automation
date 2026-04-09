@@ -102,8 +102,6 @@ export class DivisionPage {
         await this.page.locator(L.saveButtonSelector, { hasText: L.saveButton }).click();
         await this.page.waitForTimeout(2000);
         console.log('✅ Clicked حفظ!');
-        // getByRole('dialog').getByRole('button', { name: 'حفظ' })
-        console.log('About to click dialog حفظ button!');
         await this.page.getByRole('dialog').getByRole('button', { name: L.dialogSaveButton }).click();
         console.log('✅ Clicked dialog حفظ button!');
 
