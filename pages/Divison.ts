@@ -1,7 +1,12 @@
-import { Page, request, expect } from '@playwright/test';
+import { Page, request } from '@playwright/test';
 import { testData } from '../test-data/testData.js';
 import { createRequire } from 'module';
-import { getTarikaFundTransferStatusBody, getTarikaDistributeReqBody, getTransferFundsResultBody } from '../apiHelpers/divisionPayloads.js';
+import { 
+    getTarikaFundTransferStatusBody, 
+    getTarikaDistributeReqBody, 
+    getTransferFundsResultBody,
+    API_URLS
+} from '../apiHelpers/divisionPayloads.js';
 
 const require = createRequire(import.meta.url);
 const locators = require('../locators/divisionLocators.json');
@@ -34,10 +39,10 @@ export class DivisionPage {
         await this.page.waitForTimeout(2000);
         console.log('✅ Clicked بدء القسمة!');
 
-        // Confirm popup
-        await this.page.locator(L.startDivisionConfirmLabel, { hasText: L.startDivisionButton }).click();
-        await this.page.waitForTimeout(2000);
-        console.log('✅ Confirmed بدء القسمة popup!');
+        // // Confirm popup
+        // await this.page.locator(L.startDivisionConfirmLabel, { hasText: L.startDivisionButton }).click();
+        // await this.page.waitForTimeout(2000);
+        // console.log('✅ Confirmed بدء القسمة popup!');
     }
 
     async acceptDivisionTerms() {
@@ -97,6 +102,10 @@ export class DivisionPage {
         await this.page.locator(L.saveButtonSelector, { hasText: L.saveButton }).click();
         await this.page.waitForTimeout(2000);
         console.log('✅ Clicked حفظ!');
+        // getByRole('dialog').getByRole('button', { name: 'حفظ' })
+        console.log('About to click dialog حفظ button!');
+        await this.page.getByRole('dialog').getByRole('button', { name: L.dialogSaveButton }).click();
+        console.log('✅ Clicked dialog حفظ button!');
 
         const response = await this.page.waitForResponse(res =>
             res.url().includes(`/api/v1/cash-division/${inheritanceId}`) && res.status() === 200
@@ -124,16 +133,13 @@ export class DivisionPage {
 
         console.log('Sending Tarika Fund Transfer Status Payload:', JSON.stringify(requestBody, null, 2));
 
-        const response = await apiContext.post(
-            'https://ops-merath.api.azm-dev.com/api/v1/inheritance/Transfer_Tarika_Funds_Status/',
-            {
-                headers: {
-                    'Content-Type': 'application/json',
-                    'tarekat-billing-intg': '',
-                },
-                data: requestBody,
-            }
-        );
+        const response = await apiContext.post(API_URLS.tarikaFundTransferStatus, {
+            headers: {
+                'Content-Type': 'application/json',
+                'tarekat-billing-intg': '',
+            },
+            data: requestBody,
+        });
 
         if (response.ok()) {
             const responseBody = await response.json();
@@ -151,16 +157,13 @@ export class DivisionPage {
 
         console.log('Sending Tarika Distribute Req Payload:', JSON.stringify(requestBody, null, 2));
 
-        const response = await apiContext.post(
-            'https://ops-merath.api.azm-dev.com/api/v1/inheritance/Tarika_Distribute_Req/',
-            {
-                headers: {
-                    'Content-Type': 'application/json',
-                    'tarekat-billing-intg': '',
-                },
-                data: requestBody,
-            }
-        );
+        const response = await apiContext.post(API_URLS.tarikaDistributeReq, {
+            headers: {
+                'Content-Type': 'application/json',
+                'tarekat-billing-intg': '',
+            },
+            data: requestBody,
+        });
 
         if (response.ok()) {
             const responseBody = await response.json();
@@ -180,16 +183,13 @@ export class DivisionPage {
 
         console.log('Sending Transfer Funds Result Payload:', JSON.stringify(requestBody, null, 2));
 
-        const response = await apiContext.post(
-            'https://ops-merath.api.azm-dev.com/api/v1/inheritance/Transfer_Funds_result/',
-            {
-                headers: {
-                    'Content-Type': 'application/json',
-                    'tarekat-billing-intg': '',
-                },
-                data: requestBody,
-            }
-        );
+        const response = await apiContext.post(API_URLS.transferFundsResult, {
+            headers: {
+                'Content-Type': 'application/json',
+                'tarekat-billing-intg': '',
+            },
+            data: requestBody,
+        });
 
         if (response.ok()) {
             const responseBody = await response.json();
@@ -201,4 +201,3 @@ export class DivisionPage {
         }
     }
 }
-    

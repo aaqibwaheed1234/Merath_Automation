@@ -1,5 +1,10 @@
 export const testData = {
     url: 'https://ops-merath.web.azm-dev.com/',
+    apiUrl: 'https://ops-merath.api.azm-dev.com',
+
+    // url: 'https://qa-squadb-merath.web.azm-dev.com',
+    // apiUrl: 'https://qa-squadb-merath.api.azm-dev.com'
+
     login: {
         username: 'Abdulrahman',
         password: 'Abdulrahman'
@@ -30,6 +35,6 @@ export const testData = {
         dob: '1972/07/27'
     },
     dynamic: {
-        requestId: '472770'
+        requestId: '108615000'
     }
 }; 

@@ -1,3 +1,18 @@
+import { testData } from '../test-data/testData.js';
+
+// ─────────────────────────────────────────
+// API URLS
+// ─────────────────────────────────────────
+export const API_URLS = {
+    bankAccountCallback:     `${testData.apiUrl}/api/v1/callback/bank-account`,
+    investmentCallback:      `${testData.apiUrl}/api/v1/callback/cma-inquiry`,
+    heirBankAccountCallback: `${testData.apiUrl}/api/v1/callback/heir-bank-account`,
+    djangoAdmin:             `${testData.apiUrl}/admin/login/?next=/admin/`,
+    estatesList:             `${testData.apiUrl}/admin/estates_list/estateslist/`,
+    inquiryList:             `${testData.apiUrl}/admin/estates_list/inquiry/`,
+    heirInquiry:             `${testData.apiUrl}/admin/heirs_list/heirinquiry/?all=`,
+};
+
 // ─────────────────────────────────────────
 // BANK ACCOUNT CALLBACK
 // ─────────────────────────────────────────
@@ -32,10 +47,10 @@ export function getBankAccountCallbackBody(nafithNum: string, msgUID: string) {
                                         }],
                                     },
                                     AvailBal: '1000',
-                                    AccNum: '720000002011032020011',
+                                    AccNum: '720000002011032020111',
                                     TotBal: '0.57',
                                     JntAcc: 'n',
-                                    IBAN: 'SA5720000002011032020011',
+                                    IBAN: 'SA5720000002011032020111',
                                     AccType: 'حساب جاري',
                                     AccCur: '1',
                                     BalDt: '2024-07-29',
@@ -57,10 +72,10 @@ export function getBankAccountCallbackBody(nafithNum: string, msgUID: string) {
                                         }],
                                     },
                                     AvailBal: '30000',
-                                    AccNum: '20000002011032020012',
+                                    AccNum: '20000002011032020112',
                                     TotBal: '80000',
                                     JntAcc: 'n',
-                                    IBAN: 'SA5720000002011032020012',
+                                    IBAN: 'SA5720000002011032020112',
                                     AccType: 'حساب جاري',
                                     AccCur: '1',
                                     BalDt: '2024-07-29',
@@ -82,10 +97,10 @@ export function getBankAccountCallbackBody(nafithNum: string, msgUID: string) {
                                         }],
                                     },
                                     AvailBal: '0.57',
-                                    AccNum: '000002011032020013',
+                                    AccNum: '000002011032020113',
                                     TotBal: '0.57',
                                     JntAcc: 'n',
-                                    IBAN: 'SA5720000002011032020013',
+                                    IBAN: 'SA5720000002011032020113',
                                     AccType: 'حساب جاري',
                                     AccCur: '1',
                                     BalDt: '2024-07-29',

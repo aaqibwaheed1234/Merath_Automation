@@ -14,6 +14,7 @@
     "selectAccountButton": "اختيار الحساب",
     "activeAccountIndicator": "div.border-green-500.rounded-full",
     "saveButton": "حفظ",
+    "dialogSaveButton": "حفظ",
     "saveButtonSelector": "span.p-button-label"
   }
 }

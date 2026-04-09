@@ -1,3 +1,14 @@
+import { testData } from '../test-data/testData.js';
+
+// ─────────────────────────────────────────
+// API URLS
+// ─────────────────────────────────────────
+export const API_URLS = {
+    tarikaFundTransferStatus: `${testData.apiUrl}/api/v1/inheritance/Transfer_Tarika_Funds_Status/`,
+    tarikaDistributeReq:      `${testData.apiUrl}/api/v1/inheritance/Tarika_Distribute_Req/`,
+    transferFundsResult:      `${testData.apiUrl}/api/v1/inheritance/Transfer_Funds_result/`,
+};
+
 // ─────────────────────────────────────────
 // TARIKA FUND TRANSFER STATUS - BANK
 // ─────────────────────────────────────────
