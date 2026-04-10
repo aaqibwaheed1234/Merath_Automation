@@ -13,13 +13,9 @@ let msgUIDBank: string = '';
 let nafithNumInvestment: string = '';
 let msgUIDInvestment: string = '';
 
-function generateNafith(): string {
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-    return Array.from({ length: 15 }, () => chars.charAt(Math.floor(Math.random() * chars.length))).join('');
-}
-
 export class EstateListPage {
     page: Page;
+    private bgPage: Page | null = null; // 👈 background Django page
 
     constructor(page: Page) {
         this.page = page;
@@ -97,27 +93,30 @@ export class EstateListPage {
     }
 
     async openDjango() {
-        const newTab = await this.page.context().newPage();
-        await newTab.goto(API_URLS.djangoAdmin, { timeout: 120000 });
-        this.page = newTab;
-        console.log('✅ Navigated to Django Admin in new tab.');
+        const { chromium } = await import('@playwright/test');
+        // ✅ Separate headless browser — completely invisible
+        const bgBrowser = await chromium.launch({ headless: true });
+        const bgContext = await bgBrowser.newContext();
+        this.bgPage = await bgContext.newPage();
+        await this.bgPage.goto(API_URLS.djangoAdmin, { timeout: 200000 });
+        console.log('✅ Django opened silently in background.');
     }
 
     async djangoLogin() {
-        await this.page.fill(L.djangoUsername, 'root');
-        await this.page.fill(L.djangoPassword, 'root@001');
-        await this.page.click(L.djangoLoginButton);
-        await this.page.waitForTimeout(1500);
-        await this.page.waitForLoadState('networkidle');
+        await this.bgPage!.fill(L.djangoUsername, 'root');
+        await this.bgPage!.fill(L.djangoPassword, 'root@001');
+        await this.bgPage!.click(L.djangoLoginButton);
+        await this.bgPage!.waitForTimeout(1500);
+        await this.bgPage!.waitForLoadState('networkidle');
         console.log('✅ Django login successful.');
     }
 
     async searchAndExtractEstateListID() {
         const url = `${API_URLS.estatesList}?inheritance__id__exact=${inheritanceId}`;
-        await this.page.goto(url);
-        await this.page.waitForLoadState('networkidle');
+        await this.bgPage!.goto(url);
+        await this.bgPage!.waitForLoadState('networkidle');
 
-        const id = await this.page.locator(L.estateIdField).textContent();
+        const id = await this.bgPage!.locator(L.estateIdField).textContent();
         if (!id) throw new Error('❌ Failed to retrieve Estate List ID.');
 
         estateListId = id.trim();
@@ -126,9 +125,9 @@ export class EstateListPage {
 
     async openInquiry() {
         const url = `${API_URLS.inquiryList}?estates_list_id=${estateListId}`;
-        await this.page.goto(url);
-        await this.page.waitForLoadState('networkidle');
-        await this.page.waitForTimeout(5000);
+        await this.bgPage!.goto(url);
+        await this.bgPage!.waitForLoadState('networkidle');
+        await this.bgPage!.waitForTimeout(5000);
         console.log(`✅ Inquiry page loaded.`);
     }
 
@@ -137,9 +136,9 @@ export class EstateListPage {
     // ─────────────────────────────────────────
 
     async openBankInquiry() {
-        const bankRow = this.page.locator('tr', { hasText: L.bankRowText }).filter({ hasText: L.requestedText });
+        const bankRow = this.bgPage!.locator('tr', { hasText: L.bankRowText }).filter({ hasText: L.requestedText });
         await bankRow.locator('a').first().click();
-        await this.page.waitForTimeout(2000);
+        await this.bgPage!.waitForTimeout(2000);
         console.log('✅ Clicked on Bank inquiry row.');
 
         const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
@@ -147,19 +146,19 @@ export class EstateListPage {
             characters.charAt(Math.floor(Math.random() * characters.length))
         ).join('');
 
-        await this.page.locator(L.nafithNumberInput).fill(nafithNumBank);
+        await this.bgPage!.locator(L.nafithNumberInput).fill(nafithNumBank);
         console.log(`✅ New Bank Nafith number filled: ${nafithNumBank}`);
 
-        msgUIDBank = await this.page.locator(L.msgUidInput).inputValue();
+        msgUIDBank = await this.bgPage!.locator(L.msgUidInput).inputValue();
         console.log(`✅ Bank Message UID: ${msgUIDBank}`);
 
-        await this.page.locator(L.djangoSaveButton).click();
-        await this.page.waitForTimeout(3000);
+        await this.bgPage!.locator(L.djangoSaveButton).click();
+        await this.bgPage!.waitForTimeout(3000);
         console.log('✅ Bank inquiry saved with state remaining requested.');
 
-        await this.page.goto(`${API_URLS.inquiryList}?estates_list_id=${estateListId}`);
-        await this.page.waitForLoadState('networkidle');
-        await this.page.waitForTimeout(2000);
+        await this.bgPage!.goto(`${API_URLS.inquiryList}?estates_list_id=${estateListId}`);
+        await this.bgPage!.waitForLoadState('networkidle');
+        await this.bgPage!.waitForTimeout(2000);
         console.log('✅ Back to inquiry list.');
     }
 
@@ -185,9 +184,9 @@ export class EstateListPage {
     // ─────────────────────────────────────────
 
     async openInvestmentInquiry() {
-        const investmentRow = this.page.locator('tr', { hasText: L.investmentsRowText }).filter({ hasText: L.requestedText });
+        const investmentRow = this.bgPage!.locator('tr', { hasText: L.investmentsRowText }).filter({ hasText: L.requestedText });
         await investmentRow.locator('a').first().click();
-        await this.page.waitForTimeout(2000);
+        await this.bgPage!.waitForTimeout(2000);
         console.log('✅ Clicked on Investment inquiry row.');
 
         const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
@@ -195,19 +194,19 @@ export class EstateListPage {
             characters.charAt(Math.floor(Math.random() * characters.length))
         ).join('');
 
-        await this.page.locator(L.nafithNumberInput).fill(nafithNumInvestment);
+        await this.bgPage!.locator(L.nafithNumberInput).fill(nafithNumInvestment);
         console.log(`✅ New Investment Nafith number filled: ${nafithNumInvestment}`);
 
-        msgUIDInvestment = await this.page.locator(L.msgUidInput).inputValue();
+        msgUIDInvestment = await this.bgPage!.locator(L.msgUidInput).inputValue();
         console.log(`✅ Investment Message UID: ${msgUIDInvestment}`);
 
-        await this.page.locator(L.djangoSaveButton).click();
-        await this.page.waitForTimeout(3000);
+        await this.bgPage!.locator(L.djangoSaveButton).click();
+        await this.bgPage!.waitForTimeout(3000);
         console.log('✅ Investment inquiry saved with state remaining requested.');
 
-        await this.page.goto(`${API_URLS.inquiryList}?estates_list_id=${estateListId}`);
-        await this.page.waitForLoadState('networkidle');
-        await this.page.waitForTimeout(2000);
+        await this.bgPage!.goto(`${API_URLS.inquiryList}?estates_list_id=${estateListId}`);
+        await this.bgPage!.waitForLoadState('networkidle');
+        await this.bgPage!.waitForTimeout(2000);
         console.log('✅ Back to inquiry list.');
     }
 
@@ -233,13 +232,13 @@ export class EstateListPage {
     // ─────────────────────────────────────────
 
     async completeRemainingInquiries() {
-        await this.page.goto(`${API_URLS.inquiryList}?estates_list_id=${estateListId}`);
-        await this.page.waitForLoadState('networkidle');
-        await this.page.waitForTimeout(3000);
+        await this.bgPage!.goto(`${API_URLS.inquiryList}?estates_list_id=${estateListId}`);
+        await this.bgPage!.waitForLoadState('networkidle');
+        await this.bgPage!.waitForTimeout(3000);
         console.log('✅ Navigated to Inquiry list page.');
 
         while (true) {
-            const requestedRows = this.page.locator('tr', { hasText: L.requestedText })
+            const requestedRows = this.bgPage!.locator('tr', { hasText: L.requestedText })
                 .filter({ hasNotText: L.bankRowText })
                 .filter({ hasNotText: L.investmentsRowText });
 
@@ -252,19 +251,19 @@ export class EstateListPage {
 
             console.log(`✅ Found ${rowCount} requested inquiries remaining.`);
             await requestedRows.first().locator('a').first().click();
-            await this.page.waitForTimeout(2000);
+            await this.bgPage!.waitForTimeout(2000);
 
-            await this.page.locator(L.stateDropdown).selectOption(L.completedState);
-            await this.page.locator(L.completedAtDate).fill(L.completedAtDateValue);
-            await this.page.locator(L.completedAtTime).fill(L.completedAtTimeValue);
+            await this.bgPage!.locator(L.stateDropdown).selectOption(L.completedState);
+            await this.bgPage!.locator(L.completedAtDate).fill(L.completedAtDateValue);
+            await this.bgPage!.locator(L.completedAtTime).fill(L.completedAtTimeValue);
 
-            await this.page.locator(L.djangoSaveButton).click();
-            await this.page.waitForTimeout(3000);
+            await this.bgPage!.locator(L.djangoSaveButton).click();
+            await this.bgPage!.waitForTimeout(3000);
             console.log('✅ Inquiry saved.');
 
-            await this.page.goto(`${API_URLS.inquiryList}?estates_list_id=${estateListId}`);
-            await this.page.waitForLoadState('networkidle');
-            await this.page.waitForTimeout(2000);
+            await this.bgPage!.goto(`${API_URLS.inquiryList}?estates_list_id=${estateListId}`);
+            await this.bgPage!.waitForLoadState('networkidle');
+            await this.bgPage!.waitForTimeout(2000);
         }
         console.log('✅ All remaining inquiries completed!');
     }
@@ -284,19 +283,19 @@ export class EstateListPage {
 
     async completeHeirInquiries() {
         const heirInquiryUrl = API_URLS.heirInquiry;
-        await this.page.goto(heirInquiryUrl);
-        await this.page.waitForLoadState('networkidle');
-        await this.page.waitForTimeout(3000);
+        await this.bgPage!.goto(heirInquiryUrl);
+        await this.bgPage!.waitForLoadState('networkidle');
+        await this.bgPage!.waitForTimeout(3000);
         console.log('✅ Navigated to Heir Inquiries page.');
-        console.log(`🔍 URL: ${this.page.url()}`);
+        console.log(`🔍 URL: ${this.bgPage!.url()}`);
 
         let heirIndex = 0;
 
         while (true) {
-            const requestedRows = this.page.locator(L.heirInquiryTable)
+            const requestedRows = this.bgPage!.locator(L.heirInquiryTable)
                 .filter({ hasText: inheritanceId })
                 .filter({ hasText: L.requestedText })
-                .filter({ has: this.page.locator(L.categoryIdField, { hasText: '2' }) });
+                .filter({ has: this.bgPage!.locator(L.categoryIdField, { hasText: '2' }) });
             const rowCount = await requestedRows.count();
             console.log(`🔍 Rows matching inheritanceId: ${rowCount}`);
 
@@ -312,39 +311,38 @@ export class EstateListPage {
             console.log(`✅ Heir ${heirIndex + 1} Category ID: ${categoryId}`);
 
             await firstRow.locator('a').first().click();
-            await this.page.waitForTimeout(2000);
+            await this.bgPage!.waitForTimeout(2000);
 
             const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
             const nafithNum = Array.from({ length: 15 }, () =>
                 characters.charAt(Math.floor(Math.random() * characters.length))
             ).join('');
 
-            await this.page.getByRole('textbox', { name: L.srnInputLabel }).fill(nafithNum);
+            await this.bgPage!.getByRole('textbox', { name: L.srnInputLabel }).fill(nafithNum);
             console.log(`✅ Heir ${heirIndex + 1} nafith number filled: ${nafithNum}`);
 
-            const msgUID = await this.page.getByRole('textbox', { name: L.msgUidInputLabel }).inputValue();
+            const msgUID = await this.bgPage!.getByRole('textbox', { name: L.msgUidInputLabel }).inputValue();
             console.log(`✅ Heir ${heirIndex + 1} Message UID: ${msgUID}`);
 
             if (categoryId === '2') {
-                await this.page.getByTitle(L.statusDropdownDefault).click();
-                // await this.page.getByTitle(L.statusDropdownDefault).click({ force: true, timeout: 180000 });
-                await this.page.getByRole('treeitem', { name: L.statusOptionS1000000 }).click();
-                await this.page.getByRole('button', { name: L.saveButtonRole, exact: true }).click();
-                await this.page.waitForTimeout(4000);
+                await this.bgPage!.getByTitle(L.statusDropdownDefault).click();
+                await this.bgPage!.getByRole('treeitem', { name: L.statusOptionS1000000 }).click();
+                await this.bgPage!.getByRole('button', { name: L.saveButtonRole, exact: true }).click();
+                await this.bgPage!.waitForTimeout(4000);
                 console.log(`✅ Heir ${heirIndex + 1} status set to S1000000, state kept as requested.`);
                 await this.heirBankAccountCallBack(nafithNum, msgUID, heirIndex);
             } else {
-                await this.page.locator(L.stateDropdown).selectOption(L.completedState);
-                await this.page.locator(L.djangoSaveButton).click();
-                await this.page.waitForTimeout(3000);
+                await this.bgPage!.locator(L.stateDropdown).selectOption(L.completedState);
+                await this.bgPage!.locator(L.djangoSaveButton).click();
+                await this.bgPage!.waitForTimeout(3000);
                 console.log(`✅ Heir ${heirIndex + 1} saved as completed.`);
             }
 
             heirIndex++;
 
-            await this.page.goto(heirInquiryUrl);
-            await this.page.waitForLoadState('networkidle');
-            await this.page.waitForTimeout(2000);
+            await this.bgPage!.goto(heirInquiryUrl);
+            await this.bgPage!.waitForLoadState('networkidle');
+            await this.bgPage!.waitForTimeout(2000);
         }
 
         console.log('✅ All heir inquiries completed!');
@@ -381,14 +379,10 @@ export class EstateListPage {
     // ─────────────────────────────────────────
 
     async returnToEstateInventory() {
-        const pages = this.page.context().pages();
-        this.page = pages[0];
         await this.page.bringToFront();
-        console.log('✅ Switched back to portal tab.');
-
         await this.page.reload();
         await this.page.waitForTimeout(3000);
-        console.log('✅ Portal page reloaded.');
+        console.log('✅ Switched back to portal tab.');
 
         await this.page.locator(L.tabTitleSelector, { hasText: L.estateInventoryTab }).click();
         await this.page.waitForTimeout(3000);
