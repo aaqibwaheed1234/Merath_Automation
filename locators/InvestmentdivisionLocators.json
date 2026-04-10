@@ -1,0 +1,19 @@
+{
+  "investmentDivision": {
+    "divisionTab": "قسمة التركة",
+    "tabTitleSelector": "div.tab-title",
+    "viewAssetsButton": "عرض ألأصول",
+    "viewDivisionButton": "عرض القسمة",
+    "sellAssetsCard": "بيع الموجودات الاستثمارية",
+    "transferAssetsCard": "نقل الموجودات الاستثمارية",
+    "agreementCheckbox": "input.p-checkbox-input",
+    "startDivisionButton": "بدء القسمة",
+    "approveDivisionButton": "الموافقة على القسمة",
+    "viewPortfolioInfoButton": "عرض معلومات المحفظة الاستثمارية",
+    "startSelectionButton": "بدء عملية الاختيار",
+    "selectAccountButton": "اختيار الحساب",
+    "activeAccountRadio": "div.border-green-500.bg-white.rounded-full",
+    "saveButton": "حفظ",
+    "cancelButton": "إلغاء"
+  }
+}

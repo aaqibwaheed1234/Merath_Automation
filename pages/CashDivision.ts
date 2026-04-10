@@ -1,7 +1,11 @@
-    import { Page, request, expect } from '@playwright/test';
-    import { smartClick } from '../utils/smartActions.js';
-    import { testData } from '../test-data/testData.js';
-    import test from 'node:test';
+import { Page, request, expect } from '@playwright/test';
+import { testData } from '../test-data/testData.js';
+import { createRequire } from 'module';
+import { getTarikaFundTransferStatusBody, getTarikaDistributeReqBody, getTransferFundsResultBody } from '../apiHelpers/CashdivisionPayloads.js';
+
+const require = createRequire(import.meta.url);
+const locators = require('../locators/CashdivisionLocators.json');
+const L = locators.divisionPage;
 
 let inheritanceId: string = '';
 let tarikaRequestNumber: string = '';
@@ -31,9 +35,9 @@ export class DivisionPage {
         console.log('✅ Clicked بدء القسمة!');
 
         // Confirm popup
-        await this.page.locator(L.startDivisionConfirmLabel, { hasText: L.startDivisionButton }).click();
-        await this.page.waitForTimeout(2000);
-        console.log('✅ Confirmed بدء القسمة popup!');
+        // await this.page.locator(L.startDivisionConfirmLabel, { hasText: L.startDivisionButton }).click();
+        // await this.page.waitForTimeout(2000);
+        // console.log('✅ Confirmed بدء القسمة popup!');
     }
 
     async acceptDivisionTerms() {
@@ -197,4 +201,3 @@ export class DivisionPage {
         }
     }
 }
-    

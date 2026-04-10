@@ -32,10 +32,10 @@ export function getBankAccountCallbackBody(nafithNum: string, msgUID: string) {
                                         }],
                                     },
                                     AvailBal: '1000',
-                                    AccNum: '720000002011032020011',
+                                    AccNum: '720000002011032020016',
                                     TotBal: '0.57',
                                     JntAcc: 'n',
-                                    IBAN: 'SA5720000002011032020011',
+                                    IBAN: 'SA5720000002011032020016',
                                     AccType: 'حساب جاري',
                                     AccCur: '1',
                                     BalDt: '2024-07-29',
@@ -57,10 +57,10 @@ export function getBankAccountCallbackBody(nafithNum: string, msgUID: string) {
                                         }],
                                     },
                                     AvailBal: '30000',
-                                    AccNum: '20000002011032020012',
+                                    AccNum: '20000002011032020018',
                                     TotBal: '80000',
                                     JntAcc: 'n',
-                                    IBAN: 'SA5720000002011032020012',
+                                    IBAN: 'SA5720000002011032020018',
                                     AccType: 'حساب جاري',
                                     AccCur: '1',
                                     BalDt: '2024-07-29',
@@ -82,10 +82,10 @@ export function getBankAccountCallbackBody(nafithNum: string, msgUID: string) {
                                         }],
                                     },
                                     AvailBal: '0.57',
-                                    AccNum: '000002011032020013',
+                                    AccNum: '000002011032020019',
                                     TotBal: '0.57',
                                     JntAcc: 'n',
-                                    IBAN: 'SA5720000002011032020013',
+                                    IBAN: 'SA5720000002011032020019',
                                     AccType: 'حساب جاري',
                                     AccCur: '1',
                                     BalDt: '2024-07-29',
@@ -101,6 +101,7 @@ export function getBankAccountCallbackBody(nafithNum: string, msgUID: string) {
     };
 }
 
+
 // ─────────────────────────────────────────
 // INVESTMENT CALLBACK
 // ─────────────────────────────────────────
@@ -109,32 +110,41 @@ export function getInvestmentCallbackBody(nafithNum: string, msgUID: string) {
         Envelope: {
             Header: {
                 SOAPHeader: {
-                    AuthenticationKey: 'test',
                     ServiceKey: 'NULL',
+                    SourceName: 'CMA',
+                    SourceID: '9000',
                     Parameters: [
                         {
+                            Value: msgUID,
                             Name: 'MsgId',
-                            Value: '106-1-11e80ffb-9bfc-4c73-b558-20b39bfbbd65',
                         },
                     ],
-                    SourceID: '9000',
-                    SourceName: 'CMA',
+                    AuthenticationKey: 'test',
                 },
             },
             Body: {
                 Result: {
+                    ReplyDate: '2024-08-07',
                     NafithNumber: nafithNum,
                     ReplyStatus: '2',
-                    ReplyDate: '2025-12-05',
                     InquiryReplies: [
                         {
-                            APNumber: '145',
-                            ReplyDate: '2025-12-03',
+                            ReplyDate: '2024-08-07',
                             HasRestrictions: 'false',
-                            InvestmentAccounts: [
+                            APNumber: '1',
+                        },
+                        {
+                            ReplyDate: '2024-08-07',
+                            HasRestrictions: 'false',
+                            APNumber: '145',
+                            InvestmentPortfolios: [
                                 {
-                                    AccountNumber: '198269',
-                                    AccountBalance: '0.00',
+                                    IsLocal: 'true',
+                                    PortfolioNumber: '789005222222',
+                                    SharesQuantity: '103',
+                                    CompanyName: 'hagaogo',
+                                    CompanyCode: '3005',
+                                    MarketPrice: '15.78',
                                 },
                             ],
                         },
