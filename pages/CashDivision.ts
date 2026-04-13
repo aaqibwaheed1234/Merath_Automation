@@ -1,7 +1,8 @@
 import { Page, request } from '@playwright/test';
 import { testData } from '../test-data/testData.js';
 import { createRequire } from 'module';
-import { getTarikaFundTransferStatusBody, getTarikaDistributeReqBody, getTransferFundsResultBody } from '../apiHelpers/CashdivisionPayloads.js';
+import { getTarikaFundTransferStatusBody, getTarikaDistributeReqBody, getTransferFundsResultBody, API_URLS } from '../apiHelpers/CashdivisionPayloads.js';
+
 
 const require = createRequire(import.meta.url);
 const locators = require('../locators/CashdivisionLocators.json');
