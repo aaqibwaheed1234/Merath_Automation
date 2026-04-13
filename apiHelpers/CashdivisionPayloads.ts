@@ -35,7 +35,7 @@ export function getTarikaDistributeReqBody(idNumber: string, tarikaRequestNumber
 // ─────────────────────────────────────────
 // TRANSFER FUNDS RESULT
 // ─────────────────────────────────────────
-export function getTransferFundsResultBody(idNumber: string, tarikaRequestNumber: string, warithId: string) {
+export function getTransferFundsResultBody(idNumber: string, tarikaRequestNumber: string, warithId: string, iban: string) {
     return {
         idNumber,
         TarikaRequestNumber: tarikaRequestNumber,
@@ -43,8 +43,7 @@ export function getTransferFundsResultBody(idNumber: string, tarikaRequestNumber
             {
                 idNumber: warithId,
                 idType: 1,
-                name: 'عبدالرحمن أحمد عبدالرحمن العباد',
-                IBAN: 'SA5230120113220250000073',
+                IBAN: iban,
                 TRF_Status: 250,
                 TRF_amount: '300.00',
                 ErrorCode: null,
