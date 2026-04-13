@@ -1,7 +1,14 @@
 import { Page, expect } from '@playwright/test';
-import { testData } from '../test-data/testData.js';
 import { createRequire } from 'module';
-import { InvestmentDivisionResponse, storeInvestmentResponse } from '../apiHelpers/InvestmentdivisionPayloads.js';
+import {
+    InvestmentDivisionResponse,
+    storeInvestmentResponse,
+    triggerTransferTarikaFundsAPI,
+    triggerTarikaDistributeReqAPI,
+    triggerTransferFundsResultAPI,
+} from '../apiHelpers/InvestmentdivisionPayloads.js';
+import * as InvestmentPayloads from '../apiHelpers/InvestmentdivisionPayloads.js';
+
 
 
 const require = createRequire(import.meta.url);
@@ -31,20 +38,11 @@ export class InvestmentDivisionPage {
 
     // Step 7 - Select بيع الموجودات الاستثمارية card
     async selectSellAssetsCard() {
-        const sellCard = this.page.locator('div.border-new-primary-70')
-            .filter({ has: this.page.locator('h2', { hasText: L.sellAssetsCard }) });
+        const sellCardHeading = this.page.locator('h2.font-bold', { hasText: L.sellAssetsCard });
 
-        await sellCard.click();
+        await sellCardHeading.scrollIntoViewIfNeeded();
+        await sellCardHeading.click();
         await this.page.waitForTimeout(1000);
-
-        const isSelected = await sellCard.evaluate((el) =>
-            el.classList.contains('bg-new-green-5')
-        );
-
-        if (!isSelected) {
-            await sellCard.click();
-            await this.page.waitForTimeout(1000);
-        }
 
         console.log('✅ بيع الموجودات الاستثمارية card selected!');
     }
@@ -129,11 +127,22 @@ export class InvestmentDivisionPage {
         console.log('✅ Clicked حفظ on main page!');
     }
 
-    // Step 17 - Click حفظ on confirmation popup
+    // Step 17 - Click حفظ on confirmation popup & capture IBAN from FE API call
     async clickSaveConfirmationPopup() {
+        const ibanResponsePromise = this.page.waitForResponse(
+            (res) => res.url().includes('/api/v1/kyc/update/bank/heir-assets/') && res.status() === 200,
+            { timeout: 15000 }
+        );
+
         await this.page.getByRole('button', { name: L.saveButton, exact: true }).last().click();
-        await this.page.waitForTimeout(2000);
-        console.log('✅ Clicked حفظ on confirmation popup!');
+
+        const ibanResponse = await ibanResponsePromise;
+        const requestBody = JSON.parse(ibanResponse.request().postData() || '{}');
+        const iban = requestBody.reference_number ?? '';
+        InvestmentPayloads.capturedHeirIBANs.push(iban);
+
+        console.log(`✅ Clicked حفظ on confirmation popup! IBAN captured: ${iban}`);
+        console.log(`✅ All captured IBANs so far:`, InvestmentPayloads.capturedHeirIBANs);
     }
     // Heir 2 - Click عرض القسمة button
 
@@ -144,5 +153,18 @@ export class InvestmentDivisionPage {
 }
 
 
+    // Step 18 - Trigger Transfer Tarika Funds API
+    async triggerTransferTarikaFundsAPI() {
+        await triggerTransferTarikaFundsAPI();
+    }
 
+    // Step 19 - Trigger Tarika Distribute Req API
+    async triggerTarikaDistributeReqAPI() {
+        await triggerTarikaDistributeReqAPI();
+    }
+
+    // Step 20 - Trigger Transfer Funds Result API
+    async triggerTransferFundsResultAPI() {
+        await triggerTransferFundsResultAPI();
+    }
 }

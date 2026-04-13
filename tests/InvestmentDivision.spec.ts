@@ -100,6 +100,21 @@ async function runInvestmentDivisionFlow(
     // 17. Click حفظ on confirmation popup
     await investmentDivisionPage.clickSaveConfirmationPopup();
     console.log(`🚀 ${heirName} - Division Flow Completed! ✅`);
+
+    // ── HEIR 2 ONLY - Trigger API calls ──
+    if (isHeir2) {
+        // 18. Trigger Transfer Tarika Funds API
+        await investmentDivisionPage.triggerTransferTarikaFundsAPI();
+        console.log('🚀 Transfer Tarika Funds API Done!');
+
+        // 19. Trigger Tarika Distribute Req API
+        await investmentDivisionPage.triggerTarikaDistributeReqAPI();
+        console.log('🚀 Tarika Distribute Req API Done!');
+
+        // 20. Trigger Transfer Funds Result API
+        await investmentDivisionPage.triggerTransferFundsResultAPI();
+        console.log('🚀 Transfer Funds Result API Done!');
+    }
 }
 
 // ─────────────────────────────────────────
@@ -111,7 +126,7 @@ test('Investment Division - Heir 1 - Abdulrahman', async ({ page }) => {
         testData.login.username,
         testData.login.password,
         'Abdulrahman',
-        false  // isHeir2 = false
+        false  // ← No API call
     );
 });
 
@@ -124,6 +139,6 @@ test('Investment Division - Heir 2 - وليد خالد بن سليمان الش�
         testData.heirs[0].username,
         testData.heirs[0].password,
         testData.heirs[0].name,
-        true   // isHeir2 = true
+        true   // ← Triggers API at end
     );
 });
