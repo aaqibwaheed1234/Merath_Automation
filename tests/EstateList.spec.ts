@@ -65,11 +65,19 @@ test('Mirath Portal - Estate Inventory Cash Flow', async ({ page }) => {
     await estatePage.completeRemainingInquiries();
     console.log('🚀 All Remaining Inquiries Completed!');
 
-    // 15. Complete Heir Inquiries with callbacks
+    // 15. Navigate to Django Admin Inheritance page
+    await estatePage.navigateToInheritanceAdmin();
+    console.log('🚀 Navigated to Inheritance Admin Page!');
+
+    // 16. Approve Auditor Status
+    await estatePage.approveInheritanceAuditorStatus();
+    console.log('🚀 Auditor Status Approved!');
+
+    // 17. Complete Heir Inquiries with callbacks
     await estatePage.completeHeirInquiries();
     console.log('🚀 All Heir Inquiries Completed!');
 
-    // 16. Return to Estate Inventory page
+    // 18. Return to Estate Inventory page
     await estatePage.returnToEstateInventory();
     console.log('🚀 Returned to Estate Inventory Page!');
 });

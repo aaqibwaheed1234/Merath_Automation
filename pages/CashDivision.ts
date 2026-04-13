@@ -1,15 +1,10 @@
 import { Page, request } from '@playwright/test';
 import { testData } from '../test-data/testData.js';
 import { createRequire } from 'module';
-import { 
-    getTarikaFundTransferStatusBody, 
-    getTarikaDistributeReqBody, 
-    getTransferFundsResultBody,
-    API_URLS
-} from '../apiHelpers/divisionPayloads.js';
+import { getTarikaFundTransferStatusBody, getTarikaDistributeReqBody, getTransferFundsResultBody } from '../apiHelpers/CashdivisionPayloads.js';
 
 const require = createRequire(import.meta.url);
-const locators = require('../locators/divisionLocators.json');
+const locators = require('../locators/CashdivisionLocators.json');
 const L = locators.divisionPage;
 
 let inheritanceId: string = '';
@@ -39,7 +34,7 @@ export class DivisionPage {
         await this.page.waitForTimeout(2000);
         console.log('✅ Clicked بدء القسمة!');
 
-        // // Confirm popup
+        // Confirm popup
         // await this.page.locator(L.startDivisionConfirmLabel, { hasText: L.startDivisionButton }).click();
         // await this.page.waitForTimeout(2000);
         // console.log('✅ Confirmed بدء القسمة popup!');
@@ -98,12 +93,21 @@ export class DivisionPage {
         await this.page.waitForTimeout(2000);
         console.log('✅ Selected نشط account!');
 
+        // Intercept IBAN capture from FE API call before clicking حفظ
+        const ibanApiPromise = this.page.waitForResponse(
+            (res) => res.url().includes('/api/v1/kyc/update/bank/heir-assets/') && res.status() === 200,
+            { timeout: 15000 }
+        );
+
         // Click حفظ
         await this.page.locator(L.saveButtonSelector, { hasText: L.saveButton }).click();
-        await this.page.waitForTimeout(2000);
-        console.log('✅ Clicked حفظ!');
-        await this.page.getByRole('dialog').getByRole('button', { name: L.dialogSaveButton }).click();
-        console.log('✅ Clicked dialog حفظ button!');
+
+        // Capture IBAN from the FE request payload
+        const ibanApiResponse = await ibanApiPromise;
+        const ibanRequestBody = JSON.parse(ibanApiResponse.request().postData() || '{}');
+        const capturedIBAN = ibanRequestBody.reference_number ?? '';
+        ibanList = [capturedIBAN];
+        console.log(`✅ IBAN captured from FE API: ${capturedIBAN}`);
 
         const response = await this.page.waitForResponse(res =>
             res.url().includes(`/api/v1/cash-division/${inheritanceId}`) && res.status() === 200
@@ -114,11 +118,6 @@ export class DivisionPage {
         // Extract division_id as tarikaRequestNumber
         tarikaRequestNumber = responseBody?.result?.[0]?.estate_division?.division_id ?? '';
         console.log(`✅ tarikaRequestNumber (division_id): ${tarikaRequestNumber}`);
-
-        // Extract all IBANs from account_list
-        const accountList = responseBody?.result?.[0]?.account_list ?? [];
-        ibanList = accountList.map((acc: any) => acc.iban);
-        console.log(`✅ IBANs found (${ibanList.length}):`, ibanList);
     }
 
     // ─────────────────────────────────────────
@@ -177,7 +176,7 @@ export class DivisionPage {
 
     async sendTransferFundsResult() {
         const apiContext = await request.newContext();
-        const requestBody = getTransferFundsResultBody(testData.deceased.idNumber, tarikaRequestNumber, warithId);
+        const requestBody = getTransferFundsResultBody(testData.deceased.idNumber, tarikaRequestNumber, warithId, ibanList[0]);
 
         console.log('Sending Transfer Funds Result Payload:', JSON.stringify(requestBody, null, 2));
 

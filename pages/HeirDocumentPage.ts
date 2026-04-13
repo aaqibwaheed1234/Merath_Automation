@@ -68,8 +68,10 @@ export class HeirDocumentPage {
         await this.page.getByRole('button', { name: L.saveAndContinueButton }).click();
     }
 
+    
+
     async fillArabicQuestionnaire(overrides: any) {
-        console.log("👉 Arabic Form filling started...");
+    console.log("👉 Arabic Form filling started...");
 
         // --- STEP 1: Bulk Fill ---
         const radioInputs = this.page.locator(L.radioValueNo);

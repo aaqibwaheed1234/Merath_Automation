@@ -152,8 +152,8 @@ export class EstateListPage {
         msgUIDBank = await this.bgPage!.locator(L.msgUidInput).inputValue();
         console.log(`✅ Bank Message UID: ${msgUIDBank}`);
 
-        await this.bgPage!.locator(L.djangoSaveButton).click();
-        await this.bgPage!.waitForTimeout(3000);
+        await this.page.locator(L.djangoSaveButton).click();
+        await this.page.waitForTimeout(3000);
         console.log('✅ Bank inquiry saved with state remaining requested.');
 
         await this.bgPage!.goto(`${API_URLS.inquiryList}?estates_list_id=${estateListId}`);
@@ -200,8 +200,8 @@ export class EstateListPage {
         msgUIDInvestment = await this.bgPage!.locator(L.msgUidInput).inputValue();
         console.log(`✅ Investment Message UID: ${msgUIDInvestment}`);
 
-        await this.bgPage!.locator(L.djangoSaveButton).click();
-        await this.bgPage!.waitForTimeout(3000);
+        await this.page.locator(L.djangoSaveButton).click();
+        await this.page.waitForTimeout(3000);
         console.log('✅ Investment inquiry saved with state remaining requested.');
 
         await this.bgPage!.goto(`${API_URLS.inquiryList}?estates_list_id=${estateListId}`);
@@ -269,6 +269,30 @@ export class EstateListPage {
     }
 
     // ─────────────────────────────────────────
+    // INHERITANCE ADMIN - AUDITOR APPROVAL
+    // ─────────────────────────────────────────
+
+    async navigateToInheritanceAdmin() {
+        await this.page.goto(
+            `https://ops-merath.api.azm-dev.com/admin/inheritance/inheritance/${inheritanceId}/change/`
+        );
+        await this.page.waitForLoadState('networkidle');
+        await this.page.waitForTimeout(2000);
+        console.log(`✅ Navigated to Django admin inheritance change page: ${inheritanceId}`);
+    }
+
+    async approveInheritanceAuditorStatus() {
+        await this.page.locator('#id_auditor_status').selectOption('approved');
+        await this.page.waitForTimeout(1000);
+        console.log('✅ Auditor status set to Approved.');
+
+        await this.page.locator('input[type="submit"][value="Save"]').click();
+        await this.page.waitForLoadState('networkidle');
+        await this.page.waitForTimeout(2000);
+        console.log('✅ Inheritance saved with Approved auditor status.');
+    }
+
+    // ─────────────────────────────────────────
     // HEIR INQUIRIES FLOW
     // ─────────────────────────────────────────
 
@@ -325,10 +349,10 @@ export class EstateListPage {
             console.log(`✅ Heir ${heirIndex + 1} Message UID: ${msgUID}`);
 
             if (categoryId === '2') {
-                await this.bgPage!.getByTitle(L.statusDropdownDefault).click();
-                await this.bgPage!.getByRole('treeitem', { name: L.statusOptionS1000000 }).click();
-                await this.bgPage!.getByRole('button', { name: L.saveButtonRole, exact: true }).click();
-                await this.bgPage!.waitForTimeout(4000);
+                await this.page.getByTitle(L.statusDropdownDefault).click();
+                await this.page.getByRole('treeitem', { name: L.statusOptionS1000000 }).click();
+                await this.page.getByRole('button', { name: L.saveButtonRole, exact: true }).click();
+                await this.page.waitForLoadState('networkidle');
                 console.log(`✅ Heir ${heirIndex + 1} status set to S1000000, state kept as requested.`);
                 await this.heirBankAccountCallBack(nafithNum, msgUID, heirIndex);
             } else {

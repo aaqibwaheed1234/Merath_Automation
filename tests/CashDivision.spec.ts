@@ -2,8 +2,7 @@ import { test } from '@playwright/test';
 import { testData } from '../test-data/testData.js';
 import { LoginPage } from '../pages/LoginPage.js';
 import { EstateListPage } from '../pages/EstateListPage.js';
-import { DivisionPage } from '../pages/Divison.js';
-
+import { DivisionPage } from '../pages/CashDivision.js';
 test('Mirath Portal - Division Flow', async ({ page }) => {
     const loginPage = new LoginPage(page);
     const estatePage = new EstateListPage(page);
