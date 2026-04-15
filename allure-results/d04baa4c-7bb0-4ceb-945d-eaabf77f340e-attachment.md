@@ -1,0 +1,122 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e4]:
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - link [ref=e9] [cursor=pointer]:
+          - /url: /
+          - img [ref=e10]
+        - generic [ref=e83]:
+          - link "الصفحة الرئيسية" [ref=e85] [cursor=pointer]:
+            - /url: /dashboard
+            - generic [ref=e86]:
+              - img [ref=e87]
+              - generic [ref=e89]: الصفحة الرئيسية
+          - link "الطلبات" [ref=e91] [cursor=pointer]:
+            - /url: /my-orders
+            - generic [ref=e92]:
+              - img [ref=e93]
+              - generic [ref=e95]: الطلبات
+          - link "الخدمات الإلكترونية" [ref=e97] [cursor=pointer]:
+            - /url: /online-services
+            - generic [ref=e98]:
+              - img [ref=e99]
+              - generic [ref=e104]: الخدمات الإلكترونية
+          - link "طلبات المصادقة" [ref=e106] [cursor=pointer]:
+            - /url: /witness-testimonial
+            - generic [ref=e107]:
+              - img [ref=e108]
+              - generic [ref=e112]: طلبات المصادقة
+          - link "الملف الشخصي" [ref=e114] [cursor=pointer]:
+            - /url: /my-profile?type=profile
+            - generic [ref=e115]:
+              - img [ref=e116]
+              - generic [ref=e118]: الملف الشخصي
+          - link "المساعدة" [ref=e120] [cursor=pointer]:
+            - /url: /help
+            - generic [ref=e121]:
+              - img [ref=e122]
+              - generic [ref=e125]: المساعدة
+      - img [ref=e127] [cursor=pointer]
+    - generic [ref=e130]:
+      - generic [ref=e131]:
+        - generic [ref=e132]:
+          - generic [ref=e133]:
+            - img [ref=e134]
+            - generic [ref=e141]: 1447/10/27
+          - generic [ref=e142]:
+            - img [ref=e143]
+            - generic [ref=e146]: 11:11 am
+        - generic [ref=e147]:
+          - img [ref=e148]
+          - generic [ref=e152]: محمد بن ضيف الله بن محمد الضيف الله
+          - img [ref=e153]
+          - generic [ref=e155] [cursor=pointer]: خروج
+      - generic [ref=e157]:
+        - generic [ref=e158]:
+          - generic [ref=e159]:
+            - generic [ref=e160]:
+              - img [ref=e161] [cursor=pointer]
+              - generic [ref=e164]: تفاصيل الطلب
+            - generic [ref=e165]:
+              - generic [ref=e166]:
+                - paragraph [ref=e167]: رقم الطلب
+                - generic [ref=e168]:
+                  - text: "439250"
+                  - img [ref=e169] [cursor=pointer]
+              - generic [ref=e171]:
+                - paragraph [ref=e172]: تاريخ تقديم الطلب
+                - paragraph [ref=e173]: 1447/10/27 هـ
+          - generic [ref=e176]:
+            - generic [ref=e177]:
+              - img [ref=e181]
+              - generic [ref=e186]:
+                - paragraph [ref=e187]: حصر الورثة
+                - paragraph [ref=e188]: 1447/10/24 هـ
+            - generic [ref=e189]:
+              - img [ref=e193]
+              - generic [ref=e199]:
+                - paragraph [ref=e200]: حصر التركة
+                - paragraph [ref=e201]: لم تبدأ بعد
+            - generic [ref=e202]:
+              - img [ref=e206]
+              - generic [ref=e211]:
+                - paragraph [ref=e212]: قسمة التركة
+                - paragraph [ref=e213]: لم تبدأ بعد
+          - generic [ref=e215]:
+            - generic [ref=e217] [cursor=pointer]: بيانات الطلب
+            - generic [ref=e219] [cursor=pointer]: حصر الورثة
+            - generic [ref=e221] [cursor=pointer]: حصر التركة
+            - generic [ref=e223] [cursor=pointer]: قسمة التركة
+            - generic [ref=e225] [cursor=pointer]: طلبات التخارج
+        - generic [ref=e229]:
+          - img [ref=e230]
+          - generic [ref=e245]: لا يوجد وثيقة حصر التركة بعد
+          - generic [ref=e246]: الإجراء القانوني الذي يتم فيه تقييم وتسجيل جميع الأصول والديون والممتلكات بعد وفاة الشخص.
+      - generic [ref=e247]:
+        - generic [ref=e248]:
+          - generic [ref=e249]:
+            - generic [ref=e250]:
+              - img [ref=e252]
+              - generic [ref=e267]: نسخة تجريبية
+            - generic [ref=e268]: ﻣﻨﺼﺔ إﻟﻜﺘﺮوﻧﻴﺔ ﺗﺤﺖ إﺷﺮاف وزارة اﻟﻌﺪل، ﺗﻬﺪف إﻟﻰ ﺗﻴﺴﻴﺮ اﻟﻌﻤﻠﻴﺎت اﻟﻤﺮﺗﺒﻄﺔ ﺑﺈدارة اﻟﺘﺮﻛﺎت وﺣﻔﻆ ﺣﻘﻮق اﻟﻮرﺛﺔ وﻫﻲ إﺣﺪى ﻣﻨﺘﺠﺎت اﻟﻌﺪاﻟﺔ اﻟﻮﻗﺎﺋﻴﺔ.
+          - generic [ref=e269]:
+            - img [ref=e270]
+            - img [ref=e359]
+        - generic [ref=e510]:
+          - img [ref=e511] [cursor=pointer]
+          - img [ref=e514] [cursor=pointer]
+          - img [ref=e518] [cursor=pointer]
+          - img [ref=e521] [cursor=pointer]
+        - generic [ref=e524]:
+          - generic [ref=e525]:
+            - link "سياسة الخصوصية" [ref=e526] [cursor=pointer]:
+              - /url: /privacy-policy
+            - link "شروط وأحكام الخدمات الإلكترونية" [ref=e527] [cursor=pointer]:
+              - /url: /terms-of-use
+          - generic [ref=e528]: جميع الحقوق محفوظة لمنصة التركات © 2026
+  - generic "مساعدة في استخدام الموقع" [ref=e529] [cursor=pointer]:
+    - img "مساعدة في استخدام الموقع" [ref=e530]
+```

@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+import { test } from '../utils/Hooks.js';
 import { LoginPage } from '../pages/LoginPage.js';
 import { testData } from '../test-data/testData.js';
 import { ApiHelper, ApprovalPage } from '../pages/apiHelper.js';
@@ -11,7 +11,8 @@ test('Approval - Flow', async ({ request }) => {
     const reqNumber = testData.dynamic.requestId;
     const idNumber = testData.deceased.idNumber; 
     const actionId = 3; 
-    await apiHelper.approveRequestViaAPI(reqNumber, idNumber, actionId);
+    // await apiHelper.approveRequestViaAPI(reqNumber, idNumber, actionId);
+    await apiHelper.approveRequestViaAPI(reqNumber, Number(idNumber), actionId);
 
 });
 
@@ -53,5 +54,6 @@ test('Approval - Second flow', async ({ request }) => {
     const idNumber = testData.deceased.idNumber; 
     const actionId = 5;
 
-    await apiHelper.approveRequestViaAPI(reqNumber, idNumber, actionId);
+    // await apiHelper.approveRequestViaAPI(reqNumber, idNumber, actionId);
+    await apiHelper.approveRequestViaAPI(reqNumber, Number(idNumber), actionId);
 });

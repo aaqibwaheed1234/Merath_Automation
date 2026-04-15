@@ -1,0 +1,16 @@
+🚀 Tracing started.
+🚀 Starting Test...
+🎉 Login Test Passed!
+Enter Form Details
+Dropdown opened successfully on attempt 1
+👉 Arabic Form filling started...
+✅ Default values (0/No) filled.
+📝 Filling specific Arabic fields...
+✅ Married Before: نعم
+✅ Living Male Children: 1
+🎉 Form completely filled according to requirements!
+✅ Success popup appeared with Application No.: 439250
+✅ Request ID saved to dynamicData.json: 439250
+Stored Application No.: 439250
+🏁 Test Execution Completed Successfully!
+✅ Test passed, no screenshot needed.
