@@ -1,0 +1,4 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","95030","Mirath Portal - E2E Flow","chromium","2026-04-15","passed","2026-04-15","","ApplicationCreation.spec.ts","",""
+"","8","Mirath Portal - Estate Inventory Cash Flow","chromium","2026-04-15","skipped","2026-04-15","","EstateList.spec.ts","",""
+"","154283","Investment Division - Heir 1 - Abdulrahman","chromium","2026-04-14","broken","2026-04-14","","InvestmentDivision.spec.ts","",""

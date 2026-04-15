@@ -1,0 +1,8 @@
+🚀 Tracing started.
+🚀 Login Passed - Abdulrahman!
+✅ Navigated to الطلبات tab!
+✅ Searched for request: 472770
+✅ Request tab opened successfully!
+🚀 Request Opened!
+⚠️ Test failed, capturing screenshot...
+📸 Screenshot attached to Allure report.

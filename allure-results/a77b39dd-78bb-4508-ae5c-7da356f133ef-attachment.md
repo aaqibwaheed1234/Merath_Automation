@@ -1,0 +1,2251 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [ref=e4]:
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - link [ref=e9] [cursor=pointer]:
+          - /url: /
+          - img [ref=e10]
+        - generic [ref=e83]:
+          - link "الصفحة الرئيسية" [ref=e85] [cursor=pointer]:
+            - /url: /dashboard
+            - generic [ref=e86]:
+              - img [ref=e87]
+              - generic [ref=e89]: الصفحة الرئيسية
+          - link "الطلبات" [ref=e91] [cursor=pointer]:
+            - /url: /my-orders
+            - generic [ref=e92]:
+              - img [ref=e93]
+              - generic [ref=e95]: الطلبات
+          - link "الخدمات الإلكترونية" [ref=e97] [cursor=pointer]:
+            - /url: /online-services
+            - generic [ref=e98]:
+              - img [ref=e99]
+              - generic [ref=e104]: الخدمات الإلكترونية
+          - link "طلبات المصادقة" [ref=e106] [cursor=pointer]:
+            - /url: /witness-testimonial
+            - generic [ref=e107]:
+              - img [ref=e108]
+              - generic [ref=e112]: طلبات المصادقة
+          - link "الملف الشخصي" [ref=e114] [cursor=pointer]:
+            - /url: /my-profile?type=profile
+            - generic [ref=e115]:
+              - img [ref=e116]
+              - generic [ref=e118]: الملف الشخصي
+          - link "المساعدة" [ref=e120] [cursor=pointer]:
+            - /url: /help
+            - generic [ref=e121]:
+              - img [ref=e122]
+              - generic [ref=e125]: المساعدة
+      - img [ref=e127] [cursor=pointer]
+    - generic [ref=e130]:
+      - generic [ref=e131]:
+        - generic [ref=e132]:
+          - generic [ref=e133]:
+            - img [ref=e134]
+            - generic [ref=e141]: 1447/10/26
+          - generic [ref=e142]:
+            - img [ref=e143]
+            - generic [ref=e146]: 04:55 pm
+        - generic [ref=e147]:
+          - img [ref=e148]
+          - generic [ref=e152]: محمد بن ضيف الله بن محمد الضيف الله
+          - img [ref=e153]
+          - generic [ref=e155] [cursor=pointer]: خروج
+      - generic [ref=e156]:
+        - generic [ref=e157]:
+          - heading "الطلبات" [level=1] [ref=e158]
+          - generic [ref=e159]:
+            - generic [ref=e161] [cursor=pointer]: طلبات حصر ورثة جديدة
+            - generic [ref=e163] [cursor=pointer]: طلبات مطابقة صك ورقي
+        - generic [ref=e165]:
+          - generic [ref=e167]:
+            - generic [ref=e169]:
+              - textbox "البحث" [active] [ref=e170]: "4"
+              - img [ref=e171]
+            - img [ref=e174] [cursor=pointer]
+          - generic [ref=e176]:
+            - generic [ref=e177]:
+              - generic [ref=e178]:
+                - generic [ref=e179]:
+                  - img [ref=e180]
+                  - generic [ref=e185]:
+                    - heading "اسم المورّث" [level=2] [ref=e186]
+                    - paragraph [ref=e187]: محمد بن ابراهيم بن سليمان الحمودي
+                - generic [ref=e188]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e189]
+                  - paragraph [ref=e190]: "1051555587"
+                - generic [ref=e191]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e192]
+                  - paragraph [ref=e193]: 1441/12/08 هـ
+                - button "مشاهدة التفاصيل" [ref=e196] [cursor=pointer]:
+                  - generic [ref=e197]:
+                    - generic [ref=e198]: مشاهدة التفاصيل
+                    - img [ref=e199]
+              - generic [ref=e201]:
+                - generic [ref=e202]:
+                  - img [ref=e204]
+                  - generic [ref=e208]:
+                    - generic [ref=e209]:
+                      - heading "نوع الطلب" [level=2] [ref=e210]
+                      - paragraph [ref=e211]: حصر الورثة
+                    - generic [ref=e212]:
+                      - heading "رقم الطلب" [level=2] [ref=e213]
+                      - paragraph [ref=e214]: "1086949094"
+                    - generic [ref=e215]:
+                      - heading "مقدم الطلب" [level=2] [ref=e216]
+                      - paragraph [ref=e217]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e218]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e219]
+                      - paragraph [ref=e220]: 1447/10/12 هـ
+                    - generic [ref=e221]:
+                      - heading "حالة الطلب" [level=2] [ref=e222]
+                      - paragraph [ref=e226]: تم التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e228] [cursor=pointer]:
+                      - generic [ref=e229]: مشاهدة التفاصيل
+                - generic [ref=e230]:
+                  - img [ref=e232]
+                  - generic [ref=e237]:
+                    - generic [ref=e238]:
+                      - heading "نوع الطلب" [level=2] [ref=e239]
+                      - paragraph [ref=e240]: حصر التركة
+                    - generic [ref=e241]:
+                      - heading "رقم الطلب" [level=2] [ref=e242]
+                      - paragraph [ref=e243]: "1086949094"
+                    - generic [ref=e244]:
+                      - heading "مقدم الطلب" [level=2] [ref=e245]
+                      - paragraph [ref=e246]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e247]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e248]
+                      - paragraph [ref=e249]: "--"
+                    - generic [ref=e250]:
+                      - heading "حالة الطلب" [level=2] [ref=e251]
+                      - paragraph [ref=e255]: لم تبدأ بعد
+                    - generic [ref=e256]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+                - generic [ref=e257]:
+                  - img [ref=e259]
+                  - generic [ref=e263]:
+                    - generic [ref=e264]:
+                      - heading "نوع الطلب" [level=2] [ref=e265]
+                      - paragraph [ref=e266]: قسمة التركة
+                    - generic [ref=e267]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e268]
+                      - paragraph [ref=e269]: "--"
+                    - generic [ref=e270]:
+                      - heading "حالة الطلب" [level=2] [ref=e271]
+                      - paragraph [ref=e275]: لم تبدأ بعد
+                    - generic [ref=e276]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e277]:
+              - generic [ref=e278]:
+                - generic [ref=e279]:
+                  - img [ref=e280]
+                  - generic [ref=e285]:
+                    - heading "اسم المورّث" [level=2] [ref=e286]
+                    - paragraph [ref=e287]: بندر محمد الدوسري
+                - generic [ref=e288]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e289]
+                  - paragraph [ref=e290]: "1441910894"
+                - generic [ref=e291]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e292]
+                  - paragraph [ref=e293]: 1445/07/03 هـ
+                - button "مشاهدة التفاصيل" [ref=e296] [cursor=pointer]:
+                  - generic [ref=e297]:
+                    - generic [ref=e298]: مشاهدة التفاصيل
+                    - img [ref=e299]
+              - generic [ref=e301]:
+                - generic [ref=e302]:
+                  - img [ref=e304]
+                  - generic [ref=e308]:
+                    - generic [ref=e309]:
+                      - heading "نوع الطلب" [level=2] [ref=e310]
+                      - paragraph [ref=e311]: حصر الورثة
+                    - generic [ref=e312]:
+                      - heading "رقم الطلب" [level=2] [ref=e313]
+                      - paragraph [ref=e314]: "145516"
+                    - generic [ref=e315]:
+                      - heading "مقدم الطلب" [level=2] [ref=e316]
+                      - paragraph [ref=e317]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e318]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e319]
+                      - paragraph [ref=e320]: 1447/08/23 هـ
+                    - generic [ref=e321]:
+                      - heading "حالة الطلب" [level=2] [ref=e322]
+                      - paragraph [ref=e326]: تم التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e328] [cursor=pointer]:
+                      - generic [ref=e329]: مشاهدة التفاصيل
+                - generic [ref=e330]:
+                  - img [ref=e332]
+                  - generic [ref=e337]:
+                    - generic [ref=e338]:
+                      - heading "نوع الطلب" [level=2] [ref=e339]
+                      - paragraph [ref=e340]: حصر التركة
+                    - generic [ref=e341]:
+                      - heading "رقم الطلب" [level=2] [ref=e342]
+                      - paragraph [ref=e343]: "145516"
+                    - generic [ref=e344]:
+                      - heading "مقدم الطلب" [level=2] [ref=e345]
+                      - paragraph [ref=e346]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e347]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e348]
+                      - paragraph [ref=e349]: "--"
+                    - generic [ref=e350]:
+                      - heading "حالة الطلب" [level=2] [ref=e351]
+                      - paragraph [ref=e355]: لم تبدأ بعد
+                    - generic [ref=e356]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+                - generic [ref=e357]:
+                  - img [ref=e359]
+                  - generic [ref=e363]:
+                    - generic [ref=e364]:
+                      - heading "نوع الطلب" [level=2] [ref=e365]
+                      - paragraph [ref=e366]: قسمة التركة
+                    - generic [ref=e367]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e368]
+                      - paragraph [ref=e369]: "--"
+                    - generic [ref=e370]:
+                      - heading "حالة الطلب" [level=2] [ref=e371]
+                      - paragraph [ref=e375]: لم تبدأ بعد
+                    - generic [ref=e376]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e377]:
+              - generic [ref=e378]:
+                - generic [ref=e379]:
+                  - img [ref=e380]
+                  - generic [ref=e385]:
+                    - heading "اسم المورّث" [level=2] [ref=e386]
+                    - paragraph [ref=e387]: محمد بندر علي الشهري
+                - generic [ref=e388]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e389]
+                  - paragraph [ref=e390]: "1495471389"
+                - generic [ref=e391]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e392]
+                  - paragraph [ref=e393]: 1445/07/03 هـ
+                - button "مشاهدة التفاصيل" [ref=e396] [cursor=pointer]:
+                  - generic [ref=e397]:
+                    - generic [ref=e398]: مشاهدة التفاصيل
+                    - img [ref=e399]
+              - generic [ref=e401]:
+                - generic [ref=e402]:
+                  - img [ref=e404]
+                  - generic [ref=e408]:
+                    - generic [ref=e409]:
+                      - heading "نوع الطلب" [level=2] [ref=e410]
+                      - paragraph [ref=e411]: حصر الورثة
+                    - generic [ref=e412]:
+                      - heading "رقم الطلب" [level=2] [ref=e413]
+                      - paragraph [ref=e414]: "145210"
+                    - generic [ref=e415]:
+                      - heading "مقدم الطلب" [level=2] [ref=e416]
+                      - paragraph [ref=e417]: عبدالرحمن محمد عبدالله الحنيشل
+                    - generic [ref=e418]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e419]
+                      - paragraph [ref=e420]: 1447/08/22 هـ
+                    - generic [ref=e421]:
+                      - heading "حالة الطلب" [level=2] [ref=e422]
+                      - paragraph [ref=e426]: تم التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e428] [cursor=pointer]:
+                      - generic [ref=e429]: مشاهدة التفاصيل
+                - generic [ref=e430]:
+                  - img [ref=e432]
+                  - generic [ref=e436]:
+                    - generic [ref=e437]:
+                      - heading "نوع الطلب" [level=2] [ref=e438]
+                      - paragraph [ref=e439]: حصر التركة
+                    - generic [ref=e440]:
+                      - heading "رقم الطلب" [level=2] [ref=e441]
+                      - paragraph [ref=e442]: "145210"
+                    - generic [ref=e443]:
+                      - heading "مقدم الطلب" [level=2] [ref=e444]
+                      - paragraph [ref=e445]: عبدالرحمن محمد عبدالله الحنيشل
+                    - generic [ref=e446]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e447]
+                      - paragraph [ref=e448]: 1447/10/12 هـ
+                    - generic [ref=e449]:
+                      - heading "حالة الطلب" [level=2] [ref=e450]
+                      - paragraph [ref=e454]: قيد التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e456] [cursor=pointer]:
+                      - generic [ref=e457]: مشاهدة التفاصيل
+                - generic [ref=e458]:
+                  - img [ref=e460]
+                  - generic [ref=e464]:
+                    - generic [ref=e465]:
+                      - heading "نوع الطلب" [level=2] [ref=e466]
+                      - paragraph [ref=e467]: قسمة التركة
+                    - generic [ref=e468]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e469]
+                      - paragraph [ref=e470]: "--"
+                    - generic [ref=e471]:
+                      - heading "حالة الطلب" [level=2] [ref=e472]
+                      - paragraph [ref=e476]: لم تبدأ بعد
+                    - generic [ref=e477]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e478]:
+              - generic [ref=e479]:
+                - generic [ref=e480]:
+                  - img [ref=e481]
+                  - generic [ref=e486]:
+                    - heading "اسم المورّث" [level=2] [ref=e487]
+                    - paragraph [ref=e488]: فيصل محمد الحربي
+                - generic [ref=e489]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e490]
+                  - paragraph [ref=e491]: "1522012363"
+                - generic [ref=e492]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e493]
+                  - paragraph [ref=e494]: 1445/07/03 هـ
+                - button "مشاهدة التفاصيل" [ref=e497] [cursor=pointer]:
+                  - generic [ref=e498]:
+                    - generic [ref=e499]: مشاهدة التفاصيل
+                    - img [ref=e500]
+              - generic [ref=e502]:
+                - generic [ref=e503]:
+                  - img [ref=e505]
+                  - generic [ref=e509]:
+                    - generic [ref=e510]:
+                      - heading "نوع الطلب" [level=2] [ref=e511]
+                      - paragraph [ref=e512]: حصر الورثة
+                    - generic [ref=e513]:
+                      - heading "رقم الطلب" [level=2] [ref=e514]
+                      - paragraph [ref=e515]: REQ-145516
+                    - generic [ref=e516]:
+                      - heading "مقدم الطلب" [level=2] [ref=e517]
+                      - paragraph [ref=e518]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e519]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e520]
+                      - paragraph [ref=e521]: 1447/08/22 هـ
+                    - generic [ref=e522]:
+                      - heading "حالة الطلب" [level=2] [ref=e523]
+                      - paragraph [ref=e527]: قيد التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e529] [cursor=pointer]:
+                      - generic [ref=e530]: مشاهدة التفاصيل
+                - generic [ref=e531]:
+                  - img [ref=e533]
+                  - generic [ref=e538]:
+                    - generic [ref=e539]:
+                      - heading "نوع الطلب" [level=2] [ref=e540]
+                      - paragraph [ref=e541]: حصر التركة
+                    - generic [ref=e542]:
+                      - heading "رقم الطلب" [level=2] [ref=e543]
+                      - paragraph [ref=e544]: REQ-145516
+                    - generic [ref=e545]:
+                      - heading "مقدم الطلب" [level=2] [ref=e546]
+                      - paragraph [ref=e547]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e548]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e549]
+                      - paragraph [ref=e550]: "--"
+                    - generic [ref=e551]:
+                      - heading "حالة الطلب" [level=2] [ref=e552]
+                      - paragraph [ref=e556]: لم تبدأ بعد
+                    - generic [ref=e557]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+                - generic [ref=e558]:
+                  - img [ref=e560]
+                  - generic [ref=e564]:
+                    - generic [ref=e565]:
+                      - heading "نوع الطلب" [level=2] [ref=e566]
+                      - paragraph [ref=e567]: قسمة التركة
+                    - generic [ref=e568]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e569]
+                      - paragraph [ref=e570]: "--"
+                    - generic [ref=e571]:
+                      - heading "حالة الطلب" [level=2] [ref=e572]
+                      - paragraph [ref=e576]: لم تبدأ بعد
+                    - generic [ref=e577]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e578]:
+              - generic [ref=e579]:
+                - generic [ref=e580]:
+                  - img [ref=e581]
+                  - generic [ref=e586]:
+                    - heading "اسم المورّث" [level=2] [ref=e587]
+                    - paragraph [ref=e588]: محمد بندر علي الشهري
+                - generic [ref=e589]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e590]
+                  - paragraph [ref=e591]: "1495471330"
+                - generic [ref=e592]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e593]
+                  - paragraph [ref=e594]: 1445/07/03 هـ
+                - button "مشاهدة التفاصيل" [ref=e597] [cursor=pointer]:
+                  - generic [ref=e598]:
+                    - generic [ref=e599]: مشاهدة التفاصيل
+                    - img [ref=e600]
+              - generic [ref=e602]:
+                - generic [ref=e603]:
+                  - img [ref=e605]
+                  - generic [ref=e609]:
+                    - generic [ref=e610]:
+                      - heading "نوع الطلب" [level=2] [ref=e611]
+                      - paragraph [ref=e612]: حصر الورثة
+                    - generic [ref=e613]:
+                      - heading "رقم الطلب" [level=2] [ref=e614]
+                      - paragraph [ref=e615]: "473519"
+                    - generic [ref=e616]:
+                      - heading "مقدم الطلب" [level=2] [ref=e617]
+                      - paragraph [ref=e618]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e619]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e620]
+                      - paragraph [ref=e621]: 1447/07/03 هـ
+                    - generic [ref=e622]:
+                      - heading "حالة الطلب" [level=2] [ref=e623]
+                      - paragraph [ref=e627]: تم التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e629] [cursor=pointer]:
+                      - generic [ref=e630]: مشاهدة التفاصيل
+                - generic [ref=e631]:
+                  - img [ref=e633]
+                  - generic [ref=e638]:
+                    - generic [ref=e639]:
+                      - heading "نوع الطلب" [level=2] [ref=e640]
+                      - paragraph [ref=e641]: حصر التركة
+                    - generic [ref=e642]:
+                      - heading "رقم الطلب" [level=2] [ref=e643]
+                      - paragraph [ref=e644]: "473519"
+                    - generic [ref=e645]:
+                      - heading "مقدم الطلب" [level=2] [ref=e646]
+                      - paragraph [ref=e647]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e648]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e649]
+                      - paragraph [ref=e650]: "--"
+                    - generic [ref=e651]:
+                      - heading "حالة الطلب" [level=2] [ref=e652]
+                      - paragraph [ref=e656]: لم تبدأ بعد
+                    - generic [ref=e657]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+                - generic [ref=e658]:
+                  - img [ref=e660]
+                  - generic [ref=e664]:
+                    - generic [ref=e665]:
+                      - heading "نوع الطلب" [level=2] [ref=e666]
+                      - paragraph [ref=e667]: قسمة التركة
+                    - generic [ref=e668]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e669]
+                      - paragraph [ref=e670]: "--"
+                    - generic [ref=e671]:
+                      - heading "حالة الطلب" [level=2] [ref=e672]
+                      - paragraph [ref=e676]: لم تبدأ بعد
+                    - generic [ref=e677]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e678]:
+              - generic [ref=e679]:
+                - generic [ref=e680]:
+                  - img [ref=e681]
+                  - generic [ref=e686]:
+                    - heading "اسم المورّث" [level=2] [ref=e687]
+                    - paragraph [ref=e688]: ناصر فيصل العتيبي
+                - generic [ref=e689]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e690]
+                  - paragraph [ref=e691]: "1532788974"
+                - generic [ref=e692]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e693]
+                  - paragraph [ref=e694]: 1445/07/03 هـ
+                - button "مشاهدة التفاصيل" [ref=e697] [cursor=pointer]:
+                  - generic [ref=e698]:
+                    - generic [ref=e699]: مشاهدة التفاصيل
+                    - img [ref=e700]
+              - generic [ref=e702]:
+                - generic [ref=e703]:
+                  - img [ref=e705]
+                  - generic [ref=e709]:
+                    - generic [ref=e710]:
+                      - heading "نوع الطلب" [level=2] [ref=e711]
+                      - paragraph [ref=e712]: حصر الورثة
+                    - generic [ref=e713]:
+                      - heading "رقم الطلب" [level=2] [ref=e714]
+                      - paragraph [ref=e715]: REQ-191749
+                    - generic [ref=e716]:
+                      - heading "مقدم الطلب" [level=2] [ref=e717]
+                      - paragraph [ref=e718]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e719]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e720]
+                      - paragraph [ref=e721]: 1447/08/20 هـ
+                    - generic [ref=e722]:
+                      - heading "حالة الطلب" [level=2] [ref=e723]
+                      - paragraph [ref=e727]: قيد التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e729] [cursor=pointer]:
+                      - generic [ref=e730]: مشاهدة التفاصيل
+                - generic [ref=e731]:
+                  - img [ref=e733]
+                  - generic [ref=e738]:
+                    - generic [ref=e739]:
+                      - heading "نوع الطلب" [level=2] [ref=e740]
+                      - paragraph [ref=e741]: حصر التركة
+                    - generic [ref=e742]:
+                      - heading "رقم الطلب" [level=2] [ref=e743]
+                      - paragraph [ref=e744]: REQ-191749
+                    - generic [ref=e745]:
+                      - heading "مقدم الطلب" [level=2] [ref=e746]
+                      - paragraph [ref=e747]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e748]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e749]
+                      - paragraph [ref=e750]: "--"
+                    - generic [ref=e751]:
+                      - heading "حالة الطلب" [level=2] [ref=e752]
+                      - paragraph [ref=e756]: لم تبدأ بعد
+                    - generic [ref=e757]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+                - generic [ref=e758]:
+                  - img [ref=e760]
+                  - generic [ref=e764]:
+                    - generic [ref=e765]:
+                      - heading "نوع الطلب" [level=2] [ref=e766]
+                      - paragraph [ref=e767]: قسمة التركة
+                    - generic [ref=e768]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e769]
+                      - paragraph [ref=e770]: "--"
+                    - generic [ref=e771]:
+                      - heading "حالة الطلب" [level=2] [ref=e772]
+                      - paragraph [ref=e776]: لم تبدأ بعد
+                    - generic [ref=e777]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e778]:
+              - generic [ref=e779]:
+                - generic [ref=e780]:
+                  - img [ref=e781]
+                  - generic [ref=e786]:
+                    - heading "اسم المورّث" [level=2] [ref=e787]
+                    - paragraph [ref=e788]: مزنة فهد احمد ابوهلال
+                - generic [ref=e789]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e790]
+                  - paragraph [ref=e791]: "1016518266"
+                - generic [ref=e792]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e793]
+                  - paragraph [ref=e794]: 1447/04/24 هـ
+                - button "مشاهدة التفاصيل" [ref=e797] [cursor=pointer]:
+                  - generic [ref=e798]:
+                    - generic [ref=e799]: مشاهدة التفاصيل
+                    - img [ref=e800]
+              - generic [ref=e802]:
+                - generic [ref=e803]:
+                  - img [ref=e805]
+                  - generic [ref=e809]:
+                    - generic [ref=e810]:
+                      - heading "نوع الطلب" [level=2] [ref=e811]
+                      - paragraph [ref=e812]: حصر الورثة
+                    - generic [ref=e813]:
+                      - heading "رقم الطلب" [level=2] [ref=e814]
+                      - paragraph [ref=e815]: "473542"
+                    - generic [ref=e816]:
+                      - heading "مقدم الطلب" [level=2] [ref=e817]
+                      - paragraph [ref=e818]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e819]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e820]
+                      - paragraph [ref=e821]: 1447/07/05 هـ
+                    - generic [ref=e822]:
+                      - heading "حالة الطلب" [level=2] [ref=e823]
+                      - paragraph [ref=e827]: تم التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e829] [cursor=pointer]:
+                      - generic [ref=e830]: مشاهدة التفاصيل
+                - generic [ref=e831]:
+                  - img [ref=e833]
+                  - generic [ref=e838]:
+                    - generic [ref=e839]:
+                      - heading "نوع الطلب" [level=2] [ref=e840]
+                      - paragraph [ref=e841]: حصر التركة
+                    - generic [ref=e842]:
+                      - heading "رقم الطلب" [level=2] [ref=e843]
+                      - paragraph [ref=e844]: "473542"
+                    - generic [ref=e845]:
+                      - heading "مقدم الطلب" [level=2] [ref=e846]
+                      - paragraph [ref=e847]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e848]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e849]
+                      - paragraph [ref=e850]: "--"
+                    - generic [ref=e851]:
+                      - heading "حالة الطلب" [level=2] [ref=e852]
+                      - paragraph [ref=e856]: لم تبدأ بعد
+                    - generic [ref=e857]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+                - generic [ref=e858]:
+                  - img [ref=e860]
+                  - generic [ref=e864]:
+                    - generic [ref=e865]:
+                      - heading "نوع الطلب" [level=2] [ref=e866]
+                      - paragraph [ref=e867]: قسمة التركة
+                    - generic [ref=e868]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e869]
+                      - paragraph [ref=e870]: "--"
+                    - generic [ref=e871]:
+                      - heading "حالة الطلب" [level=2] [ref=e872]
+                      - paragraph [ref=e876]: لم تبدأ بعد
+                    - generic [ref=e877]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e878]:
+              - generic [ref=e879]:
+                - generic [ref=e880]:
+                  - img [ref=e881]
+                  - generic [ref=e886]:
+                    - heading "اسم المورّث" [level=2] [ref=e887]
+                    - paragraph [ref=e888]: عبداللة منصور محمد خزاعي
+                - generic [ref=e889]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e890]
+                  - paragraph [ref=e891]: "1044866745"
+                - generic [ref=e892]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e893]
+                  - paragraph [ref=e894]: 1432/01/01 هـ
+                - button "مشاهدة التفاصيل" [ref=e897] [cursor=pointer]:
+                  - generic [ref=e898]:
+                    - generic [ref=e899]: مشاهدة التفاصيل
+                    - img [ref=e900]
+              - generic [ref=e902]:
+                - generic [ref=e903]:
+                  - img [ref=e905]
+                  - generic [ref=e909]:
+                    - generic [ref=e910]:
+                      - heading "نوع الطلب" [level=2] [ref=e911]
+                      - paragraph [ref=e912]: حصر الورثة
+                    - generic [ref=e913]:
+                      - heading "رقم الطلب" [level=2] [ref=e914]
+                      - paragraph [ref=e915]: "473547"
+                    - generic [ref=e916]:
+                      - heading "مقدم الطلب" [level=2] [ref=e917]
+                      - paragraph [ref=e918]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e919]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e920]
+                      - paragraph [ref=e921]: 1447/07/06 هـ
+                    - generic [ref=e922]:
+                      - heading "حالة الطلب" [level=2] [ref=e923]
+                      - paragraph [ref=e927]: تم التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e929] [cursor=pointer]:
+                      - generic [ref=e930]: مشاهدة التفاصيل
+                - generic [ref=e931]:
+                  - img [ref=e933]
+                  - generic [ref=e938]:
+                    - generic [ref=e939]:
+                      - heading "نوع الطلب" [level=2] [ref=e940]
+                      - paragraph [ref=e941]: حصر التركة
+                    - generic [ref=e942]:
+                      - heading "رقم الطلب" [level=2] [ref=e943]
+                      - paragraph [ref=e944]: "473547"
+                    - generic [ref=e945]:
+                      - heading "مقدم الطلب" [level=2] [ref=e946]
+                      - paragraph [ref=e947]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e948]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e949]
+                      - paragraph [ref=e950]: "--"
+                    - generic [ref=e951]:
+                      - heading "حالة الطلب" [level=2] [ref=e952]
+                      - paragraph [ref=e956]: لم تبدأ بعد
+                    - generic [ref=e957]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+                - generic [ref=e958]:
+                  - img [ref=e960]
+                  - generic [ref=e964]:
+                    - generic [ref=e965]:
+                      - heading "نوع الطلب" [level=2] [ref=e966]
+                      - paragraph [ref=e967]: قسمة التركة
+                    - generic [ref=e968]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e969]
+                      - paragraph [ref=e970]: "--"
+                    - generic [ref=e971]:
+                      - heading "حالة الطلب" [level=2] [ref=e972]
+                      - paragraph [ref=e976]: لم تبدأ بعد
+                    - generic [ref=e977]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e978]:
+              - generic [ref=e979]:
+                - generic [ref=e980]:
+                  - img [ref=e981]
+                  - generic [ref=e986]:
+                    - heading "اسم المورّث" [level=2] [ref=e987]
+                    - paragraph [ref=e988]: محمد بندر علي الشهري
+                - generic [ref=e989]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e990]
+                  - paragraph [ref=e991]: "1495471330"
+                - generic [ref=e992]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e993]
+                  - paragraph [ref=e994]: 1445/07/03 هـ
+                - button "مشاهدة التفاصيل" [ref=e997] [cursor=pointer]:
+                  - generic [ref=e998]:
+                    - generic [ref=e999]: مشاهدة التفاصيل
+                    - img [ref=e1000]
+              - generic [ref=e1002]:
+                - generic [ref=e1003]:
+                  - img [ref=e1005]
+                  - generic [ref=e1009]:
+                    - generic [ref=e1010]:
+                      - heading "نوع الطلب" [level=2] [ref=e1011]
+                      - paragraph [ref=e1012]: حصر الورثة
+                    - generic [ref=e1013]:
+                      - heading "رقم الطلب" [level=2] [ref=e1014]
+                      - paragraph [ref=e1015]: "905844"
+                    - generic [ref=e1016]:
+                      - heading "مقدم الطلب" [level=2] [ref=e1017]
+                      - paragraph [ref=e1018]: وعد لافي فريج البلوي
+                    - generic [ref=e1019]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1020]
+                      - paragraph [ref=e1021]: 1447/09/06 هـ
+                    - generic [ref=e1022]:
+                      - heading "حالة الطلب" [level=2] [ref=e1023]
+                      - paragraph [ref=e1027]: تم التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e1029] [cursor=pointer]:
+                      - generic [ref=e1030]: مشاهدة التفاصيل
+                - generic [ref=e1031]:
+                  - img [ref=e1033]
+                  - generic [ref=e1038]:
+                    - generic [ref=e1039]:
+                      - heading "نوع الطلب" [level=2] [ref=e1040]
+                      - paragraph [ref=e1041]: حصر التركة
+                    - generic [ref=e1042]:
+                      - heading "رقم الطلب" [level=2] [ref=e1043]
+                      - paragraph [ref=e1044]: "905844"
+                    - generic [ref=e1045]:
+                      - heading "مقدم الطلب" [level=2] [ref=e1046]
+                      - paragraph [ref=e1047]: وعد لافي فريج البلوي
+                    - generic [ref=e1048]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1049]
+                      - paragraph [ref=e1050]: "--"
+                    - generic [ref=e1051]:
+                      - heading "حالة الطلب" [level=2] [ref=e1052]
+                      - paragraph [ref=e1056]: لم تبدأ بعد
+                    - generic [ref=e1057]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+                - generic [ref=e1058]:
+                  - img [ref=e1060]
+                  - generic [ref=e1064]:
+                    - generic [ref=e1065]:
+                      - heading "نوع الطلب" [level=2] [ref=e1066]
+                      - paragraph [ref=e1067]: قسمة التركة
+                    - generic [ref=e1068]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1069]
+                      - paragraph [ref=e1070]: "--"
+                    - generic [ref=e1071]:
+                      - heading "حالة الطلب" [level=2] [ref=e1072]
+                      - paragraph [ref=e1076]: لم تبدأ بعد
+                    - generic [ref=e1077]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e1078]:
+              - generic [ref=e1079]:
+                - generic [ref=e1080]:
+                  - img [ref=e1081]
+                  - generic [ref=e1086]:
+                    - heading "اسم المورّث" [level=2] [ref=e1087]
+                    - paragraph [ref=e1088]: محمد بندر علي الشهري
+                - generic [ref=e1089]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e1090]
+                  - paragraph [ref=e1091]: "1495471330"
+                - generic [ref=e1092]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e1093]
+                  - paragraph [ref=e1094]: 1445/07/03 هـ
+                - button "مشاهدة التفاصيل" [ref=e1097] [cursor=pointer]:
+                  - generic [ref=e1098]:
+                    - generic [ref=e1099]: مشاهدة التفاصيل
+                    - img [ref=e1100]
+              - generic [ref=e1102]:
+                - generic [ref=e1103]:
+                  - img [ref=e1105]
+                  - generic [ref=e1109]:
+                    - generic [ref=e1110]:
+                      - heading "نوع الطلب" [level=2] [ref=e1111]
+                      - paragraph [ref=e1112]: حصر الورثة
+                    - generic [ref=e1113]:
+                      - heading "رقم الطلب" [level=2] [ref=e1114]
+                      - paragraph [ref=e1115]: 105844-INF
+                    - generic [ref=e1116]:
+                      - heading "مقدم الطلب" [level=2] [ref=e1117]
+                      - paragraph [ref=e1118]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e1119]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1120]
+                      - paragraph [ref=e1121]: 1447/09/06 هـ
+                    - generic [ref=e1122]:
+                      - heading "حالة الطلب" [level=2] [ref=e1123]
+                      - paragraph [ref=e1127]: قيد التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e1129] [cursor=pointer]:
+                      - generic [ref=e1130]: مشاهدة التفاصيل
+                - generic [ref=e1131]:
+                  - img [ref=e1133]
+                  - generic [ref=e1138]:
+                    - generic [ref=e1139]:
+                      - heading "نوع الطلب" [level=2] [ref=e1140]
+                      - paragraph [ref=e1141]: حصر التركة
+                    - generic [ref=e1142]:
+                      - heading "رقم الطلب" [level=2] [ref=e1143]
+                      - paragraph [ref=e1144]: 105844-INF
+                    - generic [ref=e1145]:
+                      - heading "مقدم الطلب" [level=2] [ref=e1146]
+                      - paragraph [ref=e1147]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e1148]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1149]
+                      - paragraph [ref=e1150]: "--"
+                    - generic [ref=e1151]:
+                      - heading "حالة الطلب" [level=2] [ref=e1152]
+                      - paragraph [ref=e1156]: لم تبدأ بعد
+                    - generic [ref=e1157]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+                - generic [ref=e1158]:
+                  - img [ref=e1160]
+                  - generic [ref=e1164]:
+                    - generic [ref=e1165]:
+                      - heading "نوع الطلب" [level=2] [ref=e1166]
+                      - paragraph [ref=e1167]: قسمة التركة
+                    - generic [ref=e1168]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1169]
+                      - paragraph [ref=e1170]: "--"
+                    - generic [ref=e1171]:
+                      - heading "حالة الطلب" [level=2] [ref=e1172]
+                      - paragraph [ref=e1176]: لم تبدأ بعد
+                    - generic [ref=e1177]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e1178]:
+              - generic [ref=e1179]:
+                - generic [ref=e1180]:
+                  - img [ref=e1181]
+                  - generic [ref=e1186]:
+                    - heading "اسم المورّث" [level=2] [ref=e1187]
+                    - paragraph [ref=e1188]: زهير- عبدالكريم -نمر النمر
+                - generic [ref=e1189]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e1190]
+                  - paragraph [ref=e1191]: "1001494168"
+                - generic [ref=e1192]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e1193]
+                  - paragraph [ref=e1194]: 1441/10/17 هـ
+                - button "مشاهدة التفاصيل" [ref=e1197] [cursor=pointer]:
+                  - generic [ref=e1198]:
+                    - generic [ref=e1199]: مشاهدة التفاصيل
+                    - img [ref=e1200]
+              - generic [ref=e1202]:
+                - generic [ref=e1203]:
+                  - img [ref=e1205]
+                  - generic [ref=e1209]:
+                    - generic [ref=e1210]:
+                      - heading "نوع الطلب" [level=2] [ref=e1211]
+                      - paragraph [ref=e1212]: حصر الورثة
+                    - generic [ref=e1213]:
+                      - heading "رقم الطلب" [level=2] [ref=e1214]
+                      - paragraph [ref=e1215]: "473066"
+                    - generic [ref=e1216]:
+                      - heading "مقدم الطلب" [level=2] [ref=e1217]
+                      - paragraph [ref=e1218]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e1219]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1220]
+                      - paragraph [ref=e1221]: 1447/07/12 هـ
+                    - generic [ref=e1222]:
+                      - heading "حالة الطلب" [level=2] [ref=e1223]
+                      - paragraph [ref=e1227]: تم التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e1229] [cursor=pointer]:
+                      - generic [ref=e1230]: مشاهدة التفاصيل
+                - generic [ref=e1231]:
+                  - img [ref=e1233]
+                  - generic [ref=e1238]:
+                    - generic [ref=e1239]:
+                      - heading "نوع الطلب" [level=2] [ref=e1240]
+                      - paragraph [ref=e1241]: حصر التركة
+                    - generic [ref=e1242]:
+                      - heading "رقم الطلب" [level=2] [ref=e1243]
+                      - paragraph [ref=e1244]: "473066"
+                    - generic [ref=e1245]:
+                      - heading "مقدم الطلب" [level=2] [ref=e1246]
+                      - paragraph [ref=e1247]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e1248]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1249]
+                      - paragraph [ref=e1250]: "--"
+                    - generic [ref=e1251]:
+                      - heading "حالة الطلب" [level=2] [ref=e1252]
+                      - paragraph [ref=e1256]: لم تبدأ بعد
+                    - generic [ref=e1257]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+                - generic [ref=e1258]:
+                  - img [ref=e1260]
+                  - generic [ref=e1264]:
+                    - generic [ref=e1265]:
+                      - heading "نوع الطلب" [level=2] [ref=e1266]
+                      - paragraph [ref=e1267]: قسمة التركة
+                    - generic [ref=e1268]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1269]
+                      - paragraph [ref=e1270]: "--"
+                    - generic [ref=e1271]:
+                      - heading "حالة الطلب" [level=2] [ref=e1272]
+                      - paragraph [ref=e1276]: لم تبدأ بعد
+                    - generic [ref=e1277]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e1278]:
+              - generic [ref=e1279]:
+                - generic [ref=e1280]:
+                  - img [ref=e1281]
+                  - generic [ref=e1286]:
+                    - heading "اسم المورّث" [level=2] [ref=e1287]
+                    - paragraph [ref=e1288]: محمد بندر علي الشهري
+                - generic [ref=e1289]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e1290]
+                  - paragraph [ref=e1291]: "1495471330"
+                - generic [ref=e1292]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e1293]
+                  - paragraph [ref=e1294]: 1445/07/03 هـ
+                - button "مشاهدة التفاصيل" [ref=e1297] [cursor=pointer]:
+                  - generic [ref=e1298]:
+                    - generic [ref=e1299]: مشاهدة التفاصيل
+                    - img [ref=e1300]
+              - generic [ref=e1302]:
+                - generic [ref=e1303]:
+                  - img [ref=e1305]
+                  - generic [ref=e1309]:
+                    - generic [ref=e1310]:
+                      - heading "نوع الطلب" [level=2] [ref=e1311]
+                      - paragraph [ref=e1312]: حصر الورثة
+                    - generic [ref=e1313]:
+                      - heading "رقم الطلب" [level=2] [ref=e1314]
+                      - paragraph [ref=e1315]: "90078601"
+                    - generic [ref=e1316]:
+                      - heading "مقدم الطلب" [level=2] [ref=e1317]
+                      - paragraph [ref=e1318]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e1319]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1320]
+                      - paragraph [ref=e1321]: 1447/09/06 هـ
+                    - generic [ref=e1322]:
+                      - heading "حالة الطلب" [level=2] [ref=e1323]
+                      - paragraph [ref=e1327]: تم التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e1329] [cursor=pointer]:
+                      - generic [ref=e1330]: مشاهدة التفاصيل
+                - generic [ref=e1331]:
+                  - img [ref=e1333]
+                  - generic [ref=e1337]:
+                    - generic [ref=e1338]:
+                      - heading "نوع الطلب" [level=2] [ref=e1339]
+                      - paragraph [ref=e1340]: حصر التركة
+                    - generic [ref=e1341]:
+                      - heading "رقم الطلب" [level=2] [ref=e1342]
+                      - paragraph [ref=e1343]: "90078601"
+                    - generic [ref=e1344]:
+                      - heading "مقدم الطلب" [level=2] [ref=e1345]
+                      - paragraph [ref=e1346]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e1347]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1348]
+                      - paragraph [ref=e1349]: 1447/10/11 هـ
+                    - generic [ref=e1350]:
+                      - heading "حالة الطلب" [level=2] [ref=e1351]
+                      - paragraph [ref=e1355]: تم التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e1357] [cursor=pointer]:
+                      - generic [ref=e1358]: مشاهدة التفاصيل
+                - generic [ref=e1359]:
+                  - img [ref=e1361]
+                  - generic [ref=e1365]:
+                    - generic [ref=e1366]:
+                      - heading "نوع الطلب" [level=2] [ref=e1367]
+                      - paragraph [ref=e1368]: قسمة التركة
+                    - generic [ref=e1369]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1370]
+                      - paragraph [ref=e1371]: "--"
+                    - generic [ref=e1372]:
+                      - heading "حالة الطلب" [level=2] [ref=e1373]
+                      - paragraph [ref=e1377]: لم تبدأ بعد
+                    - generic [ref=e1378]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e1379]:
+              - generic [ref=e1380]:
+                - generic [ref=e1381]:
+                  - img [ref=e1382]
+                  - generic [ref=e1387]:
+                    - heading "اسم المورّث" [level=2] [ref=e1388]
+                    - paragraph [ref=e1389]: راملاث - - فاتيبارمباث
+                - generic [ref=e1390]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e1391]
+                  - paragraph [ref=e1392]: "2379894468"
+                - generic [ref=e1393]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e1394]
+                  - paragraph [ref=e1395]: 1443/05/15 هـ
+                - button "مشاهدة التفاصيل" [ref=e1398] [cursor=pointer]:
+                  - generic [ref=e1399]:
+                    - generic [ref=e1400]: مشاهدة التفاصيل
+                    - img [ref=e1401]
+              - generic [ref=e1403]:
+                - generic [ref=e1404]:
+                  - img [ref=e1406]
+                  - generic [ref=e1410]:
+                    - generic [ref=e1411]:
+                      - heading "نوع الطلب" [level=2] [ref=e1412]
+                      - paragraph [ref=e1413]: حصر الورثة
+                    - generic [ref=e1414]:
+                      - heading "رقم الطلب" [level=2] [ref=e1415]
+                      - paragraph [ref=e1416]: "4512808"
+                    - generic [ref=e1417]:
+                      - heading "مقدم الطلب" [level=2] [ref=e1418]
+                      - paragraph [ref=e1419]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e1420]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1421]
+                      - paragraph [ref=e1422]: 1447/07/12 هـ
+                    - generic [ref=e1423]:
+                      - heading "حالة الطلب" [level=2] [ref=e1424]
+                      - paragraph [ref=e1428]: تم التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e1430] [cursor=pointer]:
+                      - generic [ref=e1431]: مشاهدة التفاصيل
+                - generic [ref=e1432]:
+                  - img [ref=e1434]
+                  - generic [ref=e1439]:
+                    - generic [ref=e1440]:
+                      - heading "نوع الطلب" [level=2] [ref=e1441]
+                      - paragraph [ref=e1442]: حصر التركة
+                    - generic [ref=e1443]:
+                      - heading "رقم الطلب" [level=2] [ref=e1444]
+                      - paragraph [ref=e1445]: "4512808"
+                    - generic [ref=e1446]:
+                      - heading "مقدم الطلب" [level=2] [ref=e1447]
+                      - paragraph [ref=e1448]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e1449]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1450]
+                      - paragraph [ref=e1451]: "--"
+                    - generic [ref=e1452]:
+                      - heading "حالة الطلب" [level=2] [ref=e1453]
+                      - paragraph [ref=e1457]: لم تبدأ بعد
+                    - generic [ref=e1458]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+                - generic [ref=e1459]:
+                  - img [ref=e1461]
+                  - generic [ref=e1465]:
+                    - generic [ref=e1466]:
+                      - heading "نوع الطلب" [level=2] [ref=e1467]
+                      - paragraph [ref=e1468]: قسمة التركة
+                    - generic [ref=e1469]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1470]
+                      - paragraph [ref=e1471]: "--"
+                    - generic [ref=e1472]:
+                      - heading "حالة الطلب" [level=2] [ref=e1473]
+                      - paragraph [ref=e1477]: لم تبدأ بعد
+                    - generic [ref=e1478]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e1479]:
+              - generic [ref=e1480]:
+                - generic [ref=e1481]:
+                  - img [ref=e1482]
+                  - generic [ref=e1487]:
+                    - heading "اسم المورّث" [level=2] [ref=e1488]
+                    - paragraph [ref=e1489]: فهد خالد السهلي
+                - generic [ref=e1490]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e1491]
+                  - paragraph [ref=e1492]: "1100422851"
+                - generic [ref=e1493]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e1494]
+                  - paragraph [ref=e1495]: 1445/07/03 هـ
+                - button "مشاهدة التفاصيل" [ref=e1498] [cursor=pointer]:
+                  - generic [ref=e1499]:
+                    - generic [ref=e1500]: مشاهدة التفاصيل
+                    - img [ref=e1501]
+              - generic [ref=e1503]:
+                - generic [ref=e1504]:
+                  - img [ref=e1506]
+                  - generic [ref=e1510]:
+                    - generic [ref=e1511]:
+                      - heading "نوع الطلب" [level=2] [ref=e1512]
+                      - paragraph [ref=e1513]: حصر الورثة
+                    - generic [ref=e1514]:
+                      - heading "رقم الطلب" [level=2] [ref=e1515]
+                      - paragraph [ref=e1516]: REQ-110042
+                    - generic [ref=e1517]:
+                      - heading "مقدم الطلب" [level=2] [ref=e1518]
+                      - paragraph [ref=e1519]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e1520]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1521]
+                      - paragraph [ref=e1522]: 1447/08/16 هـ
+                    - generic [ref=e1523]:
+                      - heading "حالة الطلب" [level=2] [ref=e1524]
+                      - paragraph [ref=e1528]: قيد التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e1530] [cursor=pointer]:
+                      - generic [ref=e1531]: مشاهدة التفاصيل
+                - generic [ref=e1532]:
+                  - img [ref=e1534]
+                  - generic [ref=e1539]:
+                    - generic [ref=e1540]:
+                      - heading "نوع الطلب" [level=2] [ref=e1541]
+                      - paragraph [ref=e1542]: حصر التركة
+                    - generic [ref=e1543]:
+                      - heading "رقم الطلب" [level=2] [ref=e1544]
+                      - paragraph [ref=e1545]: REQ-110042
+                    - generic [ref=e1546]:
+                      - heading "مقدم الطلب" [level=2] [ref=e1547]
+                      - paragraph [ref=e1548]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e1549]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1550]
+                      - paragraph [ref=e1551]: "--"
+                    - generic [ref=e1552]:
+                      - heading "حالة الطلب" [level=2] [ref=e1553]
+                      - paragraph [ref=e1557]: لم تبدأ بعد
+                    - generic [ref=e1558]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+                - generic [ref=e1559]:
+                  - img [ref=e1561]
+                  - generic [ref=e1565]:
+                    - generic [ref=e1566]:
+                      - heading "نوع الطلب" [level=2] [ref=e1567]
+                      - paragraph [ref=e1568]: قسمة التركة
+                    - generic [ref=e1569]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1570]
+                      - paragraph [ref=e1571]: "--"
+                    - generic [ref=e1572]:
+                      - heading "حالة الطلب" [level=2] [ref=e1573]
+                      - paragraph [ref=e1577]: لم تبدأ بعد
+                    - generic [ref=e1578]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e1579]:
+              - generic [ref=e1580]:
+                - generic [ref=e1581]:
+                  - img [ref=e1582]
+                  - generic [ref=e1587]:
+                    - heading "اسم المورّث" [level=2] [ref=e1588]
+                    - paragraph [ref=e1589]: تركي فيصل الشمري
+                - generic [ref=e1590]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e1591]
+                  - paragraph [ref=e1592]: "1028238465"
+                - generic [ref=e1593]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e1594]
+                  - paragraph [ref=e1595]: 1445/07/03 هـ
+                - button "مشاهدة التفاصيل" [ref=e1598] [cursor=pointer]:
+                  - generic [ref=e1599]:
+                    - generic [ref=e1600]: مشاهدة التفاصيل
+                    - img [ref=e1601]
+              - generic [ref=e1603]:
+                - generic [ref=e1604]:
+                  - img [ref=e1606]
+                  - generic [ref=e1610]:
+                    - generic [ref=e1611]:
+                      - heading "نوع الطلب" [level=2] [ref=e1612]
+                      - paragraph [ref=e1613]: حصر الورثة
+                    - generic [ref=e1614]:
+                      - heading "رقم الطلب" [level=2] [ref=e1615]
+                      - paragraph [ref=e1616]: REQ-145516
+                    - generic [ref=e1617]:
+                      - heading "مقدم الطلب" [level=2] [ref=e1618]
+                      - paragraph [ref=e1619]: وعد لافي فريج البلوي
+                    - generic [ref=e1620]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1621]
+                      - paragraph [ref=e1622]: 1447/08/25 هـ
+                    - generic [ref=e1623]:
+                      - heading "حالة الطلب" [level=2] [ref=e1624]
+                      - paragraph [ref=e1628]: تم التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e1630] [cursor=pointer]:
+                      - generic [ref=e1631]: مشاهدة التفاصيل
+                - generic [ref=e1632]:
+                  - img [ref=e1634]
+                  - generic [ref=e1639]:
+                    - generic [ref=e1640]:
+                      - heading "نوع الطلب" [level=2] [ref=e1641]
+                      - paragraph [ref=e1642]: حصر التركة
+                    - generic [ref=e1643]:
+                      - heading "رقم الطلب" [level=2] [ref=e1644]
+                      - paragraph [ref=e1645]: REQ-145516
+                    - generic [ref=e1646]:
+                      - heading "مقدم الطلب" [level=2] [ref=e1647]
+                      - paragraph [ref=e1648]: وعد لافي فريج البلوي
+                    - generic [ref=e1649]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1650]
+                      - paragraph [ref=e1651]: "--"
+                    - generic [ref=e1652]:
+                      - heading "حالة الطلب" [level=2] [ref=e1653]
+                      - paragraph [ref=e1657]: لم تبدأ بعد
+                    - generic [ref=e1658]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+                - generic [ref=e1659]:
+                  - img [ref=e1661]
+                  - generic [ref=e1665]:
+                    - generic [ref=e1666]:
+                      - heading "نوع الطلب" [level=2] [ref=e1667]
+                      - paragraph [ref=e1668]: قسمة التركة
+                    - generic [ref=e1669]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1670]
+                      - paragraph [ref=e1671]: "--"
+                    - generic [ref=e1672]:
+                      - heading "حالة الطلب" [level=2] [ref=e1673]
+                      - paragraph [ref=e1677]: لم تبدأ بعد
+                    - generic [ref=e1678]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e1679]:
+              - generic [ref=e1680]:
+                - generic [ref=e1681]:
+                  - img [ref=e1682]
+                  - generic [ref=e1687]:
+                    - heading "اسم المورّث" [level=2] [ref=e1688]
+                    - paragraph [ref=e1689]: فيصل فيصل القحطاني
+                - generic [ref=e1690]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e1691]
+                  - paragraph [ref=e1692]: "1575916234"
+                - generic [ref=e1693]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e1694]
+                  - paragraph [ref=e1695]: 1445/07/03 هـ
+                - button "مشاهدة التفاصيل" [ref=e1698] [cursor=pointer]:
+                  - generic [ref=e1699]:
+                    - generic [ref=e1700]: مشاهدة التفاصيل
+                    - img [ref=e1701]
+              - generic [ref=e1703]:
+                - generic [ref=e1704]:
+                  - img [ref=e1706]
+                  - generic [ref=e1710]:
+                    - generic [ref=e1711]:
+                      - heading "نوع الطلب" [level=2] [ref=e1712]
+                      - paragraph [ref=e1713]: حصر الورثة
+                    - generic [ref=e1714]:
+                      - heading "رقم الطلب" [level=2] [ref=e1715]
+                      - paragraph [ref=e1716]: REQ-191749
+                    - generic [ref=e1717]:
+                      - heading "مقدم الطلب" [level=2] [ref=e1718]
+                      - paragraph [ref=e1719]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e1720]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1721]
+                      - paragraph [ref=e1722]: 1447/08/20 هـ
+                    - generic [ref=e1723]:
+                      - heading "حالة الطلب" [level=2] [ref=e1724]
+                      - paragraph [ref=e1728]: قيد التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e1730] [cursor=pointer]:
+                      - generic [ref=e1731]: مشاهدة التفاصيل
+                - generic [ref=e1732]:
+                  - img [ref=e1734]
+                  - generic [ref=e1739]:
+                    - generic [ref=e1740]:
+                      - heading "نوع الطلب" [level=2] [ref=e1741]
+                      - paragraph [ref=e1742]: حصر التركة
+                    - generic [ref=e1743]:
+                      - heading "رقم الطلب" [level=2] [ref=e1744]
+                      - paragraph [ref=e1745]: REQ-191749
+                    - generic [ref=e1746]:
+                      - heading "مقدم الطلب" [level=2] [ref=e1747]
+                      - paragraph [ref=e1748]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e1749]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1750]
+                      - paragraph [ref=e1751]: "--"
+                    - generic [ref=e1752]:
+                      - heading "حالة الطلب" [level=2] [ref=e1753]
+                      - paragraph [ref=e1757]: لم تبدأ بعد
+                    - generic [ref=e1758]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+                - generic [ref=e1759]:
+                  - img [ref=e1761]
+                  - generic [ref=e1765]:
+                    - generic [ref=e1766]:
+                      - heading "نوع الطلب" [level=2] [ref=e1767]
+                      - paragraph [ref=e1768]: قسمة التركة
+                    - generic [ref=e1769]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1770]
+                      - paragraph [ref=e1771]: "--"
+                    - generic [ref=e1772]:
+                      - heading "حالة الطلب" [level=2] [ref=e1773]
+                      - paragraph [ref=e1777]: لم تبدأ بعد
+                    - generic [ref=e1778]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e1779]:
+              - generic [ref=e1780]:
+                - generic [ref=e1781]:
+                  - img [ref=e1782]
+                  - generic [ref=e1787]:
+                    - heading "اسم المورّث" [level=2] [ref=e1788]
+                    - paragraph [ref=e1789]: حامد سليمان عيد الجهنى
+                - generic [ref=e1790]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e1791]
+                  - paragraph [ref=e1792]: "1025508563"
+                - generic [ref=e1793]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e1794]
+                  - paragraph [ref=e1795]: 1431/12/15 هـ
+                - button "مشاهدة التفاصيل" [ref=e1798] [cursor=pointer]:
+                  - generic [ref=e1799]:
+                    - generic [ref=e1800]: مشاهدة التفاصيل
+                    - img [ref=e1801]
+              - generic [ref=e1803]:
+                - generic [ref=e1804]:
+                  - img [ref=e1806]
+                  - generic [ref=e1810]:
+                    - generic [ref=e1811]:
+                      - heading "نوع الطلب" [level=2] [ref=e1812]
+                      - paragraph [ref=e1813]: حصر الورثة
+                    - generic [ref=e1814]:
+                      - heading "رقم الطلب" [level=2] [ref=e1815]
+                      - paragraph [ref=e1816]: "473050"
+                    - generic [ref=e1817]:
+                      - heading "مقدم الطلب" [level=2] [ref=e1818]
+                      - paragraph [ref=e1819]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e1820]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1821]
+                      - paragraph [ref=e1822]: 1447/07/12 هـ
+                    - generic [ref=e1823]:
+                      - heading "حالة الطلب" [level=2] [ref=e1824]
+                      - paragraph [ref=e1828]: تم التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e1830] [cursor=pointer]:
+                      - generic [ref=e1831]: مشاهدة التفاصيل
+                - generic [ref=e1832]:
+                  - img [ref=e1834]
+                  - generic [ref=e1839]:
+                    - generic [ref=e1840]:
+                      - heading "نوع الطلب" [level=2] [ref=e1841]
+                      - paragraph [ref=e1842]: حصر التركة
+                    - generic [ref=e1843]:
+                      - heading "رقم الطلب" [level=2] [ref=e1844]
+                      - paragraph [ref=e1845]: "473050"
+                    - generic [ref=e1846]:
+                      - heading "مقدم الطلب" [level=2] [ref=e1847]
+                      - paragraph [ref=e1848]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e1849]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1850]
+                      - paragraph [ref=e1851]: "--"
+                    - generic [ref=e1852]:
+                      - heading "حالة الطلب" [level=2] [ref=e1853]
+                      - paragraph [ref=e1857]: لم تبدأ بعد
+                    - generic [ref=e1858]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+                - generic [ref=e1859]:
+                  - img [ref=e1861]
+                  - generic [ref=e1865]:
+                    - generic [ref=e1866]:
+                      - heading "نوع الطلب" [level=2] [ref=e1867]
+                      - paragraph [ref=e1868]: قسمة التركة
+                    - generic [ref=e1869]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1870]
+                      - paragraph [ref=e1871]: "--"
+                    - generic [ref=e1872]:
+                      - heading "حالة الطلب" [level=2] [ref=e1873]
+                      - paragraph [ref=e1877]: لم تبدأ بعد
+                    - generic [ref=e1878]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e1879]:
+              - generic [ref=e1880]:
+                - generic [ref=e1881]:
+                  - img [ref=e1882]
+                  - generic [ref=e1887]:
+                    - heading "اسم المورّث" [level=2] [ref=e1888]
+                    - paragraph [ref=e1889]: ضيف الله علي حمود المزيني
+                - generic [ref=e1890]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e1891]
+                  - paragraph [ref=e1892]: "1008329136"
+                - generic [ref=e1893]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e1894]
+                  - paragraph [ref=e1895]: 1421/02/28 هـ
+                - button "مشاهدة التفاصيل" [ref=e1898] [cursor=pointer]:
+                  - generic [ref=e1899]:
+                    - generic [ref=e1900]: مشاهدة التفاصيل
+                    - img [ref=e1901]
+              - generic [ref=e1903]:
+                - generic [ref=e1904]:
+                  - img [ref=e1906]
+                  - generic [ref=e1910]:
+                    - generic [ref=e1911]:
+                      - heading "نوع الطلب" [level=2] [ref=e1912]
+                      - paragraph [ref=e1913]: حصر الورثة
+                    - generic [ref=e1914]:
+                      - heading "رقم الطلب" [level=2] [ref=e1915]
+                      - paragraph [ref=e1916]: "473367"
+                    - generic [ref=e1917]:
+                      - heading "مقدم الطلب" [level=2] [ref=e1918]
+                      - paragraph [ref=e1919]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e1920]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1921]
+                      - paragraph [ref=e1922]: 1447/07/12 هـ
+                    - generic [ref=e1923]:
+                      - heading "حالة الطلب" [level=2] [ref=e1924]
+                      - paragraph [ref=e1928]: تم التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e1930] [cursor=pointer]:
+                      - generic [ref=e1931]: مشاهدة التفاصيل
+                - generic [ref=e1932]:
+                  - img [ref=e1934]
+                  - generic [ref=e1938]:
+                    - generic [ref=e1939]:
+                      - heading "نوع الطلب" [level=2] [ref=e1940]
+                      - paragraph [ref=e1941]: حصر التركة
+                    - generic [ref=e1942]:
+                      - heading "رقم الطلب" [level=2] [ref=e1943]
+                      - paragraph [ref=e1944]: "473367"
+                    - generic [ref=e1945]:
+                      - heading "مقدم الطلب" [level=2] [ref=e1946]
+                      - paragraph [ref=e1947]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e1948]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1949]
+                      - paragraph [ref=e1950]: 1447/10/20 هـ
+                    - generic [ref=e1951]:
+                      - heading "حالة الطلب" [level=2] [ref=e1952]
+                      - paragraph [ref=e1956]: تم التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e1958] [cursor=pointer]:
+                      - generic [ref=e1959]: مشاهدة التفاصيل
+                - generic [ref=e1960]:
+                  - img [ref=e1962]
+                  - generic [ref=e1966]:
+                    - generic [ref=e1967]:
+                      - heading "نوع الطلب" [level=2] [ref=e1968]
+                      - paragraph [ref=e1969]: قسمة التركة
+                    - generic [ref=e1970]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e1971]
+                      - paragraph [ref=e1972]: "--"
+                    - generic [ref=e1973]:
+                      - heading "حالة الطلب" [level=2] [ref=e1974]
+                      - paragraph [ref=e1978]: لم تبدأ بعد
+                    - generic [ref=e1979]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e1980]:
+              - generic [ref=e1981]:
+                - generic [ref=e1982]:
+                  - img [ref=e1983]
+                  - generic [ref=e1988]:
+                    - heading "اسم المورّث" [level=2] [ref=e1989]
+                    - paragraph [ref=e1990]: سعود عبدالرحمن السبيعي
+                - generic [ref=e1991]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e1992]
+                  - paragraph [ref=e1993]: "1015924986"
+                - generic [ref=e1994]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e1995]
+                  - paragraph [ref=e1996]: 1445/07/03 هـ
+                - button "مشاهدة التفاصيل" [ref=e1999] [cursor=pointer]:
+                  - generic [ref=e2000]:
+                    - generic [ref=e2001]: مشاهدة التفاصيل
+                    - img [ref=e2002]
+              - generic [ref=e2004]:
+                - generic [ref=e2005]:
+                  - img [ref=e2007]
+                  - generic [ref=e2011]:
+                    - generic [ref=e2012]:
+                      - heading "نوع الطلب" [level=2] [ref=e2013]
+                      - paragraph [ref=e2014]: حصر الورثة
+                    - generic [ref=e2015]:
+                      - heading "رقم الطلب" [level=2] [ref=e2016]
+                      - paragraph [ref=e2017]: REQ-145516
+                    - generic [ref=e2018]:
+                      - heading "مقدم الطلب" [level=2] [ref=e2019]
+                      - paragraph [ref=e2020]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e2021]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2022]
+                      - paragraph [ref=e2023]: 1447/08/24 هـ
+                    - generic [ref=e2024]:
+                      - heading "حالة الطلب" [level=2] [ref=e2025]
+                      - paragraph [ref=e2029]: قيد التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e2031] [cursor=pointer]:
+                      - generic [ref=e2032]: مشاهدة التفاصيل
+                - generic [ref=e2033]:
+                  - img [ref=e2035]
+                  - generic [ref=e2040]:
+                    - generic [ref=e2041]:
+                      - heading "نوع الطلب" [level=2] [ref=e2042]
+                      - paragraph [ref=e2043]: حصر التركة
+                    - generic [ref=e2044]:
+                      - heading "رقم الطلب" [level=2] [ref=e2045]
+                      - paragraph [ref=e2046]: REQ-145516
+                    - generic [ref=e2047]:
+                      - heading "مقدم الطلب" [level=2] [ref=e2048]
+                      - paragraph [ref=e2049]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e2050]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2051]
+                      - paragraph [ref=e2052]: "--"
+                    - generic [ref=e2053]:
+                      - heading "حالة الطلب" [level=2] [ref=e2054]
+                      - paragraph [ref=e2058]: لم تبدأ بعد
+                    - generic [ref=e2059]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+                - generic [ref=e2060]:
+                  - img [ref=e2062]
+                  - generic [ref=e2066]:
+                    - generic [ref=e2067]:
+                      - heading "نوع الطلب" [level=2] [ref=e2068]
+                      - paragraph [ref=e2069]: قسمة التركة
+                    - generic [ref=e2070]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2071]
+                      - paragraph [ref=e2072]: "--"
+                    - generic [ref=e2073]:
+                      - heading "حالة الطلب" [level=2] [ref=e2074]
+                      - paragraph [ref=e2078]: لم تبدأ بعد
+                    - generic [ref=e2079]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e2080]:
+              - generic [ref=e2081]:
+                - generic [ref=e2082]:
+                  - img [ref=e2083]
+                  - generic [ref=e2088]:
+                    - heading "اسم المورّث" [level=2] [ref=e2089]
+                    - paragraph [ref=e2090]: تركي عبدالله الدوسري
+                - generic [ref=e2091]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e2092]
+                  - paragraph [ref=e2093]: "1021929045"
+                - generic [ref=e2094]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e2095]
+                  - paragraph [ref=e2096]: 1445/07/03 هـ
+                - button "مشاهدة التفاصيل" [ref=e2099] [cursor=pointer]:
+                  - generic [ref=e2100]:
+                    - generic [ref=e2101]: مشاهدة التفاصيل
+                    - img [ref=e2102]
+              - generic [ref=e2104]:
+                - generic [ref=e2105]:
+                  - img [ref=e2107]
+                  - generic [ref=e2111]:
+                    - generic [ref=e2112]:
+                      - heading "نوع الطلب" [level=2] [ref=e2113]
+                      - paragraph [ref=e2114]: حصر الورثة
+                    - generic [ref=e2115]:
+                      - heading "رقم الطلب" [level=2] [ref=e2116]
+                      - paragraph [ref=e2117]: REQ-145516
+                    - generic [ref=e2118]:
+                      - heading "مقدم الطلب" [level=2] [ref=e2119]
+                      - paragraph [ref=e2120]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e2121]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2122]
+                      - paragraph [ref=e2123]: 1447/08/22 هـ
+                    - generic [ref=e2124]:
+                      - heading "حالة الطلب" [level=2] [ref=e2125]
+                      - paragraph [ref=e2129]: قيد التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e2131] [cursor=pointer]:
+                      - generic [ref=e2132]: مشاهدة التفاصيل
+                - generic [ref=e2133]:
+                  - img [ref=e2135]
+                  - generic [ref=e2140]:
+                    - generic [ref=e2141]:
+                      - heading "نوع الطلب" [level=2] [ref=e2142]
+                      - paragraph [ref=e2143]: حصر التركة
+                    - generic [ref=e2144]:
+                      - heading "رقم الطلب" [level=2] [ref=e2145]
+                      - paragraph [ref=e2146]: REQ-145516
+                    - generic [ref=e2147]:
+                      - heading "مقدم الطلب" [level=2] [ref=e2148]
+                      - paragraph [ref=e2149]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e2150]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2151]
+                      - paragraph [ref=e2152]: "--"
+                    - generic [ref=e2153]:
+                      - heading "حالة الطلب" [level=2] [ref=e2154]
+                      - paragraph [ref=e2158]: لم تبدأ بعد
+                    - generic [ref=e2159]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+                - generic [ref=e2160]:
+                  - img [ref=e2162]
+                  - generic [ref=e2166]:
+                    - generic [ref=e2167]:
+                      - heading "نوع الطلب" [level=2] [ref=e2168]
+                      - paragraph [ref=e2169]: قسمة التركة
+                    - generic [ref=e2170]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2171]
+                      - paragraph [ref=e2172]: "--"
+                    - generic [ref=e2173]:
+                      - heading "حالة الطلب" [level=2] [ref=e2174]
+                      - paragraph [ref=e2178]: لم تبدأ بعد
+                    - generic [ref=e2179]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e2180]:
+              - generic [ref=e2181]:
+                - generic [ref=e2182]:
+                  - img [ref=e2183]
+                  - generic [ref=e2188]:
+                    - heading "اسم المورّث" [level=2] [ref=e2189]
+                    - paragraph [ref=e2190]: محمد بندر علي الشهري
+                - generic [ref=e2191]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e2192]
+                  - paragraph [ref=e2193]: "1495471330"
+                - generic [ref=e2194]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e2195]
+                  - paragraph [ref=e2196]: 1445/07/03 هـ
+                - button "مشاهدة التفاصيل" [ref=e2199] [cursor=pointer]:
+                  - generic [ref=e2200]:
+                    - generic [ref=e2201]: مشاهدة التفاصيل
+                    - img [ref=e2202]
+              - generic [ref=e2204]:
+                - generic [ref=e2205]:
+                  - img [ref=e2207]
+                  - generic [ref=e2211]:
+                    - generic [ref=e2212]:
+                      - heading "نوع الطلب" [level=2] [ref=e2213]
+                      - paragraph [ref=e2214]: حصر الورثة
+                    - generic [ref=e2215]:
+                      - heading "رقم الطلب" [level=2] [ref=e2216]
+                      - paragraph [ref=e2217]: REQ-145516
+                    - generic [ref=e2218]:
+                      - heading "مقدم الطلب" [level=2] [ref=e2219]
+                      - paragraph [ref=e2220]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e2221]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2222]
+                      - paragraph [ref=e2223]: 1447/08/20 هـ
+                    - generic [ref=e2224]:
+                      - heading "حالة الطلب" [level=2] [ref=e2225]
+                      - paragraph [ref=e2229]: قيد التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e2231] [cursor=pointer]:
+                      - generic [ref=e2232]: مشاهدة التفاصيل
+                - generic [ref=e2233]:
+                  - img [ref=e2235]
+                  - generic [ref=e2240]:
+                    - generic [ref=e2241]:
+                      - heading "نوع الطلب" [level=2] [ref=e2242]
+                      - paragraph [ref=e2243]: حصر التركة
+                    - generic [ref=e2244]:
+                      - heading "رقم الطلب" [level=2] [ref=e2245]
+                      - paragraph [ref=e2246]: REQ-145516
+                    - generic [ref=e2247]:
+                      - heading "مقدم الطلب" [level=2] [ref=e2248]
+                      - paragraph [ref=e2249]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e2250]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2251]
+                      - paragraph [ref=e2252]: "--"
+                    - generic [ref=e2253]:
+                      - heading "حالة الطلب" [level=2] [ref=e2254]
+                      - paragraph [ref=e2258]: لم تبدأ بعد
+                    - generic [ref=e2259]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+                - generic [ref=e2260]:
+                  - img [ref=e2262]
+                  - generic [ref=e2266]:
+                    - generic [ref=e2267]:
+                      - heading "نوع الطلب" [level=2] [ref=e2268]
+                      - paragraph [ref=e2269]: قسمة التركة
+                    - generic [ref=e2270]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2271]
+                      - paragraph [ref=e2272]: "--"
+                    - generic [ref=e2273]:
+                      - heading "حالة الطلب" [level=2] [ref=e2274]
+                      - paragraph [ref=e2278]: لم تبدأ بعد
+                    - generic [ref=e2279]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e2280]:
+              - generic [ref=e2281]:
+                - generic [ref=e2282]:
+                  - img [ref=e2283]
+                  - generic [ref=e2288]:
+                    - heading "اسم المورّث" [level=2] [ref=e2289]
+                    - paragraph [ref=e2290]: حسين حمد عرار ابوراس
+                - generic [ref=e2291]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e2292]
+                  - paragraph [ref=e2293]: "1039009665"
+                - generic [ref=e2294]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e2295]
+                  - paragraph [ref=e2296]: 1432/03/27 هـ
+                - button "مشاهدة التفاصيل" [ref=e2299] [cursor=pointer]:
+                  - generic [ref=e2300]:
+                    - generic [ref=e2301]: مشاهدة التفاصيل
+                    - img [ref=e2302]
+              - generic [ref=e2304]:
+                - generic [ref=e2305]:
+                  - img [ref=e2307]
+                  - generic [ref=e2311]:
+                    - generic [ref=e2312]:
+                      - heading "نوع الطلب" [level=2] [ref=e2313]
+                      - paragraph [ref=e2314]: حصر الورثة
+                    - generic [ref=e2315]:
+                      - heading "رقم الطلب" [level=2] [ref=e2316]
+                      - paragraph [ref=e2317]: "473545"
+                    - generic [ref=e2318]:
+                      - heading "مقدم الطلب" [level=2] [ref=e2319]
+                      - paragraph [ref=e2320]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e2321]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2322]
+                      - paragraph [ref=e2323]: 1447/07/06 هـ
+                    - generic [ref=e2324]:
+                      - heading "حالة الطلب" [level=2] [ref=e2325]
+                      - paragraph [ref=e2329]: تم التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e2331] [cursor=pointer]:
+                      - generic [ref=e2332]: مشاهدة التفاصيل
+                - generic [ref=e2333]:
+                  - img [ref=e2335]
+                  - generic [ref=e2339]:
+                    - generic [ref=e2340]:
+                      - heading "نوع الطلب" [level=2] [ref=e2341]
+                      - paragraph [ref=e2342]: حصر التركة
+                    - generic [ref=e2343]:
+                      - heading "رقم الطلب" [level=2] [ref=e2344]
+                      - paragraph [ref=e2345]: "473545"
+                    - generic [ref=e2346]:
+                      - heading "مقدم الطلب" [level=2] [ref=e2347]
+                      - paragraph [ref=e2348]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e2349]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2350]
+                      - paragraph [ref=e2351]: 1447/10/06 هـ
+                    - generic [ref=e2352]:
+                      - heading "حالة الطلب" [level=2] [ref=e2353]
+                      - paragraph [ref=e2357]: قيد التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e2359] [cursor=pointer]:
+                      - generic [ref=e2360]: مشاهدة التفاصيل
+                - generic [ref=e2361]:
+                  - img [ref=e2363]
+                  - generic [ref=e2367]:
+                    - generic [ref=e2368]:
+                      - heading "نوع الطلب" [level=2] [ref=e2369]
+                      - paragraph [ref=e2370]: قسمة التركة
+                    - generic [ref=e2371]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2372]
+                      - paragraph [ref=e2373]: "--"
+                    - generic [ref=e2374]:
+                      - heading "حالة الطلب" [level=2] [ref=e2375]
+                      - paragraph [ref=e2379]: لم تبدأ بعد
+                    - generic [ref=e2380]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e2381]:
+              - generic [ref=e2382]:
+                - generic [ref=e2383]:
+                  - img [ref=e2384]
+                  - generic [ref=e2389]:
+                    - heading "اسم المورّث" [level=2] [ref=e2390]
+                    - paragraph [ref=e2391]: عمر سعود السبيعي
+                - generic [ref=e2392]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e2393]
+                  - paragraph [ref=e2394]: "2156498582"
+                - generic [ref=e2395]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e2396]
+                  - paragraph [ref=e2397]: 1445/07/03 هـ
+                - button "مشاهدة التفاصيل" [ref=e2400] [cursor=pointer]:
+                  - generic [ref=e2401]:
+                    - generic [ref=e2402]: مشاهدة التفاصيل
+                    - img [ref=e2403]
+              - generic [ref=e2405]:
+                - generic [ref=e2406]:
+                  - img [ref=e2408]
+                  - generic [ref=e2412]:
+                    - generic [ref=e2413]:
+                      - heading "نوع الطلب" [level=2] [ref=e2414]
+                      - paragraph [ref=e2415]: حصر الورثة
+                    - generic [ref=e2416]:
+                      - heading "رقم الطلب" [level=2] [ref=e2417]
+                      - paragraph [ref=e2418]: REQ-145516
+                    - generic [ref=e2419]:
+                      - heading "مقدم الطلب" [level=2] [ref=e2420]
+                      - paragraph [ref=e2421]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e2422]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2423]
+                      - paragraph [ref=e2424]: 1447/08/24 هـ
+                    - generic [ref=e2425]:
+                      - heading "حالة الطلب" [level=2] [ref=e2426]
+                      - paragraph [ref=e2430]: قيد التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e2432] [cursor=pointer]:
+                      - generic [ref=e2433]: مشاهدة التفاصيل
+                - generic [ref=e2434]:
+                  - img [ref=e2436]
+                  - generic [ref=e2441]:
+                    - generic [ref=e2442]:
+                      - heading "نوع الطلب" [level=2] [ref=e2443]
+                      - paragraph [ref=e2444]: حصر التركة
+                    - generic [ref=e2445]:
+                      - heading "رقم الطلب" [level=2] [ref=e2446]
+                      - paragraph [ref=e2447]: REQ-145516
+                    - generic [ref=e2448]:
+                      - heading "مقدم الطلب" [level=2] [ref=e2449]
+                      - paragraph [ref=e2450]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e2451]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2452]
+                      - paragraph [ref=e2453]: "--"
+                    - generic [ref=e2454]:
+                      - heading "حالة الطلب" [level=2] [ref=e2455]
+                      - paragraph [ref=e2459]: لم تبدأ بعد
+                    - generic [ref=e2460]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+                - generic [ref=e2461]:
+                  - img [ref=e2463]
+                  - generic [ref=e2467]:
+                    - generic [ref=e2468]:
+                      - heading "نوع الطلب" [level=2] [ref=e2469]
+                      - paragraph [ref=e2470]: قسمة التركة
+                    - generic [ref=e2471]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2472]
+                      - paragraph [ref=e2473]: "--"
+                    - generic [ref=e2474]:
+                      - heading "حالة الطلب" [level=2] [ref=e2475]
+                      - paragraph [ref=e2479]: لم تبدأ بعد
+                    - generic [ref=e2480]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e2481]:
+              - generic [ref=e2482]:
+                - generic [ref=e2483]:
+                  - img [ref=e2484]
+                  - generic [ref=e2489]:
+                    - heading "اسم المورّث" [level=2] [ref=e2490]
+                    - paragraph [ref=e2491]: عمر تركي العنزي
+                - generic [ref=e2492]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e2493]
+                  - paragraph [ref=e2494]: "1051865564"
+                - generic [ref=e2495]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e2496]
+                  - paragraph [ref=e2497]: 1445/07/03 هـ
+                - button "مشاهدة التفاصيل" [ref=e2500] [cursor=pointer]:
+                  - generic [ref=e2501]:
+                    - generic [ref=e2502]: مشاهدة التفاصيل
+                    - img [ref=e2503]
+              - generic [ref=e2505]:
+                - generic [ref=e2506]:
+                  - img [ref=e2508]
+                  - generic [ref=e2512]:
+                    - generic [ref=e2513]:
+                      - heading "نوع الطلب" [level=2] [ref=e2514]
+                      - paragraph [ref=e2515]: حصر الورثة
+                    - generic [ref=e2516]:
+                      - heading "رقم الطلب" [level=2] [ref=e2517]
+                      - paragraph [ref=e2518]: "439250"
+                    - generic [ref=e2519]:
+                      - heading "مقدم الطلب" [level=2] [ref=e2520]
+                      - paragraph [ref=e2521]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e2522]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2523]
+                      - paragraph [ref=e2524]: 1447/10/26 هـ
+                    - generic [ref=e2525]:
+                      - heading "حالة الطلب" [level=2] [ref=e2526]
+                      - paragraph [ref=e2530]: قيد التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e2532] [cursor=pointer]:
+                      - generic [ref=e2533]: مشاهدة التفاصيل
+                - generic [ref=e2534]:
+                  - img [ref=e2536]
+                  - generic [ref=e2541]:
+                    - generic [ref=e2542]:
+                      - heading "نوع الطلب" [level=2] [ref=e2543]
+                      - paragraph [ref=e2544]: حصر التركة
+                    - generic [ref=e2545]:
+                      - heading "رقم الطلب" [level=2] [ref=e2546]
+                      - paragraph [ref=e2547]: "439250"
+                    - generic [ref=e2548]:
+                      - heading "مقدم الطلب" [level=2] [ref=e2549]
+                      - paragraph [ref=e2550]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e2551]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2552]
+                      - paragraph [ref=e2553]: "--"
+                    - generic [ref=e2554]:
+                      - heading "حالة الطلب" [level=2] [ref=e2555]
+                      - paragraph [ref=e2559]: لم تبدأ بعد
+                    - generic [ref=e2560]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+                - generic [ref=e2561]:
+                  - img [ref=e2563]
+                  - generic [ref=e2567]:
+                    - generic [ref=e2568]:
+                      - heading "نوع الطلب" [level=2] [ref=e2569]
+                      - paragraph [ref=e2570]: قسمة التركة
+                    - generic [ref=e2571]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2572]
+                      - paragraph [ref=e2573]: "--"
+                    - generic [ref=e2574]:
+                      - heading "حالة الطلب" [level=2] [ref=e2575]
+                      - paragraph [ref=e2579]: لم تبدأ بعد
+                    - generic [ref=e2580]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e2581]:
+              - generic [ref=e2582]:
+                - generic [ref=e2583]:
+                  - img [ref=e2584]
+                  - generic [ref=e2589]:
+                    - heading "اسم المورّث" [level=2] [ref=e2590]
+                    - paragraph [ref=e2591]: محمد بندر علي الشهري
+                - generic [ref=e2592]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e2593]
+                  - paragraph [ref=e2594]: "1495471330"
+                - generic [ref=e2595]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e2596]
+                  - paragraph [ref=e2597]: 1445/07/03 هـ
+                - button "مشاهدة التفاصيل" [ref=e2600] [cursor=pointer]:
+                  - generic [ref=e2601]:
+                    - generic [ref=e2602]: مشاهدة التفاصيل
+                    - img [ref=e2603]
+              - generic [ref=e2605]:
+                - generic [ref=e2606]:
+                  - img [ref=e2608]
+                  - generic [ref=e2612]:
+                    - generic [ref=e2613]:
+                      - heading "نوع الطلب" [level=2] [ref=e2614]
+                      - paragraph [ref=e2615]: حصر الورثة
+                    - generic [ref=e2616]:
+                      - heading "رقم الطلب" [level=2] [ref=e2617]
+                      - paragraph [ref=e2618]: "145518"
+                    - generic [ref=e2619]:
+                      - heading "مقدم الطلب" [level=2] [ref=e2620]
+                      - paragraph [ref=e2621]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e2622]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2623]
+                      - paragraph [ref=e2624]: 1447/08/29 هـ
+                    - generic [ref=e2625]:
+                      - heading "حالة الطلب" [level=2] [ref=e2626]
+                      - paragraph [ref=e2630]: تم التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e2632] [cursor=pointer]:
+                      - generic [ref=e2633]: مشاهدة التفاصيل
+                - generic [ref=e2634]:
+                  - img [ref=e2636]
+                  - generic [ref=e2641]:
+                    - generic [ref=e2642]:
+                      - heading "نوع الطلب" [level=2] [ref=e2643]
+                      - paragraph [ref=e2644]: حصر التركة
+                    - generic [ref=e2645]:
+                      - heading "رقم الطلب" [level=2] [ref=e2646]
+                      - paragraph [ref=e2647]: "145518"
+                    - generic [ref=e2648]:
+                      - heading "مقدم الطلب" [level=2] [ref=e2649]
+                      - paragraph [ref=e2650]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e2651]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2652]
+                      - paragraph [ref=e2653]: "--"
+                    - generic [ref=e2654]:
+                      - heading "حالة الطلب" [level=2] [ref=e2655]
+                      - paragraph [ref=e2659]: لم تبدأ بعد
+                    - generic [ref=e2660]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+                - generic [ref=e2661]:
+                  - img [ref=e2663]
+                  - generic [ref=e2667]:
+                    - generic [ref=e2668]:
+                      - heading "نوع الطلب" [level=2] [ref=e2669]
+                      - paragraph [ref=e2670]: قسمة التركة
+                    - generic [ref=e2671]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2672]
+                      - paragraph [ref=e2673]: "--"
+                    - generic [ref=e2674]:
+                      - heading "حالة الطلب" [level=2] [ref=e2675]
+                      - paragraph [ref=e2679]: لم تبدأ بعد
+                    - generic [ref=e2680]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e2681]:
+              - generic [ref=e2682]:
+                - generic [ref=e2683]:
+                  - img [ref=e2684]
+                  - generic [ref=e2689]:
+                    - heading "اسم المورّث" [level=2] [ref=e2690]
+                    - paragraph [ref=e2691]: أحمد خالد البقمي
+                - generic [ref=e2692]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e2693]
+                  - paragraph [ref=e2694]: "1967545499"
+                - generic [ref=e2695]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e2696]
+                  - paragraph [ref=e2697]: 1445/07/03 هـ
+                - button "مشاهدة التفاصيل" [ref=e2700] [cursor=pointer]:
+                  - generic [ref=e2701]:
+                    - generic [ref=e2702]: مشاهدة التفاصيل
+                    - img [ref=e2703]
+              - generic [ref=e2705]:
+                - generic [ref=e2706]:
+                  - img [ref=e2708]
+                  - generic [ref=e2712]:
+                    - generic [ref=e2713]:
+                      - heading "نوع الطلب" [level=2] [ref=e2714]
+                      - paragraph [ref=e2715]: حصر الورثة
+                    - generic [ref=e2716]:
+                      - heading "رقم الطلب" [level=2] [ref=e2717]
+                      - paragraph [ref=e2718]: REQ-1967545499
+                    - generic [ref=e2719]:
+                      - heading "مقدم الطلب" [level=2] [ref=e2720]
+                      - paragraph [ref=e2721]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e2722]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2723]
+                      - paragraph [ref=e2724]: 1447/08/21 هـ
+                    - generic [ref=e2725]:
+                      - heading "حالة الطلب" [level=2] [ref=e2726]
+                      - paragraph [ref=e2730]: تم التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e2732] [cursor=pointer]:
+                      - generic [ref=e2733]: مشاهدة التفاصيل
+                - generic [ref=e2734]:
+                  - img [ref=e2736]
+                  - generic [ref=e2741]:
+                    - generic [ref=e2742]:
+                      - heading "نوع الطلب" [level=2] [ref=e2743]
+                      - paragraph [ref=e2744]: حصر التركة
+                    - generic [ref=e2745]:
+                      - heading "رقم الطلب" [level=2] [ref=e2746]
+                      - paragraph [ref=e2747]: REQ-1967545499
+                    - generic [ref=e2748]:
+                      - heading "مقدم الطلب" [level=2] [ref=e2749]
+                      - paragraph [ref=e2750]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e2751]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2752]
+                      - paragraph [ref=e2753]: "--"
+                    - generic [ref=e2754]:
+                      - heading "حالة الطلب" [level=2] [ref=e2755]
+                      - paragraph [ref=e2759]: لم تبدأ بعد
+                    - generic [ref=e2760]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+                - generic [ref=e2761]:
+                  - img [ref=e2763]
+                  - generic [ref=e2767]:
+                    - generic [ref=e2768]:
+                      - heading "نوع الطلب" [level=2] [ref=e2769]
+                      - paragraph [ref=e2770]: قسمة التركة
+                    - generic [ref=e2771]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2772]
+                      - paragraph [ref=e2773]: "--"
+                    - generic [ref=e2774]:
+                      - heading "حالة الطلب" [level=2] [ref=e2775]
+                      - paragraph [ref=e2779]: لم تبدأ بعد
+                    - generic [ref=e2780]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e2782]:
+              - generic [ref=e2783]:
+                - img [ref=e2784]
+                - generic [ref=e2789]:
+                  - heading "اسم المورّث" [level=2] [ref=e2790]
+                  - paragraph [ref=e2791]: رشيد بن خلف بن سفر العتيبي
+              - generic [ref=e2792]:
+                - heading "رقم هوية المورّث" [level=2] [ref=e2793]
+                - paragraph [ref=e2794]: "1003721667"
+              - generic [ref=e2795]:
+                - heading "تاريخ الوفاة:" [level=2] [ref=e2796]
+                - paragraph [ref=e2797]: 1446/11/13 هـ
+              - generic [ref=e2798]:
+                - heading "حالة الطلب" [level=2] [ref=e2799]
+                - paragraph [ref=e2800]: ملغي من قبل مقدم الطلب
+            - generic [ref=e2801]:
+              - generic [ref=e2802]:
+                - generic [ref=e2803]:
+                  - img [ref=e2804]
+                  - generic [ref=e2809]:
+                    - heading "اسم المورّث" [level=2] [ref=e2810]
+                    - paragraph [ref=e2811]: تركي عبدالله الدوسري
+                - generic [ref=e2812]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e2813]
+                  - paragraph [ref=e2814]: "1012047419"
+                - generic [ref=e2815]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e2816]
+                  - paragraph [ref=e2817]: 1445/07/03 هـ
+                - button "مشاهدة التفاصيل" [ref=e2820] [cursor=pointer]:
+                  - generic [ref=e2821]:
+                    - generic [ref=e2822]: مشاهدة التفاصيل
+                    - img [ref=e2823]
+              - generic [ref=e2825]:
+                - generic [ref=e2826]:
+                  - img [ref=e2828]
+                  - generic [ref=e2832]:
+                    - generic [ref=e2833]:
+                      - heading "نوع الطلب" [level=2] [ref=e2834]
+                      - paragraph [ref=e2835]: حصر الورثة
+                    - generic [ref=e2836]:
+                      - heading "رقم الطلب" [level=2] [ref=e2837]
+                      - paragraph [ref=e2838]: REQ-145516
+                    - generic [ref=e2839]:
+                      - heading "مقدم الطلب" [level=2] [ref=e2840]
+                      - paragraph [ref=e2841]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e2842]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2843]
+                      - paragraph [ref=e2844]: 1447/08/29 هـ
+                    - generic [ref=e2845]:
+                      - heading "حالة الطلب" [level=2] [ref=e2846]
+                      - paragraph [ref=e2850]: تم التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e2852] [cursor=pointer]:
+                      - generic [ref=e2853]: مشاهدة التفاصيل
+                - generic [ref=e2854]:
+                  - img [ref=e2856]
+                  - generic [ref=e2861]:
+                    - generic [ref=e2862]:
+                      - heading "نوع الطلب" [level=2] [ref=e2863]
+                      - paragraph [ref=e2864]: حصر التركة
+                    - generic [ref=e2865]:
+                      - heading "رقم الطلب" [level=2] [ref=e2866]
+                      - paragraph [ref=e2867]: REQ-145516
+                    - generic [ref=e2868]:
+                      - heading "مقدم الطلب" [level=2] [ref=e2869]
+                      - paragraph [ref=e2870]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e2871]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2872]
+                      - paragraph [ref=e2873]: "--"
+                    - generic [ref=e2874]:
+                      - heading "حالة الطلب" [level=2] [ref=e2875]
+                      - paragraph [ref=e2879]: لم تبدأ بعد
+                    - generic [ref=e2880]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+                - generic [ref=e2881]:
+                  - img [ref=e2883]
+                  - generic [ref=e2887]:
+                    - generic [ref=e2888]:
+                      - heading "نوع الطلب" [level=2] [ref=e2889]
+                      - paragraph [ref=e2890]: قسمة التركة
+                    - generic [ref=e2891]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2892]
+                      - paragraph [ref=e2893]: "--"
+                    - generic [ref=e2894]:
+                      - heading "حالة الطلب" [level=2] [ref=e2895]
+                      - paragraph [ref=e2899]: لم تبدأ بعد
+                    - generic [ref=e2900]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e2901]:
+              - generic [ref=e2902]:
+                - generic [ref=e2903]:
+                  - img [ref=e2904]
+                  - generic [ref=e2909]:
+                    - heading "اسم المورّث" [level=2] [ref=e2910]
+                    - paragraph [ref=e2911]: حمود محمد مسفر الشمراني
+                - generic [ref=e2912]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e2913]
+                  - paragraph [ref=e2914]: "1035060407"
+                - generic [ref=e2915]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e2916]
+                  - paragraph [ref=e2917]: 1447/07/10 هـ
+                - button "مشاهدة التفاصيل" [ref=e2920] [cursor=pointer]:
+                  - generic [ref=e2921]:
+                    - generic [ref=e2922]: مشاهدة التفاصيل
+                    - img [ref=e2923]
+              - generic [ref=e2925]:
+                - generic [ref=e2926]:
+                  - img [ref=e2928]
+                  - generic [ref=e2932]:
+                    - generic [ref=e2933]:
+                      - heading "نوع الطلب" [level=2] [ref=e2934]
+                      - paragraph [ref=e2935]: حصر الورثة
+                    - generic [ref=e2936]:
+                      - heading "رقم الطلب" [level=2] [ref=e2937]
+                      - paragraph [ref=e2938]: "473680"
+                    - generic [ref=e2939]:
+                      - heading "مقدم الطلب" [level=2] [ref=e2940]
+                      - paragraph [ref=e2941]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e2942]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2943]
+                      - paragraph [ref=e2944]: 1447/07/12 هـ
+                    - generic [ref=e2945]:
+                      - heading "حالة الطلب" [level=2] [ref=e2946]
+                      - paragraph [ref=e2950]: قيد التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e2952] [cursor=pointer]:
+                      - generic [ref=e2953]: مشاهدة التفاصيل
+                - generic [ref=e2954]:
+                  - img [ref=e2956]
+                  - generic [ref=e2961]:
+                    - generic [ref=e2962]:
+                      - heading "نوع الطلب" [level=2] [ref=e2963]
+                      - paragraph [ref=e2964]: حصر التركة
+                    - generic [ref=e2965]:
+                      - heading "رقم الطلب" [level=2] [ref=e2966]
+                      - paragraph [ref=e2967]: "473680"
+                    - generic [ref=e2968]:
+                      - heading "مقدم الطلب" [level=2] [ref=e2969]
+                      - paragraph [ref=e2970]: محمد بن ضيف الله بن محمد الضيف الله
+                    - generic [ref=e2971]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2972]
+                      - paragraph [ref=e2973]: "--"
+                    - generic [ref=e2974]:
+                      - heading "حالة الطلب" [level=2] [ref=e2975]
+                      - paragraph [ref=e2979]: لم تبدأ بعد
+                    - generic [ref=e2980]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+                - generic [ref=e2981]:
+                  - img [ref=e2983]
+                  - generic [ref=e2987]:
+                    - generic [ref=e2988]:
+                      - heading "نوع الطلب" [level=2] [ref=e2989]
+                      - paragraph [ref=e2990]: قسمة التركة
+                    - generic [ref=e2991]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e2992]
+                      - paragraph [ref=e2993]: "--"
+                    - generic [ref=e2994]:
+                      - heading "حالة الطلب" [level=2] [ref=e2995]
+                      - paragraph [ref=e2999]: لم تبدأ بعد
+                    - generic [ref=e3000]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+            - generic [ref=e3001]:
+              - generic [ref=e3002]:
+                - generic [ref=e3003]:
+                  - img [ref=e3004]
+                  - generic [ref=e3009]:
+                    - heading "اسم المورّث" [level=2] [ref=e3010]
+                    - paragraph [ref=e3011]: فوزيه بنت عبدالله بن عبدالقادر الجداوي
+                - generic [ref=e3012]:
+                  - heading "رقم هوية المورّث" [level=2] [ref=e3013]
+                  - paragraph [ref=e3014]: "1125229417"
+                - generic [ref=e3015]:
+                  - heading "تاريخ الوفاة:" [level=2] [ref=e3016]
+                  - paragraph [ref=e3017]: 1443/10/05 هـ
+                - button "مشاهدة التفاصيل" [ref=e3020] [cursor=pointer]:
+                  - generic [ref=e3021]:
+                    - generic [ref=e3022]: مشاهدة التفاصيل
+                    - img [ref=e3023]
+              - generic [ref=e3025]:
+                - generic [ref=e3026]:
+                  - img [ref=e3028]
+                  - generic [ref=e3032]:
+                    - generic [ref=e3033]:
+                      - heading "نوع الطلب" [level=2] [ref=e3034]
+                      - paragraph [ref=e3035]: حصر الورثة
+                    - generic [ref=e3036]:
+                      - heading "رقم الطلب" [level=2] [ref=e3037]
+                      - paragraph [ref=e3038]: "473646"
+                    - generic [ref=e3039]:
+                      - heading "مقدم الطلب" [level=2] [ref=e3040]
+                      - paragraph [ref=e3041]: فيصل حمزه بهي الدين الخولي
+                    - generic [ref=e3042]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e3043]
+                      - paragraph [ref=e3044]: 1447/07/12 هـ
+                    - generic [ref=e3045]:
+                      - heading "حالة الطلب" [level=2] [ref=e3046]
+                      - paragraph [ref=e3050]: تم التنفيذ
+                    - button "مشاهدة التفاصيل" [ref=e3052] [cursor=pointer]:
+                      - generic [ref=e3053]: مشاهدة التفاصيل
+                - generic [ref=e3054]:
+                  - img [ref=e3056]
+                  - generic [ref=e3061]:
+                    - generic [ref=e3062]:
+                      - heading "نوع الطلب" [level=2] [ref=e3063]
+                      - paragraph [ref=e3064]: حصر التركة
+                    - generic [ref=e3065]:
+                      - heading "رقم الطلب" [level=2] [ref=e3066]
+                      - paragraph [ref=e3067]: "473646"
+                    - generic [ref=e3068]:
+                      - heading "مقدم الطلب" [level=2] [ref=e3069]
+                      - paragraph [ref=e3070]: فيصل حمزه بهي الدين الخولي
+                    - generic [ref=e3071]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e3072]
+                      - paragraph [ref=e3073]: "--"
+                    - generic [ref=e3074]:
+                      - heading "حالة الطلب" [level=2] [ref=e3075]
+                      - paragraph [ref=e3079]: لم تبدأ بعد
+                    - generic [ref=e3080]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+                - generic [ref=e3081]:
+                  - img [ref=e3083]
+                  - generic [ref=e3087]:
+                    - generic [ref=e3088]:
+                      - heading "نوع الطلب" [level=2] [ref=e3089]
+                      - paragraph [ref=e3090]: قسمة التركة
+                    - generic [ref=e3091]:
+                      - heading "تاريخ تقديم الطلب" [level=2] [ref=e3092]
+                      - paragraph [ref=e3093]: "--"
+                    - generic [ref=e3094]:
+                      - heading "حالة الطلب" [level=2] [ref=e3095]
+                      - paragraph [ref=e3099]: لم تبدأ بعد
+                    - generic [ref=e3100]:
+                      - button "مشاهدة التفاصيل" [disabled]:
+                        - generic: مشاهدة التفاصيل
+      - generic [ref=e3101]:
+        - generic [ref=e3102]:
+          - generic [ref=e3103]:
+            - generic [ref=e3104]:
+              - img [ref=e3106]
+              - generic [ref=e3121]: نسخة تجريبية
+            - generic [ref=e3122]: ﻣﻨﺼﺔ إﻟﻜﺘﺮوﻧﻴﺔ ﺗﺤﺖ إﺷﺮاف وزارة اﻟﻌﺪل، ﺗﻬﺪف إﻟﻰ ﺗﻴﺴﻴﺮ اﻟﻌﻤﻠﻴﺎت اﻟﻤﺮﺗﺒﻄﺔ ﺑﺈدارة اﻟﺘﺮﻛﺎت وﺣﻔﻆ ﺣﻘﻮق اﻟﻮرﺛﺔ وﻫﻲ إﺣﺪى ﻣﻨﺘﺠﺎت اﻟﻌﺪاﻟﺔ اﻟﻮﻗﺎﺋﻴﺔ.
+          - generic [ref=e3123]:
+            - img [ref=e3124]
+            - img [ref=e3213]
+        - generic [ref=e3364]:
+          - img [ref=e3365] [cursor=pointer]
+          - img [ref=e3368] [cursor=pointer]
+          - img [ref=e3372] [cursor=pointer]
+          - img [ref=e3375] [cursor=pointer]
+        - generic [ref=e3378]:
+          - generic [ref=e3379]:
+            - link "سياسة الخصوصية" [ref=e3380] [cursor=pointer]:
+              - /url: /privacy-policy
+            - link "شروط وأحكام الخدمات الإلكترونية" [ref=e3381] [cursor=pointer]:
+              - /url: /terms-of-use
+          - generic [ref=e3382]: جميع الحقوق محفوظة لمنصة التركات © 2026
+  - generic "مساعدة في استخدام الموقع" [ref=e3383] [cursor=pointer]:
+    - img "مساعدة في استخدام الموقع" [ref=e3384]
+```

@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+import { test } from '../utils/Hooks.js';
 import { testData } from '../test-data/testData.js';
 import { LoginPage } from '../pages/LoginPage.js';
 import { EstateListPage } from '../pages/EstateListPage.js';

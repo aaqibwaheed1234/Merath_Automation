@@ -1,5 +1,8 @@
 import { Page, expect } from '@playwright/test';
 import locators from '../locators/loginLocators.json' with { type: 'json' };
+import fs from 'fs';
+import path from 'path';
+import { testData } from '../test-data/testData.js';
 
 const L = locators.heirDocumentPage;
 
@@ -68,10 +71,10 @@ export class HeirDocumentPage {
         await this.page.getByRole('button', { name: L.saveAndContinueButton }).click();
     }
 
-    
+
 
     async fillArabicQuestionnaire(overrides: any) {
-    console.log("👉 Arabic Form filling started...");
+        console.log("👉 Arabic Form filling started...");
 
         // --- STEP 1: Bulk Fill ---
         const radioInputs = this.page.locator(L.radioValueNo);
@@ -172,6 +175,15 @@ export class HeirDocumentPage {
 
         console.log('✅ Success popup appeared with Application No.:', applicationNo);
 
+        // Update the dynamic.requestId with the new application number
+        testData.dynamic.requestId = applicationNo;
+        // Ensure correct path to testData.js
+        const testDataPath = path.join(process.cwd(), 'test-data', 'testData.ts');
+        // Write the updated content back to testData.js
+        fs.writeFileSync(testDataPath, `export const testData = ${JSON.stringify(testData, null, 2)};`, 'utf8');
+        console.log('✅ Request ID saved to testData.js:', applicationNo);
+        // Optionally set it as an environment variable
+        process.env.REQUEST_ID = applicationNo;
         return applicationNo;
     }
 }

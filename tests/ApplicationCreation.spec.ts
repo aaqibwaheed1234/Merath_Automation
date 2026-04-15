@@ -1,7 +1,8 @@
-import { test } from '@playwright/test';
+// import { test } from '@playwright/test';
 import { testData } from '../test-data/testData.js';
 import { LoginPage } from '../pages/LoginPage.js';
 import { HeirDocumentPage } from '../pages/HeirDocumentPage.js';
+import { test } from '../utils/Hooks.js';
 
 test('Mirath Portal - E2E Flow', async ({ page }) => {    
     // 1. Initialize Page Objects
