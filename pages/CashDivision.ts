@@ -122,6 +122,29 @@ export class DivisionPage {
     }
 
     // ─────────────────────────────────────────
+    // HEIR 2 - APPROVAL FLOW
+    // ─────────────────────────────────────────
+
+    async clickViewDivision() {
+        await this.page.getByRole('button', { name: L.viewDivisionButton, exact: true }).click();
+        await this.page.waitForTimeout(2000);
+        console.log('✅ Clicked عرض القسمة!');
+    }
+
+    async checkApproveCheckbox() {
+        await this.page.locator(L.approveCheckbox).check({ force: true });
+        await this.page.waitForTimeout(1000);
+        console.log('✅ Approve checkbox checked!');
+    }
+
+    async clickApproveDivision() {
+        await this.page.getByRole('button', { name: L.approveDivisionButton, exact: true }).click();
+        await this.page.waitForLoadState('networkidle');
+        await this.page.waitForTimeout(2000);
+        console.log('✅ Clicked موافق - Division Approved!');
+    }
+
+    // ─────────────────────────────────────────
     // API CALLS
     // ─────────────────────────────────────────
 

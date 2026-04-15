@@ -3,17 +3,28 @@ import { testData } from '../test-data/testData.js';
 import { LoginPage } from '../pages/LoginPage.js';
 import { EstateListPage } from '../pages/EstateListPage.js';
 import { DivisionPage } from '../pages/CashDivision.js';
-test('Mirath Portal - Division Flow', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    const estatePage = new EstateListPage(page);
-    const divisionPage = new DivisionPage(page);
+
+// ─────────────────────────────────────────
+// SHARED FLOW
+// ─────────────────────────────────────────
+
+async function runCashDivisionFlow(
+    page: any,
+    username: string,
+    password: string,
+    heirName: string,
+    isHeir2: boolean = false
+) {
+    const loginPage      = new LoginPage(page);
+    const estatePage     = new EstateListPage(page);
+    const divisionPage   = new DivisionPage(page);
 
     // 1. Login
     await loginPage.navigateToSite(testData.url);
-    await loginPage.loginWithNafath(testData.login.username, testData.login.password);
-    console.log('🚀 Login Passed!');
+    await loginPage.loginWithNafath(username, password);
+    console.log(`🚀 Login Passed - ${heirName}!`);
 
-    // 2. Navigate to الطلبات & search & open request
+    // 2. Navigate to request
     await estatePage.navigateToRequestDetails(testData.dynamic.requestId);
     console.log('🚀 Request Opened!');
 
@@ -25,29 +36,46 @@ test('Mirath Portal - Division Flow', async ({ page }) => {
     await estatePage.navigateToEstateInventoryTab();
     console.log('🚀 حصر التركة Tab Opened!');
 
-    // ─────────────────────────────────────────
-    // DIVISION STEPS
-    // ─────────────────────────────────────────
-
     // 5. Navigate to قسمة التركة tab
     await divisionPage.navigateToDivisionTab();
     console.log('🚀 قسمة التركة Tab Opened!');
 
-    // 6. Click بدء القسمة & confirm popup
-    await divisionPage.clickStartDivision();
-    console.log('🚀 بدء القسمة Clicked!');
+    if (!isHeir2) {
+        // ── HEIR 1 ONLY ──────────────────────────
 
-    // 7. Accept terms checkbox
-    await divisionPage.acceptDivisionTerms();
-    console.log('🚀 Terms Accepted!');
+        // 6. Click بدء القسمة & confirm popup
+        await divisionPage.clickStartDivision();
+        console.log('🚀 بدء القسمة Clicked!');
 
-    // 8. Click موافق
-    await divisionPage.clickConfirmDivision();
-    console.log('🚀 Division Confirmed!');
+        // 7. Accept terms checkbox
+        await divisionPage.acceptDivisionTerms();
+        console.log('🚀 Terms Accepted!');
 
-    // 9. Wait for OTP verification
-    await divisionPage.waitForOTPVerification();
-    console.log('🚀 OTP Verified!');
+        // 8. Click موافق
+        await divisionPage.clickConfirmDivision();
+        console.log('🚀 Division Confirmed!');
+
+        // 9. Wait for OTP verification
+        await divisionPage.waitForOTPVerification();
+        console.log('🚀 OTP Verified!');
+
+    } else {
+        // ── HEIR 2 ONLY ──────────────────────────
+
+        // 6. Click عرض القسمة button
+        await divisionPage.clickViewDivision();
+        console.log('🚀 عرض القسمة Clicked!');
+
+        // 7. Check approve checkbox
+        await divisionPage.checkApproveCheckbox();
+        console.log('🚀 Approve Checkbox Checked!');
+
+        // 8. Click approve division button
+        await divisionPage.clickApproveDivision();
+        console.log('🚀 Approve Division Clicked!');
+    }
+
+    // ── SHARED FOR BOTH HEIRS ─────────────────
 
     // 10. Click عرض معلومات الحساب البنكي
     await divisionPage.clickViewBankInfo();
@@ -61,16 +89,44 @@ test('Mirath Portal - Division Flow', async ({ page }) => {
     await divisionPage.selectActiveAccount();
     console.log('🚀 Active Account Selected and Saved!');
 
-    // 13. Send Tarika Fund Transfer Status for Bank
-    await divisionPage.sendTarikaFundTransferStatusBank();
-    console.log('🚀 Tarika Fund Transfer Status Sent!');
+    // ── HEIR 2 ONLY - Trigger API calls ──
+    if (isHeir2) {
+        // 13. Send Tarika Fund Transfer Status
+        await divisionPage.sendTarikaFundTransferStatusBank();
+        console.log('🚀 Tarika Fund Transfer Status Sent!');
 
-    // 14. Send Tarika Distribute Req
-    await divisionPage.sendTarikaDistributeReq();
-    console.log('🚀 Tarika Distribute Req Sent!');
+        // 14. Send Tarika Distribute Req
+        await divisionPage.sendTarikaDistributeReq();
+        console.log('🚀 Tarika Distribute Req Sent!');
 
-    // 15. Send Transfer Funds Result
-    await divisionPage.sendTransferFundsResult();
-    console.log('🚀 Transfer Funds Result Sent!');
+        // 15. Send Transfer Funds Result
+        await divisionPage.sendTransferFundsResult();
+        console.log(`🚀 ${heirName} - Cash Division Flow Completed! ✅`);
+    }
+}
 
+// ─────────────────────────────────────────
+// TEST 1 - Heir 1 - Abdulrahman
+// ─────────────────────────────────────────
+test('Cash Division - Heir 1 - Abdulrahman', async ({ page }) => {
+    await runCashDivisionFlow(
+        page,
+        testData.login.username,
+        testData.login.password,
+        'Abdulrahman',
+        false  // ← No API calls
+    );
+});
+
+// ─────────────────────────────────────────
+// TEST 2 - Heir 2 - وليد خالد بن سليمان الشلاش
+// ─────────────────────────────────────────
+test('Cash Division - Heir 2 - وليد خالد بن سليمان الشلاش', async ({ page }) => {
+    await runCashDivisionFlow(
+        page,
+        testData.heirs[0].username,
+        testData.heirs[0].password,
+        testData.heirs[0].name,
+        true   // ← Triggers APIs at end
+    );
 });

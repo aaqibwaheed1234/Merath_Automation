@@ -15,6 +15,11 @@
     "activeAccountIndicator": "div.border-green-500.rounded-full",
     "saveButton": "حفظ",
     "dialogSaveButton": "حفظ",
-    "saveButtonSelector": "span.p-button-label"
+    "saveButtonSelector": "span.p-button-label",
+
+    "viewDivisionButton": "عرض القسمة",
+    "approveCheckbox": "input.p-checkbox-input",
+    "approveDivisionButton": "موافق",
+    "approveDivisionButtonSelector": "span.p-button-label"
   }
 }
