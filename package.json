@@ -11,7 +11,6 @@
     "test:approvals": "npx playwright test tests/Approvals.spec.ts --headed",
     "test:division": "npx playwright test tests/Division.spec.ts --headed",
     "test:report": "npx playwright show-report",
-    
     "allure:generate": "npx allure generate allure-results --clean",
     "allure:open": "npx allure open",
     "allure:clean": "if exist allure-results rd /s /q allure-results",

@@ -3,6 +3,7 @@ import { testData } from '../test-data/testData.js';
 import { LoginPage } from '../pages/LoginPage.js';
 import { EstateListPage } from '../pages/EstateListPage.js';
 import { DivisionPage } from '../pages/CashDivision.js';
+import * as fs from 'fs';
 
 // ─────────────────────────────────────────
 // SHARED FLOW
@@ -15,9 +16,9 @@ async function runCashDivisionFlow(
     heirName: string,
     isHeir2: boolean = false
 ) {
-    const loginPage      = new LoginPage(page);
-    const estatePage     = new EstateListPage(page);
-    const divisionPage   = new DivisionPage(page);
+    const loginPage    = new LoginPage(page);
+    const estatePage   = new EstateListPage(page);
+    const divisionPage = new DivisionPage(page);
 
     // 1. Login
     await loginPage.navigateToSite(testData.url);
@@ -43,7 +44,7 @@ async function runCashDivisionFlow(
     if (!isHeir2) {
         // ── HEIR 1 ONLY ──────────────────────────
 
-        // 6. Click بدء القسمة & confirm popup
+        // 6. Click بدء القسمة
         await divisionPage.clickStartDivision();
         console.log('🚀 بدء القسمة Clicked!');
 
@@ -62,7 +63,7 @@ async function runCashDivisionFlow(
     } else {
         // ── HEIR 2 ONLY ──────────────────────────
 
-        // 6. Click عرض القسمة button
+        // 6. Click عرض القسمة
         await divisionPage.clickViewDivision();
         console.log('🚀 عرض القسمة Clicked!');
 
@@ -70,7 +71,7 @@ async function runCashDivisionFlow(
         await divisionPage.checkApproveCheckbox();
         console.log('🚀 Approve Checkbox Checked!');
 
-        // 8. Click approve division button
+        // 8. Click approve division
         await divisionPage.clickApproveDivision();
         console.log('🚀 Approve Division Clicked!');
     }
@@ -85,7 +86,7 @@ async function runCashDivisionFlow(
     await divisionPage.clickStartSelection();
     console.log('🚀 بدء عملية الاختيار Clicked!');
 
-    // 12. Select active account and save (extracts tarikaRequestNumber + ibanList)
+    // 12. Select active account (captures & persists IBAN to file)
     await divisionPage.selectActiveAccount();
     console.log('🚀 Active Account Selected and Saved!');
 
@@ -109,12 +110,17 @@ async function runCashDivisionFlow(
 // TEST 1 - Heir 1 - Abdulrahman
 // ─────────────────────────────────────────
 test('Cash Division - Heir 1 - Abdulrahman', async ({ page }) => {
+    // Reset shared IBAN file before fresh run
+    if (fs.existsSync('test-data/shared-ibans.json')) {
+        fs.unlinkSync('test-data/shared-ibans.json');
+    }
+
     await runCashDivisionFlow(
         page,
         testData.login.username,
         testData.login.password,
         'Abdulrahman',
-        false  // ← No API calls
+        false
     );
 });
 
@@ -127,6 +133,6 @@ test('Cash Division - Heir 2 - وليد خالد بن سليمان الشلاش'
         testData.heirs[0].username,
         testData.heirs[0].password,
         testData.heirs[0].name,
-        true   // ← Triggers APIs at end
+        true
     );
 });

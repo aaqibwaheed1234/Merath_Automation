@@ -1,12 +1,11 @@
-import { testData } from '../test-data/testData.js';
 
 // ─────────────────────────────────────────
 // API URLS
 // ─────────────────────────────────────────
 export const API_URLS = {
-    tarikaFundTransferStatus: `${testData.apiUrl}/api/v1/inheritance/Transfer_Tarika_Funds_Status/`,
-    tarikaDistributeReq:      `${testData.apiUrl}/api/v1/inheritance/Tarika_Distribute_Req/`,
-    transferFundsResult:      `${testData.apiUrl}/api/v1/inheritance/Transfer_Funds_result/`,
+    tarikaFundTransferStatus: 'https://ops-merath.api.azm-dev.com/api/v1/inheritance/Transfer_Tarika_Funds_Status/',
+    tarikaDistributeReq:      'https://ops-merath.api.azm-dev.com/api/v1/inheritance/Tarika_Distribute_Req/',
+    transferFundsResult:      'https://ops-merath.api.azm-dev.com/api/v1/inheritance/Transfer_Funds_result/',
 };
 
 // ─────────────────────────────────────────
@@ -46,19 +45,18 @@ export function getTarikaDistributeReqBody(idNumber: string, tarikaRequestNumber
 // ─────────────────────────────────────────
 // TRANSFER FUNDS RESULT
 // ─────────────────────────────────────────
-export function getTransferFundsResultBody(idNumber: string, tarikaRequestNumber: string, warithId: string, iban: string) {
+export function getTransferFundsResultBody(idNumber: string, tarikaRequestNumber: string, heirs: { id: string; name: string }[], ibans: string[]) {
     return {
         idNumber,
         TarikaRequestNumber: tarikaRequestNumber,
-        heirs: [
-            {
-                idNumber: warithId,
-                idType: 1,
-                IBAN: iban,
-                TRF_Status: 250,
-                TRF_amount: '300.00',
-                ErrorCode: null,
-            },
-        ],
+        heirs: heirs.map((heir, index) => ({
+            idNumber: heir.id,
+            name: heir.name,
+            idType: 1,
+            IBAN: ibans[index] ?? '',
+            TRF_Status: 250,
+            TRF_amount: '300.00',
+            ErrorCode: null,
+        })),
     };
 }
